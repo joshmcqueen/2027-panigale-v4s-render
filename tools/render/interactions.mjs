@@ -3,6 +3,7 @@
 import assert from 'node:assert/strict';
 import { mkdir, writeFile } from 'node:fs/promises';
 import { chromium } from 'playwright';
+import pkg from '../../package.json' with { type: 'json' };
 
 const url = new URL('/', process.argv[2] ?? 'http://127.0.0.1:5173').href;
 const output = new URL('../../artifacts/ui/', import.meta.url);
@@ -29,7 +30,7 @@ async function checkLayout(page, menu = false) {
     const problems = [];
     const html = document.documentElement;
     if (html.scrollWidth > innerWidth || html.scrollHeight > innerHeight) problems.push('Page overflow');
-    const controls = menu ? '[data-view]' : '#dock, #hide, #cameras, #reset, [data-toggle], [data-stance]';
+    const controls = menu ? '[data-view]' : '#dock, #hide, #about, #cameras, #reset, [data-toggle], [data-stance]';
     for (const item of document.querySelectorAll(controls)) {
       const { x, y, right, bottom, width, height } = item.getBoundingClientRect();
       if (x < -1 || y < -1 || right > innerWidth + 1 || bottom > innerHeight + 1 || !width || !height) {
@@ -122,6 +123,30 @@ async function exercise(page, name, touch) {
   const rear = await cameraSample(page);
   await checkConfig(page, expected);
   if (touch) await capture('mobile-carbon-titanium.png');
+
+  // About should dismiss the camera menu and keep garage shortcuts inactive.
+  await press('#cameras');
+  await press('#about');
+  const about = page.getByRole('dialog', { name: 'Building the Panigale' });
+  await about.waitFor();
+  const version = about.locator('.version');
+  assert.ok(await version.isVisible());
+  assert.equal(await version.innerText(), 'v' + pkg.version.replace(/\.0$/, ''));
+  assert.equal(await page.locator('#views').isVisible(), false);
+  const github = about.getByRole('link', { name: /GitHub/ });
+  assert.equal(await github.getAttribute('href'), 'https://github.com/joshmcqueen/2027-panigale-v4s-render');
+  assert.equal(await github.getAttribute('target'), '_blank');
+  await about.locator('img').evaluate(image => image.decode());
+  await capture(`${name}-about.png`);
+  await page.keyboard.press('h');
+  await page.keyboard.press('r');
+  if (touch) await press('#close-about');
+  else await page.keyboard.press('Escape');
+  await about.waitFor({ state: 'hidden' });
+  assert.equal(await page.evaluate(() => document.activeElement.id), 'about');
+  await dockVisible(page, true);
+  await checkConfig(page, expected);
+  assert.ok(difference(rear, await cameraSample(page)) < 1.5, 'About changed the camera');
 
   // Changing exhausts must preserve both plate preferences on the stock bike.
   await toggle('race');

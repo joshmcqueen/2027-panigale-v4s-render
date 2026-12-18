@@ -1,7 +1,13 @@
 import {hasPlateHolder,type Configuration} from '../bike/model'
+import {version} from '../../package.json'
+import headlights from './panigale-headlights.webp'
 import './style.css'
 
+const release=`<span class="version">v${version.replace(/\.0$/,'')}</span>`
 const icons={
+  info:'<circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-8.5V8"/>',
+  close:'<path d="m6 6 12 12M6 18 18 6"/>',
+  external:'<path d="M5 19 19 5M6 5h13v13"/>',
   hide:'<path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3.5"/>',
   show:'<path d="m3 3 18 18M8 6c7-4 14 6 14 6l-3 4M16 18C9 22 2 12 2 12l3-4"/>',
   reset:'<path d="M4 10a8.5 8.5 0 1 1 1.4 7M4 4v6h6"/>',
@@ -31,12 +37,13 @@ export function mountUI(config:Configuration, set:(delta:Partial<Configuration>)
     <div class="identity">
       <img alt="Ducati" src="/shield.svg" width="51" height="55"/>
       <div><h1>Panigale V4 <em>S</em></h1>
-        <p>2027 <b></b> Ducati Red</p>
+        <p>2027 <b></b> Ducati Red ${release}</p>
       </div>
     </div>
-    <nav aria-label="Camera">
+    <nav aria-label="Garage">
       <span id="location">${svg('pin')} Portimão <span>/</span> Box 27</span>
-      <button id="cameras" aria-expanded="false" aria-controls="views" title="Camera views" aria-label="Camera views">${svg('camera')}<span>Views</span>${svg('down')}</button>
+      <button class="pill" id="about" aria-haspopup="dialog" aria-controls="about-dialog" title="About this project" aria-label="About this project">${svg('info')}<span>About</span></button>
+      <button class="pill" id="cameras" aria-expanded="false" aria-controls="views" title="Camera views" aria-label="Camera views">${svg('camera')}<span>Views</span>${svg('down')}</button>
       ${label('reset','Reset camera (R)','reset')}${label('full','Full screen (F)','full')}${label('hide','Hide controls (H)','hide')}
       <div id="views" hidden>
       ${Object.entries(presets).map(([id,title],i)=>`<button data-view="${id}">${title}<kbd>${i+1}</kbd></button>`).join('')}
@@ -59,7 +66,19 @@ export function mountUI(config:Configuration, set:(delta:Partial<Configuration>)
       ${equipment('plate','Tail','Plate holder','plate')}
     </div>
   </footer>
-  ${label('restore','Show controls (H)','show')}`
+  ${label('restore','Show controls (H)','show')}
+  <dialog id="about-dialog" aria-labelledby="about-title" closedby="any">
+    <img src="${headlights}" width="1280" height="440" alt="" fetchpriority="low">
+    ${label('close-about','Close about screen','close')}
+    <div class="about-copy">
+      <div class="about-heading"><h2 id="about-title">Building the Panigale</h2>${release}</div>
+      <p>I built this demo with <b>OpenAI’s Astra 6.3</b>. We used photos from Ducati’s website to work out the proportions of the 2027 Panigale V4&nbsp;S.</p>
+      <p>Astra pulled 33 stills from four videos, including footage from the press launch at Portimão. One frame showed us how the titanium exhaust splits in two under the seat.</p>
+      <p>We built the bike and garage from scratch in <b>Three.js</b>, right down to the tire tread and the reflections on the floor.</p>
+      <p>If you like this project, <a href="https://github.com/joshmcqueen/2027-panigale-v4s-render" target="_blank" rel="noopener noreferrer">visit my GitHub.${svg('external')}</a></p>
+      <p class="signature">-Josh McQueen</p>
+    </div>
+  </dialog>`
   document.body.appendChild(ui)
   const el=(id:string)=>ui.querySelector<HTMLButtonElement>('#'+id)!
   const toggleViews=(open:boolean)=>{
@@ -78,6 +97,12 @@ export function mountUI(config:Configuration, set:(delta:Partial<Configuration>)
   const pose=(id:string)=>{toggleViews(false);view(id,true)}
   el('reset').onclick=()=>pose('hero')
   el('cameras').onclick=()=>toggleViews(Boolean(el('views').hidden))
+  const about=ui.querySelector<HTMLDialogElement>('#about-dialog')!
+  el('about').onclick=()=>{
+    toggleViews(false)
+    about.showModal()
+  }
+  el('close-about').onclick=()=>about.close()
   document.addEventListener('pointerdown',e=>{
     if(!(e.target as Element).closest('#views,#cameras'))toggleViews(false)
   })
@@ -119,7 +144,7 @@ export function mountUI(config:Configuration, set:(delta:Partial<Configuration>)
     full.setAttribute('aria-label',full.title)
   })
   document.addEventListener('keydown',e=>{
-    if(e.repeat||e.ctrlKey||e.metaKey||e.altKey)return
+    if(about.open||e.repeat||e.ctrlKey||e.metaKey||e.altKey)return
     switch(e.key.toLowerCase()){
       case 'h': clean(!ui.classList.contains('clean'));break
       case 'escape': clean(false);break

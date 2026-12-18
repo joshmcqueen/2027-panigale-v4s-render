@@ -15,6 +15,8 @@ Open [the local viewer](http://127.0.0.1:5173/) or use the URL Vite prints if th
 
 Drag to orbit, scroll or pinch to zoom, and right-drag to pan. Use **Views** or keys **1–8** for the opening angle, rear three-quarter, right, left, nose, rear wheel, tail and cockpit. **R** restores the camera. **H** hides or shows the controls, **Escape** brings them back and **F** toggles full screen where supported.
 
+Select **About** beside **Views** (the info icon on smaller screens) to read how the demo was built and visit the GitHub repository. Close it with **Escape** or the **×** button to return to the same view.
+
 Switch independently between forged and carbon wheels, or the low silencer and Akrapovič titanium undertail kit. Select freestanding, kickstand or rear paddock stand. To see the outlets, enable Akrapovič and press **7**. Equipment changes leave the camera in place.
 
 **Plate holder** starts on with the stock exhaust. Turn it off to remove the carrier and its indicators. The Akrapovič kit occupies the mount, so the holder stays off until the stock exhaust returns. The switch remembers your choice during the session.
