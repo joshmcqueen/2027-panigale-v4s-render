@@ -1,0 +1,14 @@
+<svg viewBox="0 0 88 94" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="red" x2=".28" y2="1"><stop stop-color="#ff221b"/><stop offset=".61" stop-color="#da0810"/><stop offset="1" stop-color="#a9040b"/></linearGradient>
+  </defs>
+  <path fill="url(#red)" stroke="white" stroke-width="2.5" d="M44 2C28 2 13 6 6 10Q1 13 3 25C6 48 25 78 41 91Q44 93 47 91C64 77 82 47 85 25Q87 13 82 10C75 6 60 2 44 2Z"/>
+  <path fill="#fff" d="M9 42Q43 35 80 42L79 45Q10 38 35 84Q14 60 9 42Z"/>
+  <g transform="translate(14 17) skewX(-12)" fill="#fff" fill-rule="evenodd">
+    <path d="M0 0H6Q11 0 11 6V8Q11 14 6 14H0ZM4 3V11H5Q7 11 7 8V6Q7 3 5 3Z"/>
+    <path d="M12 0H16V9Q16 11 17.5 11Q19 11 19 9V0H23V9Q23 14.4 17.5 14.4Q12 14.4 12 9Z"/>
+    <path d="M35 6H31V5Q31 3 29.5 3Q28 3 28 5V9Q28 11 29.5 11Q31 11 31 9V8H35Q35 14.4 29.5 14.4Q24 14.4 24 8V6Q24 -.4 29.5 -.4Q35 -.4 35 6Z"/>
+    <path d="M35 14L39 0H45L48 14H43.7L43.3 11.7H40L39.5 14ZM40.6 9H43L42 3Z"/>
+    <path d="M47 0H58V3.5H54.5V14H50V3.5H47ZM59 0H63.5V14H59Z"/>
+  </g>
+</svg>

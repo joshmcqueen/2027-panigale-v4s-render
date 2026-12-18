@@ -1,0 +1,175 @@
+// Run against the ordinary viewer, without the review API or a preserved WebGL buffer.
+// node tools/render/interactions.mjs [http://127.0.0.1:5173]
+import assert from 'node:assert/strict';
+import { mkdir, writeFile } from 'node:fs/promises';
+import { chromium } from 'playwright';
+
+const url = new URL('/', process.argv[2] ?? 'http://127.0.0.1:5173').href;
+const output = new URL('../../artifacts/ui/', import.meta.url);
+const stances = ['free', 'side', 'rear'];
+const devices = [
+  { name: 'desktop', viewport: { width: 1440, height: 900 } },
+  { name: 'mobile', viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true, deviceScaleFactor: 2 },
+];
+
+async function checkConfig(page, { stance, carbon, race, plate }) {
+  for (const key of stances) {
+    const control = page.locator(`[data-stance="${key}"]`);
+    assert.equal(await control.getAttribute('aria-pressed'), String(key === stance), key);
+  }
+  for (const [key, on] of Object.entries({ carbon, race, plate: plate && !race })) {
+    const control = page.locator(`[data-toggle="${key}"]`);
+    assert.equal(await control.getAttribute('aria-checked'), String(on), key);
+    assert.equal(await control.isDisabled(), key === 'plate' && race, key);
+  }
+}
+
+async function checkLayout(page, menu = false) {
+  const issues = await page.evaluate(menu => {
+    const problems = [];
+    const html = document.documentElement;
+    if (html.scrollWidth > innerWidth || html.scrollHeight > innerHeight) problems.push('Page overflow');
+    const controls = menu ? '[data-view]' : '#dock, #hide, #cameras, #reset, [data-toggle], [data-stance]';
+    for (const item of document.querySelectorAll(controls)) {
+      const { x, y, right, bottom, width, height } = item.getBoundingClientRect();
+      if (x < -1 || y < -1 || right > innerWidth + 1 || bottom > innerHeight + 1 || !width || !height) {
+        problems.push(`Clipped or missing control ${item.id || item.textContent.trim()}`);
+      }
+    }
+    const canvas = document.querySelector('#app canvas').getBoundingClientRect();
+    if (canvas.width !== innerWidth || canvas.height !== innerHeight) problems.push('Canvas does not fill viewport');
+    return problems;
+  }, menu);
+  assert.deepEqual(issues, []);
+}
+
+// The dock can be removed, faded out, or translated off screen.
+async function dockVisible(page, expected) {
+  await page.waitForFunction(visible => {
+    const dock = document.querySelector('#dock');
+    if (!dock) return !visible;
+    const { x, y, width, height } = dock.getBoundingClientRect();
+    const painted = dock.checkVisibility({ opacityProperty: true, visibilityProperty: true });
+    const center = document.elementFromPoint(x + width / 2, y + height / 2);
+    return (painted && dock.contains(center)) === visible;
+  }, expected);
+}
+
+const difference = (a, b) => a.reduce((sum, v, i) => sum + Math.abs(v - b[i]), 0) / a.length;
+
+// Compare actual composited pixels, allowing for progressive antialiasing.
+// Keep the header, dock, and button hover effects outside the sampled region.
+async function cameraSample(page, tail = false) {
+  const { width, height } = page.viewportSize();
+  const clip = tail
+    ? { x: width * .64, y: height * .5 - width * .18, width: width * .2, height: width * .14 }
+    : { x: width * .15, y: height * .25, width: width * .7, height: height * .5 };
+  let previous;
+  const start = Date.now();
+  while (Date.now() - start < 15000) {
+    const shot = await page.screenshot({ type: 'jpeg', clip, quality: 90, scale: 'css' });
+    const pixels = await page.evaluate(async data => {
+      const image = new Image();
+      image.src = 'data:image/jpeg;base64,' + data;
+      await image.decode();
+      const ctx = new OffscreenCanvas(96, 64).getContext('2d');
+      ctx.imageSmoothingQuality = 'high';
+      ctx.drawImage(image, 0, 0, 96, 64);
+      return Array.from(ctx.getImageData(0, 0, 96, 64).data);
+    }, shot.toString('base64'));
+    if (previous && Date.now() - start > 450 && difference(previous, pixels) < .25) return pixels;
+    previous = pixels;
+  }
+  assert.fail('Camera did not settle');
+}
+
+async function exercise(page, name, touch) {
+  const press = selector => touch ? page.locator(selector).tap() : page.locator(selector).click();
+  const capture = async file => writeFile(new URL(file, output), await page.screenshot());
+  const expected = { stance: 'free', carbon: false, race: false, plate: true };
+  await page.goto(url);
+  await page.locator('#dock').waitFor();
+  await page.evaluate(() => document.fonts.ready);
+  await dockVisible(page, true);
+  await checkConfig(page, expected);
+  await checkLayout(page);
+  if (!touch) {
+    await cameraSample(page);
+    await capture('desktop-stock.png');
+  }
+
+  // Walk all six visible equipment combinations in each stance.
+  async function toggle(key) {
+    await press(`[data-toggle="${key}"]`);
+    expected[key] = !expected[key];
+    await checkConfig(page, expected);
+  }
+  for (const stance of stances) {
+    if (stance !== expected.stance) {
+      await press(`[data-stance="${stance}"]`);
+      expected.stance = stance;
+      await checkConfig(page, expected);
+    }
+    for (const key of ['carbon', 'plate', 'carbon', 'race', 'carbon', 'race', 'plate']) await toggle(key);
+  }
+  await toggle('race');
+  await checkLayout(page);
+  const hero = await cameraSample(page);
+  await press('#cameras');
+  await page.locator('[data-view="leftRear"]').waitFor();
+  await checkLayout(page, true);
+  await press('[data-view="leftRear"]');
+  const rear = await cameraSample(page);
+  await checkConfig(page, expected);
+  if (touch) await capture('mobile-carbon-titanium.png');
+
+  // Changing exhausts must preserve both plate preferences on the stock bike.
+  await toggle('race');
+  const withPlate = await cameraSample(page, true);
+  await toggle('plate');
+  const withoutPlate = await cameraSample(page, true);
+  const plateDelta = difference(withPlate, withoutPlate);
+  assert.ok(plateDelta > .5, `Plate holder did not visibly change the tail (${plateDelta})`);
+  await toggle('race');
+  await toggle('race');
+  assert.ok(difference(withoutPlate, await cameraSample(page, true)) < .3, 'Plate holder reappeared');
+  await toggle('race');
+  await press('#reset');
+  const restored = await cameraSample(page);
+  await checkConfig(page, expected);
+  const moved = difference(hero, rear), reset = difference(hero, restored);
+  assert.ok(moved > 8, `Preset did not visibly change the scene (${moved})`);
+  assert.ok(reset < 1.5, `Reset did not return to the configured hero view (${reset})`);
+  await press('#hide');
+  await dockVisible(page, false);
+  await page.keyboard.press('Escape');
+  await dockVisible(page, true);
+  for (const visible of [false, true]) {
+    await page.keyboard.press('h');
+    await dockVisible(page, visible);
+  }
+  await checkConfig(page, expected);
+  await checkLayout(page);
+  console.log(`${name} passed, 18 configurations, plate delta ${plateDelta.toFixed(2)}, preset delta ${moved.toFixed(2)}, reset delta ${reset.toFixed(2)}`);
+}
+
+await mkdir(output, { recursive: true });
+const browser = await chromium.launch({
+  channel: 'chrome', headless: true, args: ['--enable-gpu', '--ignore-gpu-blocklist'],
+});
+try {
+  for (const { name, ...options } of devices) {
+    const page = await browser.newPage(options);
+    const errors = [];
+    page.on('pageerror', error => errors.push(error.message));
+    page.on('console', message => { if (message.type() === 'error') errors.push(message.text()); });
+    try {
+      await exercise(page, name, options.hasTouch);
+      assert.deepEqual(errors, []);
+    } finally {
+      await page.close();
+    }
+  }
+} finally {
+  await browser.close();
+}

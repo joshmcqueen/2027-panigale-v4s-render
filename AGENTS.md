@@ -1,6 +1,6 @@
 # 2027 Ducati Panigale V4 S
 
-This project is ready for a conversation about the photorealistic Three.js render. The completed work is a reference library. There is no bike mesh, renderer, scene or build system yet. Follow the user's new request to decide when to start implementation.
+The first garage viewer is implemented in native Three.js. See [the launch instructions](README.md) and [the modeling guide](BUILD_CONTRACT.md). The reference handoff records the original evidence and predates the implementation. Keep the motorcycle, garage and inspection tools separate from the gallery. The full circuit, rider, replay and alternate finishes are deferred until the user reviews the garage.
 
 1. Read [the handoff](RENDER_HANDOFF.md) for decisions, examples and open questions. [The rendering brief](render-brief.json) holds the same configuration in machine-readable form.
 2. Inspect the actual full-size images for [the US right profile](references/photography/ducati/v4-s-ducati-red.png), [left side](references/photography/studio/left.jpg) and [front](references/photography/studio/front.jpg). Search [the catalog](references/catalog.csv) by ID for detail shots. Resolve its paths from `references/`.

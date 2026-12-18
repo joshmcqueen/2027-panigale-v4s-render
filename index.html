@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0f1114">
+<link rel="icon" href="/shield.svg">
+<title>Panigale V4 S · Portimão Garage</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#111316;color:white;overflow:hidden}
+#app,canvas{width:100%;height:100%;display:block}
+#app{position:fixed;inset:0}
+#start{position:fixed;inset:0;display:grid;justify-items:center;align-content:center;gap:22px;
+z-index:10;background:#101216;transition:opacity .3s;font:600 12px system-ui;letter-spacing:.16em}
+#start p{margin:0;max-width:80vw;text-align:center}
+#start.ready{opacity:0;pointer-events:none}
+#start::after{width:100px;height:2px;background:linear-gradient(90deg,#ffffff1a,#f01519,#ffffff1a);content:"";background-size:200%;animation:glide 1.5s infinite linear}
+@keyframes glide{to{background-position:200%}}
+</style>
+</head><body>
+<main id="app" aria-label="Interactive Ducati Panigale V4 S garage"></main>
+<div role="status" id="start"><img src="/shield.svg" width="66" alt="Ducati"><p>OPENING BOX 27</p></div>
+<script>
+if(new URLSearchParams(location.search).has('review'))document.getElementById('start').remove()
+window.addEventListener('error',()=>{
+ const loading=document.querySelector('#start p')
+ if(loading)loading.textContent='The garage could not load. Check WebGL 2 and hardware acceleration, then reload.'
+})
+</script>
+<script type="module" src="/src/main.ts"></script>
+</body></html>
