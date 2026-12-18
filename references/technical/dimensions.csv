@@ -1,0 +1,14 @@
+parameter,value,unit,source
+wheelbase,1477,mm,https://www.ducati.com/us/en/bikes/panigale/panigale-v4-2027
+seat height,850,mm,https://www.ducati.com/us/en/bikes/panigale/panigale-v4-2027
+rake,24,degrees,https://www.ducati.com/us/en/bikes/panigale/panigale-v4-2027
+trail,98,mm,https://www.ducati.com/us/en/bikes/panigale/panigale-v4-2027
+front travel,125,mm,https://www.ducati.com/us/en/bikes/panigale/panigale-v4-2027
+rear travel,130,mm,https://www.ducati.com/us/en/bikes/panigale/panigale-v4-2027
+front wheel width,3.50,in,https://www.ducati.com/us/en/bikes/panigale/panigale-v4-2027
+rear wheel width,6.00,in,https://www.ducati.com/us/en/bikes/panigale/panigale-v4-2027
+rim diameter,17,in,https://www.ducati.com/us/en/bikes/panigale/panigale-v4-2027
+front tire,120/70 ZR17,designation,https://www.ducati.com/us/en/bikes/panigale/panigale-v4-2027
+rear tire,200/60 ZR17,designation,https://www.ducati.com/us/en/bikes/panigale/panigale-v4-2027
+front rotor diameter,330,mm,https://www.ducati.com/us/en/bikes/panigale/panigale-v4-2027
+rear rotor diameter,245,mm,https://www.ducati.com/us/en/bikes/panigale/panigale-v4-2027

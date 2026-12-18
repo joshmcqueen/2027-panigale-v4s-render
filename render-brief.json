@@ -1,0 +1,105 @@
+{
+  "schema_version": 1,
+  "project": "2027 Ducati Panigale V4 S",
+  "snapshot": "2026-12-18",
+  "stage": "Reference collection complete. No Three.js implementation or geometry exists yet.",
+  "next_conversation": "Discuss how to build a photorealistic Three.js rendering of this bike. The rendering strategy is open.",
+  "paths": {
+    "relative_to": "project root",
+    "catalog": "references/catalog.csv",
+    "catalog_file_root": "references/",
+    "gallery": "references/index.html",
+    "measurements": "references/technical/dimensions.csv",
+    "video_index": "references/video-stills/timestamps.csv",
+    "video_sources": "references/video-stills/sources.json",
+    "handoff": "RENDER_HANDOFF.md"
+  },
+  "baseline": {
+    "model_year": 2027,
+    "make": "Ducati",
+    "model": "Panigale V4 S",
+    "paint": "Ducati Red",
+    "market_reference": "US, based on the supplied Ducati product page",
+    "status": "Pre-release launch references. Final equipment and parts availability are unverified.",
+    "source": "https://www.ducati.com/us/en/bikes/panigale/panigale-v4-2027",
+    "wheels": {
+      "material": "forged aluminum",
+      "spokes": 5,
+      "diameter_in": 17,
+      "front_width_in": 3.5,
+      "rear_width_in": 6,
+      "references": ["V4S-003", "V4S-001", "V4S-012", "V4S-018"]
+    },
+    "tires": {
+      "model": "Pirelli Diablo Supercorsa SP V4",
+      "front": "120/70 ZR17",
+      "rear": "200/60 ZR17",
+      "treaded": true
+    },
+    "wheelbase_mm": 1477,
+    "seat_height_mm": 850,
+    "suspension": "Öhlins electronic suspension",
+    "front_brakes": "Brembo Hypure with two 330 mm discs",
+    "rear_disc_mm": 245,
+    "road_equipment": ["mirrors", "plate carrier", "fork reflectors"],
+    "exhaust": "stock_low"
+  },
+  "requested_control": {
+    "name": "exhaust",
+    "interface": "Checkbox or configuration parameter. Exact UI and implementation are open.",
+    "default": "stock_low",
+    "choices": {
+      "stock_low": {
+        "description": "Factory low silencer beside the belly pan",
+        "references": ["V4S-003", "V4S-009", "V4S-036", "V4S-037", "V4S-122", "V4S-124"]
+      },
+      "titanium_undertail": {
+        "description": "Full titanium system with rising pipe and twin silencers under the tail",
+        "references": ["V4S-112", "V4S-032", "V4S-039", "V4S-041", "V4S-042", "V4S-099", "V4S-117", "V4S-118"],
+        "candidate": "Akrapovič Complete PRO 96482681AA. Exact kit and lower panel on individual press bikes remain unconfirmed.",
+        "source": "https://www.ducati.com/us/en/accessories/ACC013186",
+        "check_with_exhaust": ["pipe routing", "lower panels", "brackets", "shields", "plate carrier removal for PRO kit"]
+      }
+    },
+    "keep_unchanged": ["wheels", "tires", "brakes", "windscreen", "rearsets", "paint", "unrelated road equipment"],
+    "carbon_wheels_enabled": false
+  },
+  "launch_comparisons_only": [
+    {"feature": "Optional carbon fiber wheels", "references": ["V4S-033", "V4S-070", "V4S-071", "V4S-072"], "user_confirmed_optional": true},
+    {"feature": "Slick tires shown with the low stock exhaust", "references": ["V4S-027", "V4S-060"]},
+    {"feature": "Performance windscreen", "references": ["V4S-046"]},
+    {"feature": "Accessory T-Drive rotor", "references": ["V4S-070"]},
+    {"feature": "Adjustable racing rearsets", "references": ["V4S-066", "V4S-098"]},
+    {"feature": "Data logger and race display examples", "references": ["V4S-078", "V4S-081", "V4S-082", "V4S-083", "V4S-084", "V4S-102", "V4S-113"]}
+  ],
+  "visual_checks": {
+    "right_profile_US": "V4S-003",
+    "left_profile": "V4S-001",
+    "front": "V4S-002",
+    "studio_on_stand_missing_road_equipment": ["V4S-004", "V4S-005"],
+    "both_launch_configurations": "V4S-008",
+    "fairings_lamps_wings": ["V4S-013", "V4S-015", "V4S-048", "V4S-050", "V4S-143"],
+    "cockpit": ["V4S-014", "V4S-016", "V4S-074", "V4S-075", "V4S-076", "V4S-080"],
+    "suspension_and_brakes": ["V4S-018", "V4S-064", "V4S-067", "V4S-069", "V4S-127"],
+    "materials_and_graphics": ["V4S-011", "V4S-017", "V4S-049", "V4S-054", "V4S-055", "V4S-119"]
+  },
+  "catalog_rules": {
+    "id_key": "id",
+    "path_key": "file",
+    "exhaust": "Stock identifies only the silencer. Never infer the wheel, tires or road equipment from it.",
+    "wheel_reference": "Curated evidence for wheels only. Unassigned gives no material information.",
+    "render_role": {
+      "factory_anchor": "Start with these views for the target bike.",
+      "factory_detail": "Use for the specific visible factory detail.",
+      "studio_partial": "Allow for the stand and missing road equipment.",
+      "launch_detail": "Use individual details after checking for test modifications.",
+      "exhaust_option": "Use for the optional titanium system only.",
+      "track_option": "Keep the pictured racing feature out of the default bike.",
+      "parts_context": "Illustrative supplier, kit, diagram or other trim evidence.",
+      "base_comparison": "Base V4 comparison only.",
+      "unconfirmed": "Trim or configuration unclear. Cross-check before using."
+    }
+  },
+  "open_evidence_gaps": ["direct overhead and full underside", "US rear road hardware viewed squarely", "hidden pipe routing", "production parts diagrams and exact accessory revision", "calibrated paint color"],
+  "unresolved_render_choices": ["model source and geometry workflow", "camera and lighting", "static views or interactive viewer", "target devices and performance", "interface beyond the exhaust switch"]
+}
