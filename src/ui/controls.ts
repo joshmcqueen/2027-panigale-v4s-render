@@ -32,14 +32,28 @@ const equipment=(key:Equipment,title:string,part:string,icon:'wheel'|'pipe'|'pla
   <button class="switch" data-toggle="${key}" role="switch" aria-label="${key==='plate'?'Mirrors and license plate holder':part+' '+title}">
     ${svg(icon)}<span><small>${title}</small><strong>${part}</strong></span><i></i>
   </button>`
-const palettes=[...new Set(finishes.map(f=>f.family))].map(family=>`
+const families=[...new Set(finishes.map(f=>f.family))].map(family=>({
+  family,items:finishes.filter(f=>f.family===family)
+}))
+const palettes=families.map(({family,items})=>`
   <div class="palette" role="group" aria-label="${family}">
     <small>${family}</small>
-    ${finishes.filter(f=>f.family===family).map(f=>`
+    ${items.map(f=>`
       <button data-finish="${f.id}">
         <i class="${f.matte?'matte':f.pearl?'pearl':''}" style="background:${f.swatch}"></i><span>${f.name}</span>${svg('check')}
       </button>`).join('')}
   </div>`).join('')
+const finishGuide=`
+  <details class="finish-guide">
+    <summary>V4 S factory finishes
+      <span aria-hidden="true">${finishes.map(f=>`<i style="background:${f.swatch}"></i>`).join('')}</span>
+      ${svg('down')}
+    </summary>
+    ${families.map(({family,items})=>`
+      <small>${family}</small>
+      <ul>${items.map(f=>`<li><i style="background:${f.swatch}"></i>${f.name}</li>`).join('')}</ul>
+    `).join('')}
+  </details>`
 export function mountUI(config:Configuration, set:(delta:Partial<Configuration>)=>void, view:(name:string,animate:boolean)=>void){
   const ui=document.createElement('section')
   ui.id='controls'
@@ -95,9 +109,10 @@ export function mountUI(config:Configuration, set:(delta:Partial<Configuration>)
     ${label('close-about','Close about screen','close')}
     <div class="about-copy">
       <div class="about-heading"><h2 id="about-title">Building the Panigale</h2>${release}</div>
-      <p>I built this demo with <b>OpenAI’s Astra 6.3</b>. We used photos from Ducati’s website to work out the proportions of the 2027 Panigale V4 and V4&nbsp;S.</p>
-      <p>Astra pulled 33 stills from four videos, including footage from the press launch at Portimão. One frame showed us how the titanium exhaust splits in two under the seat.</p>
-      <p>We built the bike and garage from scratch in <b>Three.js</b>, right down to the tire tread and the reflections on the floor.</p>
+      <p>I built this garage with <b>OpenAI’s Astra 6.3</b> so you can compare the 2027 Panigale V4 and V4&nbsp;S. Select the model name at the top left to switch bikes.</p>
+      <p>The <b>V4</b> comes in Ducati Red. On the <b>V4&nbsp;S</b>, try all 11 factory colors, including five from Lamborghini, plus the Performance and Ducati Corse liveries.</p>
+      ${finishGuide}
+      <p>We modeled the bikes in <b>Three.js</b> using Ducati’s photos and 33 stills Astra pulled from four videos, including the Portimão launch. One frame showed us how the titanium exhaust splits in two under the seat.</p>
       <p>If you like this project, <a href="https://github.com/joshmcqueen/2027-panigale-v4s-render" target="_blank" rel="noopener noreferrer">visit my GitHub.${svg('external')}</a></p>
       <p class="signature">-Josh McQueen</p>
     </div>
@@ -165,6 +180,7 @@ export function mountUI(config:Configuration, set:(delta:Partial<Configuration>)
     toggleViews(false)
     about.showModal()
   }
+  about.onclose=()=>{about.querySelector('details')!.open=false}
   el('close-about').onclick=()=>about.close()
   function dismissOutside(e:Event){
     const target=e.target as Element

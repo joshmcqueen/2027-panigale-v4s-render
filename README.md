@@ -15,7 +15,7 @@ Open [the local viewer](http://127.0.0.1:5173/) or use the URL Vite prints if th
 
 Drag to orbit, scroll or pinch to zoom, and right-drag to pan. Use **Views** or keys **1–8** for the opening angle, rear three-quarter, right, left, nose, rear wheel, tail and cockpit. **R** restores the camera. **H** hides or shows the controls, **Escape** brings them back and **F** toggles full screen where supported.
 
-Select **About** beside **Views** (the info icon on smaller screens) to read how the demo was built and visit the GitHub repository. Close it with **Escape** or the **×** button to return to the same view.
+Select **About** beside **Views** (the info icon on smaller screens) to read how the demo was built and visit the GitHub repository. Expand **V4 S factory finishes** for a guide to all 13 swatches. Close About with **Escape** or the **×** button to return to the same view.
 
 ## Choose a bike
 
@@ -35,6 +35,8 @@ The **Carbon fiber** switch replaces the model’s standard wheels. Turn it off 
 The [finish reference guide](references/finishes/marketing/README.md) documents the 2027 range and trim differences. The [configurator index](references/finishes/configurator/README.md) has six views of each V4 S finish and instructions for repeating the capture. These images are separate from the original gallery and the viewer. Paint colors, gloss and graphics are visual estimates under garage lighting.
 
 ## Reproduce the visual review
+
+Run `node tools/render/share.mjs` from the project root to render the 1200 × 630 sharing image. The script starts its own local server, positions three bikes under studio lights and writes [the v1.3 JPEG](public/panigale-v4-2027-v1-3.jpg). For a new card, use a fresh filename and update the Open Graph and Twitter image URLs in [index.html](index.html) together.
 
 The [optional WebGPU renderer](tools/tracing/README.md) creates denoised stills using the same motorcycle and garage. It has its own setup and runs without the viewer.
 
