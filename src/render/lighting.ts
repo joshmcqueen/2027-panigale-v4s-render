@@ -41,7 +41,7 @@ function roomMap(renderer:T.WebGLRenderer){
 export function setupRoom(renderer:T.WebGLRenderer, scene:T.Scene){
   RectAreaLightUniformsLib.init()
   const garage=new T.Group()
-  garage.name='Autódromo Internacional do Algarve • Box 27'
+  garage.name='Autódromo Internacional do Algarve • PADDOCK 2027'
   const ground=floor()
   // As the camera passes outside the bay, peel away the near wall and
   // furniture only. Keep the complete floor plane for wide portrait views.

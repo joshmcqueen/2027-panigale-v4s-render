@@ -4,6 +4,7 @@ import assert from 'node:assert/strict';
 import { mkdir, writeFile } from 'node:fs/promises';
 import { chromium } from 'playwright';
 import pkg from '../../package.json' with { type: 'json' };
+import { finishes } from './factory.mjs';
 
 const url = new URL('/', process.argv[2] ?? 'http://127.0.0.1:5173').href;
 const output = new URL('../../artifacts/ui/', import.meta.url);
@@ -25,12 +26,12 @@ async function checkConfig(page, { stance, carbon, race, plate }) {
   }
 }
 
-async function checkLayout(page, menu = false) {
+async function checkLayout(page, menu = '') {
   const issues = await page.evaluate(menu => {
     const problems = [];
     const html = document.documentElement;
     if (html.scrollWidth > innerWidth || html.scrollHeight > innerHeight) problems.push('Page overflow');
-    const controls = menu ? '[data-view]' : '#dock, #hide, #about, #cameras, #reset, [data-toggle], [data-stance]';
+    const controls = menu || '#configure, #dock, #hide, #about, #cameras, #reset, [data-toggle], [data-stance]';
     for (const item of document.querySelectorAll(controls)) {
       const { x, y, right, bottom, width, height } = item.getBoundingClientRect();
       if (x < -1 || y < -1 || right > innerWidth + 1 || bottom > innerHeight + 1 || !width || !height) {
@@ -42,6 +43,13 @@ async function checkLayout(page, menu = false) {
     return problems;
   }, menu);
   assert.deepEqual(issues, []);
+}
+
+async function checkSelection(page, model, finish) {
+  assert.equal(await page.locator('[data-model][aria-pressed="true"]').getAttribute('data-model'), model);
+  assert.equal(await page.locator('[data-finish][aria-pressed="true"]').getAttribute('data-finish'), finish);
+  assert.equal(await page.locator('#model-name').textContent(), model === 'v4' ? 'Panigale V4' : 'Panigale V4 S');
+  assert.equal(await page.locator('#finish-name').textContent(), finishes[finish]);
 }
 
 // The dock can be removed, faded out, or translated off screen.
@@ -87,14 +95,16 @@ async function cameraSample(page, tail = false) {
 async function exercise(page, name, touch) {
   const press = selector => touch ? page.locator(selector).tap() : page.locator(selector).click();
   const capture = async file => writeFile(new URL(file, output), await page.screenshot());
-  const expected = { stance: 'free', carbon: false, race: false, plate: true };
+  const expected = { stance: 'free', carbon: false, race: false, plate: false };
   await page.goto(url);
   await page.locator('#dock').waitFor();
   await page.evaluate(() => document.fonts.ready);
   await dockVisible(page, true);
   await checkConfig(page, expected);
+  await checkSelection(page, 'v4s', 'red');
   await checkLayout(page);
   if (!touch) {
+    assert.match(await page.locator('#location').innerText(), /PADDOCK 2027$/);
     await cameraSample(page);
     await capture('desktop-stock.png');
   }
@@ -118,7 +128,7 @@ async function exercise(page, name, touch) {
   const hero = await cameraSample(page);
   await press('#cameras');
   await page.locator('[data-view="leftRear"]').waitFor();
-  await checkLayout(page, true);
+  await checkLayout(page, '[data-view]');
   await press('[data-view="leftRear"]');
   const rear = await cameraSample(page);
   await checkConfig(page, expected);
@@ -148,16 +158,45 @@ async function exercise(page, name, touch) {
   await checkConfig(page, expected);
   assert.ok(difference(rear, await cameraSample(page)) < 1.5, 'About changed the camera');
 
-  // Changing exhausts must preserve both plate preferences on the stock bike.
+  // Compare every factory finish without leaving the current camera or setup.
+  const choices = page.locator('[data-finish]:visible');
+  await press('#configure');
+  await checkLayout(page, '#configuration, #close-configuration, [data-model]');
+  assert.equal(await choices.count(), Object.keys(finishes).length);
+  for (const finish of Object.keys(finishes)) {
+    await press(`[data-finish="${finish}"]`);
+    await checkSelection(page, 'v4s', finish);
+  }
+  await press('[data-finish="scandal"]');
+  await capture(`${name}-finishes.png`);
+  await press('[data-model="v4"]');
+  await checkSelection(page, 'v4', 'red');
+  assert.equal(await choices.count(), 1);
+  assert.equal(await choices.getAttribute('data-finish'), 'red');
+  await press('[data-model="v4s"]');
+  await checkSelection(page, 'v4s', 'scandal');
+  if (touch) await press('#close-configuration');
+  else await page.keyboard.press('Escape');
+  assert.equal(await page.locator('#configure').getAttribute('aria-expanded'), 'false');
+  await dockVisible(page, true);
+  await checkConfig(page, expected);
+  assert.ok(difference(rear, await cameraSample(page)) > .5, 'Paint did not visibly change');
+  await press('#configure');
+  await press('[data-finish="red"]');
+  await press('#configure');
+  await dockVisible(page, true);
+  assert.ok(difference(rear, await cameraSample(page)) < 1.5, 'Selection changed the camera or left stale paint');
+
+  // Changing exhausts must preserve both road preferences on the stock bike.
   await toggle('race');
-  const withPlate = await cameraSample(page, true);
-  await toggle('plate');
   const withoutPlate = await cameraSample(page, true);
+  await toggle('plate');
+  const withPlate = await cameraSample(page, true);
   const plateDelta = difference(withPlate, withoutPlate);
   assert.ok(plateDelta > .5, `Plate holder did not visibly change the tail (${plateDelta})`);
   await toggle('race');
   await toggle('race');
-  assert.ok(difference(withoutPlate, await cameraSample(page, true)) < .3, 'Plate holder reappeared');
+  assert.ok(difference(withPlate, await cameraSample(page, true)) < .3, 'Plate holder did not return');
   await toggle('race');
   await press('#reset');
   const restored = await cameraSample(page);
@@ -175,7 +214,7 @@ async function exercise(page, name, touch) {
   }
   await checkConfig(page, expected);
   await checkLayout(page);
-  console.log(`${name} passed, 18 configurations, plate delta ${plateDelta.toFixed(2)}, preset delta ${moved.toFixed(2)}, reset delta ${reset.toFixed(2)}`);
+  console.log(`${name} passed, 18 equipment configurations and 14 factory finishes, plate delta ${plateDelta.toFixed(2)}, preset delta ${moved.toFixed(2)}, reset delta ${reset.toFixed(2)}`);
 }
 
 await mkdir(output, { recursive: true });

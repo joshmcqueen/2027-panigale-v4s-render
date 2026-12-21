@@ -1,0 +1,176 @@
+{
+  "credit": "Ducati Motor Holding S.p.A.",
+  "model": "2027 Panigale V4 and V4 S",
+  "images": [
+    {
+      "file": "fearless-attitude.png",
+      "trim": "V4 S",
+      "market": "WW",
+      "page": "https://www.ducati.com/ww/en/bikes/panigale/panigale-v4-2027/insights?tab=Customisation",
+      "url": "https://images.ctfassets.net/x7j9qwvpvr5s/1pEDptSgcd9gGStCpqJR28/cb8b988dcde47aa9e8bc106ba84d6162/2026-10-14_Panigale-V4-S-acc-01-MY27-Model-Preview-1050x650.png",
+      "width": 1050,
+      "height": 650,
+      "sha256": "92a6f6aa629e96d90745c255a5ce7047a60d2688d08f8ccf406a4ef645a3d5a1"
+    },
+    {
+      "file": "racing-signature-corse.png",
+      "trim": "V4 S",
+      "market": "WW",
+      "page": "https://www.ducati.com/ww/en/bikes/panigale/panigale-v4-2027/insights?tab=Customisation",
+      "url": "https://images.ctfassets.net/x7j9qwvpvr5s/6K8xB5pX0OFBW7CFA8376W/09bead476facec6763ec50c60b14845d/2026-10-14_Panigale-V4-S-acc-03-MY27-Model-Preview-1050x650.png",
+      "width": 1050,
+      "height": 650,
+      "sha256": "c5db741da15d9a268056d491e4fdcf2899b7b542831e4b27ba48ac587f57b4d7"
+    },
+    {
+      "file": "carbon-black.png",
+      "trim": "V4 S",
+      "market": "WW",
+      "page": "https://www.ducati.com/ww/en/bikes/panigale/panigale-v4-2027/insights?tab=Customisation",
+      "url": "https://images.ctfassets.net/x7j9qwvpvr5s/1OpBImdVY19M6aHOdUgNQ9/608fceea3d0bbb1404c3c5fc33d823a0/2026-10-14_Panigale-V4-S-acc-02-MY27-Model-Preview-1050x650.png",
+      "width": 1050,
+      "height": 650,
+      "sha256": "18b5fdea20a38dd8245845fe7721f987e4363973abac9ca1f51997cca5465fea"
+    },
+    {
+      "file": "dfm-livery.jpg",
+      "trim": "V4 S",
+      "market": "WW",
+      "page": "https://www.ducati.com/ww/en/bikes/ducati-factory-made",
+      "url": "https://images.ctfassets.net/x7j9qwvpvr5s/22SVhhkipADjwerSRSAw2h/0425524ac0338de4949f978f3c29df04/DFM-gallery-mosaic-1920x1080-01.jpg",
+      "width": 1920,
+      "height": 1080,
+      "sha256": "960d6d039491b6650fd364f47653851f41127d4b82e95ac2a134ab2ac955739c"
+    },
+    {
+      "file": "base-v4-left.png",
+      "trim": "V4",
+      "market": "US",
+      "page": "https://www.ducati.com/us/en/bikes/panigale/panigale-v4-2027",
+      "url": "https://images.ctfassets.net/x7j9qwvpvr5s/qGW0VAqQusEHzkx3kfocB/0ed6ed540517decf4e5d117b73d45aa5/2026-10-14_Panigale-V4-MY27-360_0007_en-7.png",
+      "width": 2520,
+      "height": 1420,
+      "sha256": "a70592185da3dca8f9ec0ba20f63207c93a46547cab0ac18703cbb3ab48551cb"
+    },
+    {
+      "file": "dfm-colors.jpg",
+      "trim": "V4 S",
+      "market": "WW",
+      "page": "https://www.ducati.com/ww/en/bikes/ducati-factory-made",
+      "url": "https://images.ctfassets.net/x7j9qwvpvr5s/5Rwk3uFPEGaGN60Scf94E1/d1fc4d62f4806a5bc22413aa45ce57d9/Panigale-V4S-DFM-dual-media-card-800x924.jpg",
+      "width": 820,
+      "height": 924,
+      "sha256": "9e490b5d2d38a0f512d02bdfc273c881f0221617e3bce01a203b9cf5763e0176"
+    },
+    {
+      "file": "dfm-hero.jpg",
+      "trim": "V4 S",
+      "market": "WW",
+      "page": "https://www.ducati.com/ww/en/bikes/ducati-factory-made",
+      "url": "https://images.ctfassets.net/x7j9qwvpvr5s/14tPMUzHOXIce77c6WLYLk/104ef0ca8555d9875de10e1e1bcfb593/DFM-hero-1600x1000.jpg",
+      "width": 1600,
+      "height": 1000,
+      "sha256": "21b701b0ff1989321d77a2ca5f8e5525c733324fb5aad716570d9b5bfd940919"
+    },
+    {
+      "file": "grey-and-yellow.jpg",
+      "trim": "V4 S",
+      "market": "WW",
+      "page": "https://www.ducati.com/ww/en/bikes/panigale/panigale-v4-2027/insights?tab=Customisation",
+      "url": "https://images.ctfassets.net/x7j9qwvpvr5s/3e7iMVRqdX0grGatlGrSEK/de19f00164f15d94e111077480219892/2026-10-15_Panigale-V4-Personalizzazione-01-carousel-imgtext-full-1080x740_v02.jpg",
+      "width": 1080,
+      "height": 740,
+      "sha256": "948d859b41713148baa6a6d96cfa709f76b749194023ab57e8382d946f38738e"
+    },
+    {
+      "file": "black-detail.jpg",
+      "trim": "V4 S",
+      "market": "WW",
+      "page": "https://www.ducati.com/ww/en/bikes/panigale/panigale-v4-2027/insights?tab=Customisation",
+      "url": "https://images.ctfassets.net/x7j9qwvpvr5s/3j6YYukMhZATW6eDXXC95K/80bdb021af31e35f1a447c793ae597c3/2026-10-14_Panigale-V4-Personalizzazione-02-carousel-imgtext-full-1080x740.jpg",
+      "width": 1080,
+      "height": 740,
+      "sha256": "f08c1bee9650cc14dc99eed0891925a0f8b78849b262abf76c355d2b3634ef32"
+    },
+    {
+      "file": "tail-detail.jpg",
+      "trim": "V4 S",
+      "market": "WW",
+      "page": "https://www.ducati.com/ww/en/bikes/panigale/panigale-v4-2027/insights?tab=Customisation",
+      "url": "https://images.ctfassets.net/x7j9qwvpvr5s/5IydoFbBq7Wv3AdyFWTsZv/978e6094c4a55e2a6439479aeea12095/2026-10-14_Panigale-V4-Personalizzazione-03-carousel-imgtext-full-1080x740.jpg",
+      "width": 1080,
+      "height": 740,
+      "sha256": "8f93bda7764ed74b9a3a6000e1a6bc6885c81e36b65b4c7ce25da295ca2e6c0d"
+    },
+    {
+      "file": "red-accessories.jpg",
+      "trim": "V4 S",
+      "market": "WW",
+      "page": "https://www.ducati.com/ww/en/bikes/panigale/panigale-v4-2027/insights?tab=Customisation",
+      "url": "https://images.ctfassets.net/x7j9qwvpvr5s/7t5vUqtaWxzYNwPDgLtuG3/57e5b04d9f4c13b124923e3de3d3df11/2026-10-14_Panigale-V4-Personalizzazione-04-carousel-imgtext-full-1080x740.jpg",
+      "width": 1080,
+      "height": 740,
+      "sha256": "948230bd0696d036996b39613ef84d6d75f95af9e6f46ffc02c28048408e9650"
+    },
+    {
+      "file": "base-v4-screen.jpg",
+      "trim": "V4",
+      "market": "WW",
+      "page": "https://www.ducati.com/ww/en/bikes/panigale/panigale-v4-2027",
+      "url": "https://images.ctfassets.net/x7j9qwvpvr5s/63Svr44nlnNkdbTWebyfTA/eab71d938d503b0d87243d89cca5be77/MY27-V24A-overview-looks-preview-1000x700-02.jpg",
+      "width": 1000,
+      "height": 700,
+      "sha256": "a25a58c64b2ab225151b7b2afc4ca028ca786278e019f053cb69aeef0480d060"
+    }
+  ],
+  "rotation": {
+    "page": "https://www.ducati.com/us/en/bikes/panigale/panigale-v4-2027",
+    "description": "US model page, Ducati Red. Source URLs in spin order by frame number, starting at zero. Both trims show the left side in frame 7 and the right side in frame 17.",
+    "frames": {
+      "V4": [
+        "https://images.ctfassets.net/x7j9qwvpvr5s/3tdwJ81JFUpZcoqZfHMRAc/c8981769944bcb1314968f240291293e/2026-10-14_Panigale-V4-MY27-360_0000_en.png",
+        "https://images.ctfassets.net/x7j9qwvpvr5s/73WzErIC8bQQKPsfGbpla7/efd70f045887ede9b24094a843c939c7/2026-10-14_Panigale-V4-MY27-360_0001_en-1.png",
+        "https://images.ctfassets.net/x7j9qwvpvr5s/a515GzrBbDnv3Ah1a3EYu/d5e09fa04f7c5c75c7798f68c56fac4c/2026-10-14_Panigale-V4-MY27-360_0002_en-2.png",
+        "https://images.ctfassets.net/x7j9qwvpvr5s/57yYW4hwmw1YWCQ06Efmeu/671d79f6b411f268b0471900dfea2f28/2026-10-14_Panigale-V4-MY27-360_0003_en-3.png",
+        "https://images.ctfassets.net/x7j9qwvpvr5s/13eHErCfmBdIEq1MPYN3JE/c68a57b1591d2f05540bb8edba2901c2/2026-10-14_Panigale-V4-MY27-360_0004_en-4.png",
+        "https://images.ctfassets.net/x7j9qwvpvr5s/qC9v96Q3fdGD270ZnkLYR/c0e71ee0446f209c1e1cd74f01724f3d/2026-10-14_Panigale-V4-MY27-360_0005_en-5.png",
+        "https://images.ctfassets.net/x7j9qwvpvr5s/7pafHWUDqtgAIgsT2UCceQ/85f369e3ea8fc2cf80fdb2e587e00780/2026-10-14_Panigale-V4-MY27-360_0006_en-6.png",
+        "https://images.ctfassets.net/x7j9qwvpvr5s/qGW0VAqQusEHzkx3kfocB/0ed6ed540517decf4e5d117b73d45aa5/2026-10-14_Panigale-V4-MY27-360_0007_en-7.png",
+        "https://images.ctfassets.net/x7j9qwvpvr5s/7bkYAUxe8bsviBjQRjoHJ7/1e5adc9c866027025730e413f1502e28/2026-10-14_Panigale-V4-MY27-360_0008_en-8.png",
+        "https://images.ctfassets.net/x7j9qwvpvr5s/aJHy6joMX0nmApRxdaL1R/a1aa803a3590d798ee71f51a233361b3/2026-10-14_Panigale-V4-MY27-360_0009_en-9.png",
+        "https://images.ctfassets.net/x7j9qwvpvr5s/17clQp4OV55KEnTilgmH7Q/d10bff45522ea66708dbe72649b411b5/2026-10-14_Panigale-V4-MY27-360_0010_en-10.png",
+        "https://images.ctfassets.net/x7j9qwvpvr5s/28PZ8F5I2nbR70F8yW5kRG/f9102c1d80a30c04e1aac877a1fbbfc8/2026-10-14_Panigale-V4-MY27-360_0011_en-11.png",
+        "https://images.ctfassets.net/x7j9qwvpvr5s/5e3q9w9uGlpwhSlgGhuSNH/3b3bdea72deb93c607d63c1ba9e1ab4c/2026-10-14_Panigale-V4-MY27-360_0012_en-12.png",
+        "https://images.ctfassets.net/x7j9qwvpvr5s/37vn6YywO43LWmo7OJKRv9/70ac4dceef7661e7ca43a6e6cd84bedd/2026-10-14_Panigale-V4-MY27-360_0013_en-13.png",
+        "https://images.ctfassets.net/x7j9qwvpvr5s/6lkkJyDKKf2sgX7A5sYNTx/3a09b2691b1f6f7b2726f243a74d21ec/2026-10-14_Panigale-V4-MY27-360_0014_en-14.png",
+        "https://images.ctfassets.net/x7j9qwvpvr5s/32WEIlUD2MXomkbA5JE0sH/e4d1fc0d0a581146d5b9aa67b689efc1/2026-10-14_Panigale-V4-MY27-360_0015_en-15.png",
+        "https://images.ctfassets.net/x7j9qwvpvr5s/1VOMGOI0J8XaaHTIesQsGd/e6d2e5c774e99247345c322749c3b839/2026-10-14_Panigale-V4-MY27-360_0016_en-16.png",
+        "https://images.ctfassets.net/x7j9qwvpvr5s/4qejjZuPHulWrAqJQMiEbM/53f40e1c4e4b428eff4bc72c63237407/2026-10-14_Panigale-V4-MY27-360_0017_en-17.png",
+        "https://images.ctfassets.net/x7j9qwvpvr5s/7kGN4pj9EuKZczBZ5rdz1H/596523e41edc62827b6551bb1756adad/2026-10-14_Panigale-V4-MY27-360_0018_en-18.png",
+        "https://images.ctfassets.net/x7j9qwvpvr5s/353OKzaVwgO3viYy1QPZ04/b2cd53fd466fc2ed9f7f05337e399b60/2026-10-14_Panigale-V4-MY27-360_0019_en-19.png"
+      ],
+      "V4 S": [
+        "https://images.ctfassets.net/x7j9qwvpvr5s/2iMiRLZ1mqw4iK18nEslYQ/82b6435fc00db7957be0f91331352914/2026-10-14_Panigale-V4-S-MY27-360_0000_en.png",
+        "https://images.ctfassets.net/x7j9qwvpvr5s/4J48yeqGhjuuxSZo6kEIJx/3ce1430498d95e3ab74d192bed0188f4/2026-10-14_Panigale-V4-S-MY27-360_0001_en-1.png",
+        "https://images.ctfassets.net/x7j9qwvpvr5s/1GPYPAQTchLWVE0mXSSNXd/52163c44eb360d8b8d15f44b242e3cfa/2026-10-14_Panigale-V4-S-MY27-360_0002_en-2.png",
+        "https://images.ctfassets.net/x7j9qwvpvr5s/6yzsQKzx70pQ3TisgaJIMX/98f9c8d69984474693d87330ffaf38dc/2026-10-14_Panigale-V4-S-MY27-360_0003_en-3.png",
+        "https://images.ctfassets.net/x7j9qwvpvr5s/426QXw4yQRdqbigQbEYRNe/7c887156a7b18e27f87687a1d6ce3476/2026-10-14_Panigale-V4-S-MY27-360_0004_en-4.png",
+        "https://images.ctfassets.net/x7j9qwvpvr5s/3bxCWCYJftKPIN7w3A9sR5/2e0f1c22000af85bcd8d627d5e56249a/2026-10-14_Panigale-V4-S-MY27-360_0005_en-5.png",
+        "https://images.ctfassets.net/x7j9qwvpvr5s/6lgHKQgmx1Khzwts1I64mo/6f66e05f59c476f1112505379374fa9d/2026-10-14_Panigale-V4-S-MY27-360_0006_en-6.png",
+        "https://images.ctfassets.net/x7j9qwvpvr5s/15idme56xW2kpj1rPTe20W/35f630a42bbb4230b30c4de97aaa70e8/2026-10-14_Panigale-V4-S-MY27-360_0007_en-7.png",
+        "https://images.ctfassets.net/x7j9qwvpvr5s/5waFFhDhh2feHKM8OlCiH4/a84b71df04b6f2f0f8b2e92a5de72066/2026-10-14_Panigale-V4-S-MY27-360_0008_en-8.png",
+        "https://images.ctfassets.net/x7j9qwvpvr5s/dHtz5k6AIRkiG6PHoCjr3/bdccf337402cee75102af93a9f7b8bfe/2026-10-14_Panigale-V4-S-MY27-360_0009_en-9.png",
+        "https://images.ctfassets.net/x7j9qwvpvr5s/6G35PojcFVwU615ZBCjY86/7e7a6696a6b3c18833c7d2554a334cdd/2026-10-14_Panigale-V4-S-MY27-360_0010_en-10.png",
+        "https://images.ctfassets.net/x7j9qwvpvr5s/4ewycYI8zqHVdpMnAu3Zne/69053d54b3525182fb152d8ca706eb6f/2026-10-14_Panigale-V4-S-MY27-360_0011_en-11.png",
+        "https://images.ctfassets.net/x7j9qwvpvr5s/6pII9oJsSLZoJ8W82DcjJo/1f34c62b50b8e7ee7b3919316f014dac/2026-10-14_Panigale-V4-S-MY27-360_0012_en-12.png",
+        "https://images.ctfassets.net/x7j9qwvpvr5s/6MSt06yOaSGEUKtyMiC3LZ/65ba05f991c8c798561aa74fada00b5b/2026-10-14_Panigale-V4-S-MY27-360_0013_en-13.png",
+        "https://images.ctfassets.net/x7j9qwvpvr5s/3tFF6alzPIirtFbBZuIDlH/9b7019c20a0405fe336923085ea39ceb/2026-10-14_Panigale-V4-S-MY27-360_0014_en-14.png",
+        "https://images.ctfassets.net/x7j9qwvpvr5s/3sypw8ht3eZ922R0uilTXb/0c94e7906e3f05c6b42d6b09aac8d419/2026-10-14_Panigale-V4-S-MY27-360_0015_en-15.png",
+        "https://images.ctfassets.net/x7j9qwvpvr5s/018g1HK5tGYhRV3JVyuTV4/65a5977dd77e63a99852e1b1bdf9f394/2026-10-14_Panigale-V4-S-MY27-360_0016_en-16.png",
+        "https://images.ctfassets.net/x7j9qwvpvr5s/7mNUUzD0rW7t8k6bAOusRi/dda56dbc64024c21f3d73f49cd0b39b0/2026-10-14_Panigale-V4-S-MY27-360_0017_en-17.png",
+        "https://images.ctfassets.net/x7j9qwvpvr5s/5TAnfvsazD5hl5Sh3KmovD/789ce2bbe48b70ef7a7aa89e835063ce/2026-10-14_Panigale-V4-S-MY27-360_0018_en-18.png",
+        "https://images.ctfassets.net/x7j9qwvpvr5s/7Hj8lrpQHEDfE7gkoudI1l/c12a1ab1040ac0e39288645da36fe006/2026-10-14_Panigale-V4-S-MY27-360_0019_en-19.png"
+      ]
+    }
+  }
+}

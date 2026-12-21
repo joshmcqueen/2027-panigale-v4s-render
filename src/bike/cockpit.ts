@@ -15,7 +15,6 @@ function part(parent:T.Group,name:string,p:P=[0,0,0]) {
 function surface(name:string,color:number,metalness:number,roughness:number) {
   return new T.MeshStandardMaterial({name,color,metalness,roughness})
 }
-const blue=surface('Öhlins blue',0x0099c6,.72,.22)
 const cast=surface('Cast aluminum pump',0x9a928d,.71,.45)
 const amber=surface('Smoked brake fluid',0x503423,.25,.16)
 const rocker=surface('Starter red',0xc61f32,.15,.46)
@@ -177,31 +176,16 @@ function yoke(root:T.Group) {
     outer.holes.push(h)
   }
   slab(7.7,2,.9)
+  // The fork tubes and their trim-specific adjusters belong to forks.ts.
   for (const s of [-1,1]) {
-    const fork=part(g,s>0?'Right fork top':'Left fork top',[0,0,s*105])
-    const section=(mat:T.Material,a:number,b:number,r:number,top=r,n=40)=>
-      cyl(fork,mat,[0,a,0],[0,b,0],r,n,top)
-    section(M.gold,-44,17,25.5)
+    const fork=part(g,s>0?'Right clamp':'Left clamp',[0,0,s*105])
+    const section=(mat:T.Material,a:number,b:number,r:number,top=r)=>
+      cyl(fork,mat,[0,a,0],[0,b,0],r,40,top)
     section(M.aluminum,-42,-15,32)
     section(M.gunmetal,-33,-29,32.2)
     section(M.aluminum,-15,-11,30,27)
     section(M.black,-10,10,31.3)
     section(M.gunmetal,10,11,28,27)
-    section(M.steel,17,20,25.5,24.1)
-    section(blue,20,21,18)
-    section(blue,21,26,18,18,6)
-    section(blue,26,27,18,16,6)
-    section(M.black,27,28,14)
-    section(M.rubber,28,32,12,9)
-    section(M.rubber,32,42,8.4,7)
-    for(let k=0;k<8;k++){
-      const x=21*Math.cos(k*pi/4), z=21*Math.sin(k*pi/4)
-      cyl(fork,M.gunmetal,[x,19.9,z],[x,20.12,z],1.6,10,1.3)
-    }
-    // Bow the electronic adjuster looms down into the space ahead
-    // of the top clamp, clear of the TFT in the rider's sight line.
-    tube(fork,M.rubber,[[0,40,0],[1,45,-s*5],[4,46,-s*12],[7,44,-s*19]],5.4)
-    tube(fork,M.black,[[7,44,-s*19],[14,36,-s*28],[26,24,-s*31],[39,16,-s*39],[40,-27,-s*48],[0,-76,-s*39]],3.6)
     box(fork,M.aluminum,[-17,-28,s*23],[19,24,17],4)
     bolt(fork,[-18,-16,s*23],[0,1,0],6)
   }

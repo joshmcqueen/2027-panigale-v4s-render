@@ -1,6 +1,7 @@
 import * as THREE from 'three'
 import { mergeVertices } from 'three/examples/jsm/utils/BufferGeometryUtils.js'
 import { M, bolt, tube, type P } from './kit'
+import type { Paint } from './paint'
 
 // Local bike axes in mm. The two foils share a canted endplate but leave an
 // open slot from the mounting saddle to the tip (V4S-013, 015, 047, 050).
@@ -20,7 +21,7 @@ const path = new THREE.CatmullRomCurve3(seam.map(p => new THREE.Vector3(...p)))
 // Loft smooth, closed sections. Section direction crossed with span direction
 // gives the exterior normal. Reverse the triangles for the left-hand casting.
 function shell(
-  name: string, side: Side, steps: number, around: number,
+  name: string, material: THREE.Material, side: Side, steps: number, around: number,
   point: (s: number, angle: number) => P,
 ) {
   const positions: number[] = [], indices: number[] = [], uv: number[] = []
@@ -51,7 +52,7 @@ function shell(
   geometry.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2))
   geometry.setIndex(indices)
   geometry.computeVertexNormals()
-  const mesh = new THREE.Mesh(geometry, M.red)
+  const mesh = new THREE.Mesh(geometry, material)
   mesh.name = name
   return mesh
 }
@@ -59,8 +60,8 @@ function shell(
 // A cosine distribution gives a rounded leading edge and a much smaller
 // trailing radius. Cant increases towards the outer end. The two elements
 // have different planforms, incidence, thickness taper and camber.
-function foil(side: Side, aft: boolean) {
-  return shell(aft ? 'Upper flap' : 'Main element', side, 24, 48, (s, angle) => {
+function foil(side: Side, aft: boolean, material: THREE.Material) {
+  return shell(aft ? 'Upper flap' : 'Main element', material, side, 24, 48, (s, angle) => {
     const t = (1 - Math.cos(angle)) / 2
     const bow = 4 * t * (1 - t)
     const sag = s * (0.16 + 0.84 * s)
@@ -74,8 +75,7 @@ function foil(side: Side, aft: boolean) {
   })
 }
 
-// V4S-003 side silhouette, aligned to V4S-049's close view of the diagonal
-// dark inlay. Keep the polished red return visible around the inlay.
+// V4S-003 side silhouette, aligned to V4S-049's close view of the diagonal.
 function contour(corners: [number, number, number][]) {
   const shape = new THREE.Shape()
   const points = corners.map(([x, y]) => new THREE.Vector2(x, y))
@@ -94,19 +94,32 @@ function contour(corners: [number, number, number][]) {
   return shape
 }
 
-function plate(side: Side, inlay: boolean) {
+// Both wing tips use the same projected graphic. The base V4 has no
+// diagonal at all. Paint under the clear coat keeps the edge continuous.
+function endplatePaint(paint: Paint) {
+  return paint.panel('Wing endplate',512,256,(ctx,finish,base)=>{
+    ctx.fillStyle = finish.id==='performance' ? '#ededf0' : finish.color
+    ctx.fillRect(0,0,512,256)
+    if (base || finish.id==='performance') return
+    ctx.setTransform(512/152,0,0,-256/83,-1405*512/152,691*256/83)
+    if (finish.id==='corse') {
+      ctx.fillStyle='#ededf0'
+      ctx.fill(new Path2D('M1400 671L1465 641L1486 643L1556 608H1400Z M1424 681L1477 656L1558 618V623L1478 665L1473 670L1424 693Z'))
+    } else {
+      ctx.fillStyle=finish.id==='black'?'#303135':'#131417'
+      ctx.fill(new Path2D('M1517 613L1447 687.5L1408 653.8L1427.5 618.8Z'))
+    }
+  })
+}
+
+function plate(side: Side, material: THREE.Material) {
   const outline = contour([
     [1554, 610, 7.5], [1555, 636, 4.5], [1448, 689, 5], [1407, 654, 5], [1427, 618, 4],
   ])
-  const graphic = contour([
-    [1517, 613, 1.6], [1447, 687.5, 1.6], [1408, 653.8, 5], [1427.5, 618.8, 4],
-  ])
-  const raw = inlay
-    ? new THREE.ShapeGeometry(graphic, 7).translate(0, 0, 3.22)
-    : new THREE.ExtrudeGeometry(outline, {
-        depth: 2.5, bevelEnabled: true, bevelSegments: 6,
-        bevelThickness: 1.8, bevelSize: 1.8, curveSegments: 8,
-      }).translate(0, 0, -1.25)
+  const raw = new THREE.ExtrudeGeometry(outline, {
+    depth: 2.5, bevelEnabled: true, bevelSegments: 6,
+    bevelThickness: 1.8, bevelSize: 1.8, curveSegments: 8,
+  }).translate(0, 0, -1.25)
   // Use a single smooth normal across the facets of the small edge radius.
   raw.deleteAttribute('normal')
   raw.deleteAttribute('uv')
@@ -130,12 +143,12 @@ function plate(side: Side, inlay: boolean) {
   }
   geo.setAttribute('uv', uv)
   geo.computeVertexNormals()
-  const mesh = new THREE.Mesh(geo, inlay ? M.blackPaint : M.red)
-  mesh.name = inlay ? 'Endplate diagonal graphic' : 'Radiused wing endplate'
+  const mesh = new THREE.Mesh(geo, material)
+  mesh.name = 'Radiused wing endplate'
   return mesh
 }
 
-function saddle(g: THREE.Group, side: Side) {
+function saddle(g: THREE.Group, side: Side, material: THREE.Material) {
   // Inboard flange and fastener positions are estimates. The actual
   // mounting face is hidden in the reference views.
   const section = (s: number, a: number): P => {
@@ -146,7 +159,7 @@ function saddle(g: THREE.Group, side: Side) {
     const depth = 13.4 - 1.7 * s - 5.8 * THREE.MathUtils.smoothstep(s, 0.63, 1)
     return [p.x + width * 0.51, p.y - depth + depth * r, p.z + width * 0.86]
   }
-  g.add(shell('Wing root fairing', side, 48, 32, section))
+  g.add(shell('Wing root fairing', material, side, 48, 32, section))
   const join: P[] = [
     [1516.7, 649.2, 111.8], [1517.1, 653.1, 112.2], [1515.3, 662.6, 108.9],
     [1513.6, 672.1, 106.1], [1513.1, 675.5, 105.3], ...seam,
@@ -159,14 +172,16 @@ function saddle(g: THREE.Group, side: Side) {
   }
 }
 
-export function wings(): THREE.Group {
+export function wings(paint: Paint): THREE.Group {
   const pair = new THREE.Group()
   pair.name = 'Dual-profile winglets'
+  const tip = endplatePaint(paint)
+  const blade = paint.solid('Wing blades',f=>f.id==='performance' ? '#ededf0' : f.color)
   for (const side of [-1, 1] as const) {
     const g = new THREE.Group()
     g.name = side > 0 ? 'Right winglet' : 'Left winglet'
-    g.add(foil(side, false), foil(side, true), plate(side, false), plate(side, true))
-    saddle(g, side)
+    g.add(foil(side, false, blade), foil(side, true, blade), plate(side, tip))
+    saddle(g, side, blade)
     pair.add(g)
   }
   return pair

@@ -1,86 +1,11 @@
 import * as THREE from 'three'
 import { M, bolt, cyl } from './kit'
+import type { Paint } from './paint'
+import { fairingArtwork } from './graphics'
 
 type Point = [number, number, number]
 type UV = (v: THREE.Vector3) => [number, number]
 const V = THREE.Vector3
-
-/** Orthographic placement across a curved surface. Ink is under the clear
- * layer, so the moving highlight is continuous at the edge of each letter. */
-function project(sign: number, x: number, y: number, width: number, angle: number): UV {
-  const c = Math.cos(angle), s = Math.sin(angle)
-  return p => {
-    const dx = p.x - x, dy = p.y - y
-    const u = .5 + sign * (c * dx + s * dy) / width
-    const v = .5 + (c * dy - s * dx) * 4 / width
-    // Let the texture's clamp-to-edge sampler do the clipping. Clamping
-    // vertices would stretch the lettering across the boundary triangles.
-    return [u, v]
-  }
-}
-
-// Vector outlines from the size and spacing of V4S-011, -037 and -054.
-// Unit square capitals first, transformed as a block to slant the lettering.
-function artwork(lower: boolean, sign: number): THREE.CanvasTexture {
-  const sheet = document.createElement('canvas')
-  sheet.width = 1024
-  sheet.height = 256
-  const c = sheet.getContext('2d')!
-  c.fillStyle = lower ? '#' + M.blackPaint.color.getHexString() : '#fff'
-  c.fillRect(0, 0, sheet.width, sheet.height)
-  function draw(x: number, d: string) {
-    c.save()
-    c.translate(x, 0)
-    c.fill(new Path2D(d), 'evenodd')
-    c.restore()
-  }
-  if (lower) {
-    c.translate(112, 66)
-    c.transform(1.59, 0, -.93, 1.2, 0, 0)
-    c.fillStyle = '#ed151d'
-    draw(0, 'M0 0H54L118 67L185 0H240L139 100H97Z')
-    draw(172, 'M0 55L92 0H167V55H190V78H167V100H121V78H0ZM63 55H121V21Z')
-    c.fillStyle = '#8d8e91'
-    draw(373, 'M0 76H119Q127 76 127 68V62H22Q0 62 0 45V22Q0 0 24 0H175V24H53Q46 24 46 32V38H153Q175 38 175 56V77Q175 100 152 100H0Z')
-  } else {
-    c.fillStyle = '#0e0e10'
-    c.save()
-    c.translate(86, 21)
-    c.transform(1.54, 0, -.271, 1.35, 0, 0)
-    draw(0, 'M0 0H51C89 0 106 16 106 50C106 84 86 100 52 100H0ZM43 27V73H48C60 73 64 64 64 50C64 36 60 27 48 27Z')
-    draw(114, 'M0 0H41V64Q41 75 51 75Q61 75 61 64V0H102V62Q102 103 51 103Q0 103 0 62Z')
-    draw(224, 'M105 40H62C61 28 59 24 52 24C44 24 42 33 42 50S44 76 52 76C60 76 61 70 62 60H105Q102 103 52 103Q0 103 0 50Q0 -3 52 -3Q103 -3 105 40Z')
-    draw(328, 'M0 100L34 0H89L121 100H77L74 84H46L43 100ZM51 61H69L60 22Z')
-    draw(438, 'M0 0H96V30H69V100H27V30H0Z')
-    draw(542, 'M0 0H41V100H0Z')
-    c.restore()
-    // The smaller signature is aligned to the leading end on the left side.
-    c.translate(sign > 0 ? 224 : 58, 179)
-    c.transform(1.39, 0, -.26, 1.23, 0, 0)
-    draw(0, 'M0 0H60Q66 0 66 5V19Q66 26 60 26H14V36H0ZM14 9V17H51Q53 17 53 15V11Q53 9 51 9Z')
-    draw(65, 'M0 36L29 0H52L81 36H64L59 29H22L17 36ZM29 21H52L41 7Z')
-    draw(151, 'M0 0H19L55 25V0H69V36H50L14 11V36H0Z')
-    draw(228, 'M0 0H14V36H0Z')
-    draw(250, 'M6 0H67V9H15V27H53V22H36V14H67V36H6Q0 36 0 30V6Q0 0 6 0Z')
-    draw(320, 'M0 36L29 0H52L81 36H64L59 29H22L17 36ZM29 21H52L41 7Z')
-    draw(405, 'M0 0H14V26H61V36H0Z')
-    draw(473, 'M0 0H63V9H14V14H62V22H14V27H63V36H0Z')
-  }
-  const texture = new THREE.CanvasTexture(sheet)
-  texture.colorSpace = THREE.SRGBColorSpace
-  texture.anisotropy = 8
-  texture.name = lower ? 'Chin • V4 S' : 'Flank • DUCATI PANIGALE'
-  return texture
-}
-
-function painted(lower: boolean, sign: number) {
-  const mat = (lower ? M.blackPaint : M.red).clone()
-  if (lower) mat.color.set(0xffffff)
-  mat.map = artwork(lower, sign)
-  mat.name = mat.map.name + (sign > 0 ? ' R' : ' L')
-  mat.side = THREE.DoubleSide
-  return mat
-}
 
 /** Interpolate an editable net of transverse sections. Roll the perimeter
  * inward so the lip has thickness when looking down a duct or up from below. */
@@ -212,42 +137,49 @@ const chin: Point[][] = [
   [[610,390,188],[631,336,190],[673,299,192],[724,286,197],[774,298,198],[812,331,199],[833,376,203],[845,389,204],[887,330,198]],
 ]
 
-function bodyHalf(parent: THREE.Group, s: number) {
+function bodyHalf(parent: THREE.Group, s: number, paint: Paint) {
+  const panel=(lower:boolean)=>paint.panel(
+    (lower?'Belly':'Flank')+(s>0?' R':' L'),lower?1280:1472,lower?800:1472,
+    (ctx,f,base)=>fairingArtwork(ctx,s,f,base,lower),
+  )
+  const flank=panel(false), belly=panel(true)
+  const above:UV=p=>[(p.x-704)/736,(p.y-96)/736]
+  const below:UV=p=>[(p.x-440)/640,(p.y-96)/400]
   const g = new THREE.Group()
   g.name = s > 0 ? 'Right fairing' : 'Left fairing'
   parent.add(g)
-  skin(g,s,'Upper duct shoulder',M.red,shoulder,undefined,7)
+  skin(g,s,'Upper duct shoulder',flank,shoulder,above,7)
   skin(g,s,'Cooling outlet',M.black,[
     [[830,492,182],[939,470,179],[1073,505,177],[1166,540,182],[1245,619,169]],
     [[838,511,182],[944,513,159],[1061,568,155],[1163,618,190],[1243,653,186]],
     [[853,536,177],[968,577,157],[1087,641,156],[1185,682,180],[1235,685,181]],
   ],undefined,4,0)
-  skin(g,s,'Heat extractor lip',M.red,[
+  skin(g,s,'Heat extractor lip',flank,[
     [[835,504,200],[863,496,207],[889,492,212],[930,489,216]],
     [[835,508,201],[869,509,197],[900,515,193],[949,501,188]],
     [[836,511,193],[873,509,177],[911,513,167],[949,518,171]],
-  ],undefined,4,1)
-  skin(g,s,'Duct at nose joint',M.red,[
+  ],above,4,1)
+  skin(g,s,'Duct at nose joint',flank,[
     [[1210,639,214],[1243,653,211],[1350,631,213],[1383,621,216]],
     [[1210,650,203],[1254,653,204],[1350,635,204],[1383,623,213]],
     [[1210,661,209],[1252,656,207],[1350,639,209],[1383,623,216]],
-  ],undefined,4,0)
-  skin(g,s,'Vent lower lip',M.red,[
+  ],above,4,0)
+  skin(g,s,'Vent lower lip',flank,[
     [[942,480,175],[997,509,179],[1081,550,164],[1172,591,169],[1233,629,171]],
     [[942,484,197],[997,511,208],[1081,558,201],[1172,610,190],[1241,646,192]],
     [[934,485,218],[998,518,235],[1086,569,232],[1169,617,220],[1243,654,211]],
-  ],undefined,4,.8)
-  skin(g,s,'Painted ram-air cheek',painted(false,s),leading,project(s,1168,576,225,.514),7)
+  ],above,4,.8)
+  skin(g,s,'Painted ram-air cheek',flank,leading,above,7)
   if (s < 0) {
     // Shallower cover on the alternator side with an extended red tip
     // which wraps across the top of the cap.
-    skin(g,s,'Alternator upper return',M.red,[
+    skin(g,s,'Alternator upper return',flank,[
       [[744,441,184],[788,444,189],[858,451,191],[905,440,191],[934,439,201]],
       [[764,462,188],[816,475,193],[858,475,196],[907,465,205],[962,470,213]],
       [[829,504,203],[850,498,207],[882,493,212],[934,486,218],[995,518,235]],
-    ])
+    ],above)
   }
-  const cheek = skin(g,s,'Oil cooler cheek',M.red,s > 0 ? gill : leftGill,undefined,6)
+  const cheek = skin(g,s,'Oil cooler cheek',flank,s > 0 ? gill : leftGill,above,6)
   skin(g,s,'Vertical gill throat',M.black,[
     [[1042,134,114],[1062,134,113],[1080,134,108]],
     [[1027,183,133],[1057,184,134],[1080,184,129]],
@@ -256,12 +188,12 @@ function bodyHalf(parent: THREE.Group, s: number) {
     [[1000,427,190],[1038,445,206],[1068,462,211]],
     [[984,492,203],[1004,499,223],[1028,508,221]],
   ],undefined,4,0)
-  skin(g,s,'Leading return into gill',M.red,[
+  skin(g,s,'Leading return into gill',flank,[
     leading.map(row => row[0]),
     [[1064,134,113],[1058,184,129],[1051,262,139],[1043,353,161],[1043,440,208],[1038,457,211],[1018,490,215],[997,519,219]],
-  ],undefined,5,0)
+  ],above,5,0)
 
-  // Fixed lettering on the glossy black fairing, independent of exhaust.
+  // The lower fairing carries the model badge or racing graphics.
   const lower = s > 0 ? chin : [
     [[478,293,151],[582,290,165],[700,244,168],[791,215,162],[854,161,139],[904,135,118],[972,133,122],[1042,132,122]],
     [[506,317,151],[630,308,172],[721,270,183],[794,244,179],[854,227,170],[910,193,163],[964,175,144],[1019,161,139]],
@@ -269,7 +201,7 @@ function bodyHalf(parent: THREE.Group, s: number) {
     [[649,421,143],[722,379,167],[767,336,182],[813,313,184],[854,305,181],[889,286,184],[917,267,182],[943,258,183]],
     [[747,465,151],[736,413,160],[757,364,168],[799,337,174],[828,331,175],[861,341,176],[887,358,178],[907,360,178]],
   ] satisfies Point[][]
-  skin(g,s,'V4 S belly fairing',painted(true,s),lower,project(s,862,231,162,-.224),5)
+  skin(g,s,'Belly fairing',belly,lower,below,5)
 
   // Rolled inner reveal. The bottom of the right opening already has a
   // guard on the clutch housing, so only its aft corner needs a return.
@@ -282,7 +214,7 @@ function bodyHalf(parent: THREE.Group, s: number) {
       return [centerX+(radius+dr)*Math.cos(angle),centerY+(radius+dr)*Math.sin(angle),z0+dz]
     }))
   }
-  skin(g,s,'Engine cover reveal',M.blackPaint,reveal,undefined,3,0)
+  skin(g,s,'Engine cover reveal',belly,reveal,below,3,0)
 
   // Flange beneath the sump. Both mufflers nest inside this recess. The
   // floor folds down towards the oil cooler, reaching the bike centreline.
@@ -292,9 +224,9 @@ function bodyHalf(parent: THREE.Group, s: number) {
       Math.max(131, y - depth * (x < 755 ? 35 : 57)),
       z * width,
     ])
-  skin(g,s,'Sump fairing return',M.blackPaint,[
+  skin(g,s,'Sump fairing return',belly,[
     flange(0,1.15),flange(.54,1),flange(.83,.7),flange(.97,.16),lower[0],
-  ],undefined,5,0)
+  ],below,5,0)
 
   // Only the two round black fasteners of this panel are exposed.
   for (const [x,y,z,r] of [[997,489,231,6.9],[1046,172,144,6]]) {
@@ -310,13 +242,14 @@ function bodyHalf(parent: THREE.Group, s: number) {
   }
 }
 
-export function side(): THREE.Group {
+export function side(paint: Paint): THREE.Group {
   const g = new THREE.Group()
   g.name = 'Fairings • cooling ducts and radiator surround'
-  bodyHalf(g,1)
-  bodyHalf(g,-1)
+  bodyHalf(g,1,paint)
+  bodyHalf(g,-1,paint)
+  const tunnel=paint.solid('Radiator duct', f=>f.id==='corse'?'#97131a':f.color)
   for (const s of [-1,1]) {
-    skin(g,s,'Radiator tunnel',M.red,[
+    skin(g,s,'Radiator tunnel',tunnel,[
       [[1044,145,85],[1067,136,90],[1117,132,91]],
       [[1051,197,135],[1096,192,127],[1126,189,117]],
       [[1072,283,169],[1111,277,160],[1141,275,151]],
@@ -328,10 +261,8 @@ export function side(): THREE.Group {
     ],undefined,4,.8)
   }
   // The deep chin returns sweep around the bottom of the oil cooler.
-  const shadedRed = M.red.clone()
-  shadedRed.name = 'Recessed radiator vanes'
-  shadedRed.color.setHex(0x880909)
-  shadedRed.clearcoat = .52
+  const vane=paint.solid('Recessed radiator vanes',f=>f.color)
+  paint.onChange(()=>{vane.color.multiplyScalar(.38)})
   for (const [height,front,reach,width,thickness] of [[146,1117,1016,101,14],[288,1127,1084,172,13],[338,1132,1085,176,11]]) {
     const sections: Point[][] = []
     for (const [d,h] of [[.96,-.48],[.42,-.5],[.08,-.39],[0,0],[.07,.36],[.4,.5],[1,.5]]) {
@@ -339,7 +270,7 @@ export function side(): THREE.Group {
         [front-(front-reach)*d-14*(1-k*k),height+h*thickness-1.7*(1-k*k),k*width],
       ))
     }
-    skin(g,1,'Cooler cross vane',height > 200 ? shadedRed : M.red,sections,undefined,3,0)
+    skin(g,1,'Cooler cross vane',height > 200 ? vane : paint.body,sections,undefined,3,0)
   }
   return g
 }

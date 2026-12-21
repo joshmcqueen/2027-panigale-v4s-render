@@ -7,10 +7,15 @@ const rake = THREE.MathUtils.degToRad(24)
 const span = 105
 const sin = Math.sin(rake)
 const cos = Math.cos(rake)
+const top = (885 - 300) / cos // Upper triple clamp in cockpit.ts
 
 // All coordinates in this module are relative to the front axle, in mm.
 const machined = new THREE.MeshStandardMaterial({ name: 'Turned alloy', color: 0xc6c8ca, roughness: .245, metalness: .89 })
-const casting = new THREE.MeshStandardMaterial({ name: 'Öhlins • satin cast foot', color: 0xa7a6a3, roughness: .46, metalness: .64 })
+const ohlinsFoot = new THREE.MeshStandardMaterial({ name: 'Öhlins • satin cast foot', color: 0xa7a6a3, roughness: .46, metalness: .64 })
+const showaFoot = new THREE.MeshStandardMaterial({ name: 'Showa • black cast foot', color: 0x303034, roughness: .47, metalness: .53 })
+const showaOuter = new THREE.MeshStandardMaterial({ name: 'Showa • graphite anodised', color: 0x47474c, roughness: .255, metalness: .78 })
+const adjuster = new THREE.MeshStandardMaterial({ name: 'Showa • red anodised adjuster', color: 0xab2019, roughness: .26, metalness: .68 })
+const blue = new THREE.MeshStandardMaterial({ name: 'Öhlins blue', color: 0x0099c6, roughness: .22, metalness: .72 })
 const slider = new THREE.MeshStandardMaterial({ name: 'Fork • polished inner', color: 0xf3e0b8, roughness: .14, metalness: .94 })
 const guard = new THREE.MeshStandardMaterial({ name: 'Mudguard • graphite satin', color: 0x35363a, roughness: .425, metalness: .23, side: THREE.DoubleSide })
 
@@ -30,7 +35,7 @@ function turned(g: THREE.Group, m: THREE.Material, profile: Profile, segments=48
 
 // V4S-052 + V4S-047. Sections run from beak to trailing edge, sweeping
 // across the crown, then down the side fairing ahead of each stanchion.
-function mudguard(g: THREE.Group) {
+function mudguard(g: THREE.Group, casting: THREE.Material) {
   const right: P[][] = [
     [[196,251,0],[161,276,0],[111,300,0],[46,316,0],[-30,318,0],[-95,304,0],[-161,275,0],[-207,245,0]],
     [[185,250,32],[151,273,32],[110,292,32],[47,307,32],[-29,309,32],[-93,297,32],[-152,271,32],[-195,242,32]],
@@ -117,32 +122,83 @@ function forkEmblem() {
   return new THREE.MeshStandardMaterial({name:'Öhlins • engraving',map,alphaTest:.45,metalness:.45,roughness:.43})
 }
 
-function tubes(g: THREE.Group, side: number, decal: THREE.Material|null) {
-  const leg=group(g,'Öhlins inverted fork')
+function forkCap(leg: THREE.Group, s: number, base: boolean) {
+  const cap=group(leg,base?'Showa manual adjusters':'Öhlins electronic adjuster')
+  cap.position.y=top
+  const section=(mat:THREE.Material,a:number,b:number,r:number,end=r,n=40)=>
+    cyl(cap,mat,[0,a,0],[0,b,0],r,n,end)
+  section(M.steel,17,20,25.5,24.1)
+  if(base){
+    // The two slotted screws follow the earlier BPF layout. MY27 cap
+    // dimensions are estimates as only the side of the cap is visible.
+    section(M.black,20,22,23,22)
+    section(M.gunmetal,22,26,21,20,6)
+    section(M.black,26,26.6,16)
+    for(const z of [-8,8]){
+      cyl(cap,M.steel,[0,26.5,z],[0,27,z],6,24)
+      cyl(cap,M.brass,[0,27,z],[0,28.5,z],4.6,24)
+      box(cap,M.black,[0,28.55,z],[1.2,.2,8])
+    }
+    return
+  }
+  section(blue,20,21,18)
+  section(blue,21,26,18,18,6)
+  section(blue,26,27,18,16,6)
+  section(M.black,27,28,14)
+  section(M.rubber,28,32,12,9)
+  section(M.rubber,32,42,8.4,7)
+  for(let k=0;k<8;k++){
+    const x=21*Math.cos(k*Math.PI/4), z=21*Math.sin(k*Math.PI/4)
+    cyl(cap,M.gunmetal,[x,19.9,z],[x,20.12,z],1.6,10,1.3)
+  }
+  // Bow the electronic adjuster looms clear of the TFT.
+  tube(cap,M.rubber,[[0,40,0],[1,45,-s*5],[4,46,-s*12],[7,44,-s*19]],5.4)
+  tube(cap,M.black,[[7,44,-s*19],[14,36,-s*28],[26,24,-s*31],[39,16,-s*39],[40,-27,-s*48],[0,-76,-s*39]],3.6)
+}
+
+function tubes(g: THREE.Group, side: number, base: boolean, casting: THREE.Material, decal: THREE.Material|null) {
+  const leg=group(g,base?'Showa BPF inverted fork':'Öhlins inverted fork')
   leg.rotation.z=rake
   leg.position.z=span*side
   // Lower socket casting tapered into the axle forging.
-  turned(leg,casting,[
+  // V4S-152. The Showa has a longer dark socket, chrome inner and a
+  // higher dust seal than the gold NPX unit. Both use 43 mm stanchions.
+  turned(leg,casting,base ? [
+    [16.5,12],[22,17],[24,24],[25,27],[25,48],[25.8,51],[26,52],
+    [26,99],[25,100],[21.6,100]
+  ] : [
     [16.5,12],[23.2,17],[24,23],[24.5,26],[27,28],[27.5,29],[27.5,34],
     [27,35],[26,36],[25.8,39],[25.8,65],[26.1,67],[27.6,69],[27.7,70],
     [27.7,74],[26.7,75],[23.5,75],[21.6,74]
   ],48)
   if(decal) turned(leg,decal,[[25.94,43],[25.94,62]],18,(side===1?0:Math.PI)-.74,1.48).name='Fork engraving'
-  turned(leg,slider,[[21.5,73],[21.5,197]],56).name='43 mm polished slider'
-  turned(leg,M.rubber,[[21.4,183],[22.8,183],[23.2,184],[23.2,186.8],[26.7,187.4],[27.5,188.1],[27.4,191],[25.7,192]])
-  turned(leg,machined,[[22.5,182.7],[23,183],[23.1,183.5],[23.1,184.6],[23,185]])
-  turned(leg,M.gold,[
+  if(base){
+    // Recessed adjuster behind the slider, visible on the V4 left profile.
+    const at=(d:number):P=>[-33-.74*d,33-.33*d,(120+.58*d)*side]
+    cyl(g,casting,at(-23),at(6),14,32,13)
+    cyl(g,adjuster,at(6),at(8),11.5,32,10.5)
+    bolt(g,at(8),[-.74,-.33,.58*side],6.5,M.steel)
+  }
+  const shift=base?25:0
+  turned(leg,base?M.chrome:slider,[[21.5,73+shift],[21.5,197+shift]],56).name='43 mm polished slider'
+  turned(leg,M.rubber,[[21.4,183],[22.8,183],[23.2,184],[23.2,186.8],[26.7,187.4],[27.5,188.1],[27.4,191],[25.7,192]]).position.y=shift
+  turned(leg,machined,[[22.5,182.7],[23,183],[23.1,183.5],[23.1,184.6],[23,185]]).position.y=shift
+  turned(leg,base?showaOuter:M.gold,base ? [
+    [24.9,215.8],[27.3,216.1],[27.5,216.5],[27.5,243],[27.2,244],[25.6,246],
+    [25.6,248],[26,249],[26,380],[26.4,381],[26.4,421],[25.5,425],[25.5,top+17]
+  ] : [
     [24.9,190.8],[27.3,191.1],[27.5,191.5],[27.5,207],[27.3,208],
     [26.3,211],[26,212],[26,225],[26.2,225.5],[26.2,259.5],[26,260],[26,380],
-    [26.4,381],[26.4,421],[26.2,422],[25.5,425],[25.5,547/cos]
-  ],64).name='Gold anodised outer tube'
-  // Lower yoke collar. The upper clamp, top caps and bars are in cockpit.ts.
+    [26.4,381],[26.4,421],[26.2,422],[25.5,425],[25.5,top+17]
+  ],64).name=base?'Graphite anodised outer tube':'Gold anodised outer tube'
+  forkCap(leg,side,base)
+  // Lower yoke collar. The upper clamp and bars are in cockpit.ts.
   turned(leg,M.gunmetal,[[25.6,400],[32,400],[33.5,401.5],[33.5,433.5],[32,435],[25.3,435]])
   box(leg,M.gunmetal,[-29,417,0],[24,34,30],4)
   for(const y of [410,425]) bolt(leg,[-32,y,side*15],[0,0,side],5.6,machined)
 }
 
-function axle(g: THREE.Group, side:number) {
+function axle(g: THREE.Group, side:number, casting:THREE.Material) {
   const socket=(m:THREE.Material,profile:Profile,segments=48)=>{
     const mesh=turned(g,m,profile,segments)
     mesh.rotation.x=side*Math.PI/2
@@ -169,7 +225,7 @@ function axle(g: THREE.Group, side:number) {
 
 // Beveled forged webs. The interfaces at (-97,83) and (-125,-13)
 // coincide with the two radial mount bores in brakes.ts.
-function radialMount(g:THREE.Group, side:number){
+function radialMount(g:THREE.Group, side:number, casting:THREE.Material){
   function web(points:[number,number][],z:number,depth:number,bevel:number){
     const outline=new THREE.Shape(points.map(([x,y])=>new THREE.Vector2(x,y)))
     const geo=new THREE.ExtrudeGeometry(outline,{depth,bevelSegments:3,bevelSize:bevel,bevelThickness:bevel,curveSegments:5})
@@ -261,19 +317,20 @@ function lines(g:THREE.Group,s:number){
   }
 }
 
-export function forks():THREE.Group {
+export function forks(base=false):THREE.Group {
   const assembly=new THREE.Group()
   assembly.name='Front suspension and mudguard'
   assembly.position.set(1477,300,0)
-  const decal=forkEmblem()
+  const decal=base?null:forkEmblem()
+  const casting=base?showaFoot:ohlinsFoot
   const lens=reflectorLens()
   const amber=new THREE.MeshStandardMaterial({name:'Amber lens rim',color:0xfa8008,roughness:.235})
-  mudguard(group(assembly,'Front fender'))
+  mudguard(group(assembly,'Front fender'),casting)
   for(const s of [-1,1]){
     const leg=group(assembly,s>0?'Right leg':'Left leg')
-    tubes(leg,s,decal)
-    axle(leg,s)
-    radialMount(leg,s)
+    tubes(leg,s,base,casting,decal)
+    axle(leg,s,casting)
+    radialMount(leg,s,casting)
     reflector(leg,s,lens,amber)
     lines(leg,s)
   }

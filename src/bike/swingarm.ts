@@ -289,9 +289,10 @@ function reservoirDecal(g:THREE.Group) {
   patch(g,label,rows.reverse(),2).name='Öhlins electronic suspension'
 }
 
-function suspension(g:THREE.Group) {
-  const shock=assembly(g,'Rear electronic monoshock and rocker')
-  const orange=new THREE.MeshStandardMaterial({name:'Öhlins spring enamel',color:0xffbe00,metalness:.24,roughness:.28})
+export function suspension(base=false):THREE.Group {
+  const shock=new THREE.Group()
+  shock.name=base?'Sachs adjustable monoshock':'Öhlins electronic monoshock'
+  const orange=new THREE.MeshStandardMaterial({name:'Spring enamel',color:0xffbe00,metalness:.24,roughness:.28})
   const spring=assembly(shock,'Spring and preload collars')
   spring.position.set(390,349,-32)
   spring.rotation.z=-.325
@@ -300,19 +301,20 @@ function suspension(g:THREE.Group) {
   }
   band(0,264,14,M.chrome)
   band(46,76,25,M.black)
-  band(103,245,26,M.gunmetal)
+  band(103,245,26,base?M.aluminum:M.gunmetal)
   band(51,60,42,M.steel)
   band(62,66,37,M.black)
-  band(180,189,43,M.steel,12)
-  band(189,198,42,M.aluminum,12)
-  band(198,231,30,M.aluminum)
-  for(let i=0;i<13;i++) band(200+i*2.1,201+i*2.1,30.6,M.steel,24)
-  band(230,248,34,M.black)
+  const top=base?200:180
+  band(top,top+9,43,M.steel,12)
+  band(top+9,top+18,42,M.aluminum,12)
+  band(top+18,231,30,M.aluminum)
+  for(let y=top+20;y<227;y+=2.1) band(y,y+1,30.6,M.steel,24)
+  band(230,248,34,base?M.aluminum:M.black)
   band(237,254,32,M.aluminum)
   const points=[]
   for(let j=0;j<=96;j++){
     const a=j/96*TAU*5.8
-    points.push(new THREE.Vector3(cos(a)*34,68+105*j/96,sin(a)*34))
+    points.push(new THREE.Vector3(cos(a)*34,68+(top-75)*j/96,sin(a)*34))
   }
   const springWire = new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(points),160,6.8,10),orange)
   springWire.name='Spring coil'
@@ -328,13 +330,31 @@ function suspension(g:THREE.Group) {
       bolt(shock,[x,y,z+7*s],[0,0,s],8,M.steel)
     }
   }
-  // V4S-067: gold bladder reservoir, two remote valves and rubber leads.
-  const res=assembly(shock,'Öhlins SV gas reservoir')
+  const res=assembly(shock,base?'Sachs gas reservoir':'Öhlins SV gas reservoir')
   res.position.set(425,603,-93)
   res.rotation.z=-.325
   const segment=(a:number,b:number,r:number,m:THREE.Material,r2=r) => {
     cyl(res,m,[a,0,0],[b,0,0],r,48,r2)
   }
+  if(base){
+    // Ducati MY27 base left profile: slimmer gold canister, a single
+    // mechanical compression adjuster and an unmarked silver body.
+    segment(-63,30,19,M.gold)
+    segment(-64,-63,18,M.brass,19)
+    segment(-64.5,-63.9,16.5,M.gunmetal)
+    segment(-65,-64.4,13,M.black)
+    bolt(res,[-65,0,0],[-1,0,0],5,M.steel)
+    segment(30,35,19,M.steel,18)
+    segment(35,59,18,M.aluminum)
+    cyl(res,M.aluminum,[54,0,58],[54,0,-15],17,32)
+    cyl(res,M.steel,[54,0,-15],[54,0,-17],15.8,32)
+    cyl(res,M.black,[54,0,-17],[54,0,-18],13.8,32)
+    cyl(res,M.brass,[54,0,-18],[54,0,-21],12.5,6)
+    cyl(res,M.steel,[54,0,-21],[54,0,-22],5,24)
+    box(res,M.gunmetal,[54,0,-22],[8,1.2,.5])
+    return shock
+  }
+  // V4S-067: gold bladder reservoir, two remote valves and rubber leads.
   segment(-42,36,24,M.gold)
   segment(-44,-41.95,23,M.brass,24.2)
   segment(-44.25,-44.05,20.4,M.gold)
@@ -356,11 +376,12 @@ function suspension(g:THREE.Group) {
   }
   box(res,M.black,[36,41,-31],[19,7,13],1.8)
   reservoirDecal(res)
+  return shock
 }
 
 export function swingarm():THREE.Group {
   const g=new THREE.Group()
-  g.name='Hollow swingarm and Öhlins suspension'
+  g.name='Hollow swingarm'
   const cast=new THREE.MeshStandardMaterial({name:'Satin graphite casting',color:0x343539,roughness:.47,metalness:.57,side:THREE.DoubleSide})
   const shaft=cyl(g,M.steel,[0,336,-151],[0,336,144],14,36)
   shaft.name='Rear spindle'
@@ -386,6 +407,5 @@ export function swingarm():THREE.Group {
   }
   hugger(g)
   chainCover(g)
-  suspension(g)
   return g
 }

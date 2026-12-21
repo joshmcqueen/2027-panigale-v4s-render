@@ -1,5 +1,7 @@
 import * as THREE from 'three'
 import { M, ball, bolt, box, cyl, tube } from './kit'
+import type { Paint } from './paint'
+import type { Finish } from './finishes'
 
 type P = [number, number, number]
 type YZ = [number, number]
@@ -145,7 +147,9 @@ function saddle(g: THREE.Group) {
 
 // The rim profile of the tray flares to a crisp edge just outside the
 // upholstery then folds inward. Lower shoulder matches the black subframe.
-function underSeat(g:THREE.Group) {
+const tailColor = (f:Finish) => f.id==='performance' ? '#111319' : f.color
+
+function underSeat(g:THREE.Group,paint:Paint) {
   const section = (x:number,top:number,w:number,y:number,z:number,drop:number,
     peak=top,inner=w*.63) =>
     ring(x,[
@@ -155,7 +159,19 @@ function underSeat(g:THREE.Group) {
       [y+drop,z+11],[y+4,z+2],[y,z],[y-1,z*.52],[y-1,0]
     ])
   // The same skin folds up from the seat edge to meet the tank.
-  loft(g,'Tail skin • seat surround',M.red,[
+  const waist=paint.panel('Seat surround',1024,256,(c,f)=>{
+    c.fillStyle=tailColor(f)
+    c.fillRect(0,0,1024,256)
+    if(f.id!=='corse') return
+    // Continue the white tank panel under the saddle. Measure the stripe
+    // from the raised outer edge of the seat surround, above the vents.
+    c.setTransform(4,0,0,-2,-480*4,830*2)
+    c.fillStyle='#ededf0'
+    c.fill(new Path2D('M483 749 L713 729 V838 H483Z'))
+    c.fillStyle=f.color
+    c.fill(new Path2D('M609 814 L623 791 L702 765 L706 784 Z'))
+  })
+  const surround=loft(g,'Tail skin • seat surround',waist,[
     section(53,929,48,912,35,6),section(75,919,85,896,42,10),
     section(106,902,114,866,47,13),section(143,887,126,827,62,16),
     section(181,866,136,801,76,27),section(212,852,144,792,84,25),
@@ -167,6 +183,10 @@ function underSeat(g:THREE.Group) {
     section(603,769,147,721,127,11,815,95),section(650,767,151,724,133,13,804,114),
     section(690,756,136,733,113,7,789,120),section(710,751,128,737,83,5,782,114)
   ],3,4)
+  const {position,uv}=surround.geometry.attributes
+  for(let i=0;i<position.count;i++) {
+    uv.setXY(i,(position.getX(i)-480)/256,(position.getY(i)-702)/128)
+  }
   // Small black relieved slots beneath the shoulders of the fairing.
   for (const s of sides) {
     const line:P[] = [[488,730,136*s],[499,728,137*s],[515,727,139*s],
@@ -198,13 +218,13 @@ function vent(g:THREE.Group,sign:number) {
   }
 }
 
-function tray(g:THREE.Group) {
+function tray(g:THREE.Group,material:THREE.Material) {
   // V4S-060 and 010 show the same ribbed red tray with both exhausts.
   const rib = (x:number,t:number,y:number,w:number) => ring(x,[
     [t,0],[t-2,w*.75],[t-7,w],[y+12,w*.91],[y+5,w*.86],
     [y+1,w*.76],[y,w*.67],[y,0]
   ])
-  loft(g,'Ribbed underseat tray',M.red,[
+  loft(g,'Ribbed underseat tray',material,[
     rib(231,779,766,51),rib(247,784,750,72),rib(279,779,720,82),
     rib(314,755,690,85),rib(357,732,652,86),rib(380,710,641,85),
     rib(413,699,637,75),rib(438,698,640,66),rib(451,690,655,42)
@@ -212,7 +232,7 @@ function tray(g:THREE.Group) {
   for(let i=0;i<7;i++) {
     const x = 263+15*i
     const y = 734.7-.872*(x-263)
-    const bar=box(g,M.red,[x,y,0],[7,5,99+4*Math.sin(i/6*Math.PI)],2.2)
+    const bar=box(g,material,[x,y,0],[7,5,99+4*Math.sin(i/6*Math.PI)],2.2)
     bar.rotation.z=-.725
   }
 
@@ -252,7 +272,28 @@ const shell:P[][] = [
   [[151,992,46],[155,988,51],[173,964,72],[211,916,118],[229,889,138],[236,880,141],[240,873,144],[257,841,153],[259,838,152],[260,836,146],[261,836,142]],
 ]
 
-function cowl(g:THREE.Group) {
+function cowl(g:THREE.Group,paint:Paint,material:THREE.Material) {
+  // The DC04 twin white streaks follow the curved return of the tail
+  // lamp. DP04 has a red tip and a small outlined V4 on either side.
+  const graphics=paint.panel('Solo cowl',1024,1024,(c,f)=>{
+    c.fillStyle=tailColor(f)
+    c.fillRect(0,0,1024,1024)
+    for(const sign of sides){
+      c.setTransform(4,0,0,3*sign,224,512)
+      if(f.id==='corse'){
+        c.fillStyle='#ededf0'
+        c.fill(new Path2D('M-38 14 L80 44 Q126 56 135 68 L162 106 Q70 85 -38 14 Z'))
+        c.fill(new Path2D('M-21 12 L80 34 Q97 37 107 46 Z'))
+      } else if(f.id==='performance'){
+        c.fillStyle='#e5090e'
+        c.fill(new Path2D('M-56 0 H6 L62 88 L-56 110 Z'))
+        c.transform(sign,.34*sign,-.23,1,124-27*sign,78-9*sign)
+        c.strokeStyle='#ededf0'
+        c.lineWidth=1.2
+        c.stroke(new Path2D('M0 0 H7 L16 8 L25 0 H32 L19 12 H13 Z M23 7 L37 0 H47 V7 H51 V10 H47 V12 H41 V10 H23 Z M32 7 H41 V3 Z'))
+      }
+    }
+  })
   // Return the lip under the panel to give even the trailing edge depth.
   for (const sign of sides) {
     const wing = shell.map(row=>{
@@ -264,12 +305,19 @@ function cowl(g:THREE.Group) {
       const profile = skin.concat(wall)
       return sign>0 ? profile : profile.reverse()
     })
-    loft(g,'Solo cowl • swept air channel',M.red,wing,3,5)
+    const panel=loft(g,'Solo cowl • swept air channel',graphics,wing,3,5)
+    const {position,uv}=panel.geometry.attributes
+    for(let i=0;i<position.count;i++) {
+      // Oblique projection wraps over the top edge instead of stretching
+      // the mark along the flat crown. Clamp beyond the painted area.
+      const q=1029-position.getY(i)+.28*Math.abs(position.getZ(i))
+      uv.setXY(i,(position.getX(i)+56)/256,.5-sign*q*3/1024)
+    }
 
     // Two stiffeners inside each air channel. They blend into the lower
     // panel and meet the inner wall well above the folded outer lip.
     for(const [x,y,inner,outer] of [[176,869,108,149],[219,851,122,163]]) {
-      cyl(g,M.red,[x,y-5,inner*sign],[x+1,y+4,outer*sign],5,14,6)
+      cyl(g,material,[x,y-5,inner*sign],[x+1,y+4,outer*sign],5,14,6)
     }
   }
 
@@ -453,13 +501,14 @@ export function plate(): THREE.Group {
   return carrier
 }
 
-export function tail(): THREE.Group {
+export function tail(paint:Paint): THREE.Group {
   const assembly=new THREE.Group()
-  assembly.name='Solo tail • Rosso Ducati'
-  underSeat(group(assembly,'Tail fairings'))
-  tray(group(assembly,'Undertray'))
+  assembly.name='Solo tail'
+  const material=paint.solid('Undertray and cowl returns',tailColor)
+  underSeat(group(assembly,'Tail fairings'),paint)
+  tray(group(assembly,'Undertray'),material)
   saddle(group(assembly,'Rider saddle'))
-  cowl(group(assembly,'Cowl and stop'))
+  cowl(group(assembly,'Cowl and stop'),paint,material)
   tailLights(group(assembly,'Twin tail lamps'))
   return assembly
 }

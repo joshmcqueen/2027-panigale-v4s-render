@@ -16,7 +16,12 @@ try{
    }
    if(!isUI){
      await page.waitForFunction(()=>window.garage?.ready,null,{timeout:12000})
-     await page.evaluate(({name,stance,parts})=>{window.garage.view(name);window.garage.set({stance:stance||'free',carbon:!!parts?.includes('C'),race:!!parts?.includes('T')})},{name,stance,parts})
+     await page.evaluate(({name,stance,parts})=>{
+       const race=!!parts?.includes('T')
+       window.garage.view(name)
+       // Keep the factory comparison consistent with the road-equipped WebGPU still.
+       window.garage.set({stance:stance||'free',carbon:!!parts?.includes('C'),race,plate:!race})
+     },{name,stance,parts})
      await page.waitForFunction(()=>window.garage?.stats().samples>=32,null,{timeout:20000})
      console.log(name,await page.evaluate(()=>window.garage.stats()))
    }else{await page.locator('#dock').waitFor();await page.locator('#start').waitFor({state:'detached'});await page.waitForTimeout(1000)}

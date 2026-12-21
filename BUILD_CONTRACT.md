@@ -10,14 +10,22 @@ The garage is in metres, with Y up. The bike uses millimetres internally, with X
 |---|---|
 | Rear axle | (0, 336, 0) |
 | Front axle | (1477, 300, 0) |
-| Rim bead diameter | 431.8 on both wheel sets |
+| Rim bead diameter | 431.8 on all three wheel sets |
 | Brake rotor diameter | 330 front, 245 rear |
 | Seat reference | (471, 850, 0) |
 | Swingarm pivot estimate | (595, 420, 0) |
 
 [model.ts](src/bike/model.ts) assembles named groups. [anchors.ts](src/bike/anchors.ts) places transforms at axle centers, the steering axis, suspension pivot, exhaust mounts, spool pickups and stand contacts. The static viewer batches compatible surfaces inside each replaceable assembly. Pass `false` to the Bike constructor to retain individual meshes for GLB export and future animation work. The current rig has no running suspension or rider simulation.
 
-The upright stock bike has forged wheels, treaded tires, a solo seat, low silencer and plate carrier. Carbon changes just the wheels. Titanium replaces the exhaust and matching belly panels and removes the plate carrier. The plate switch stores your preference for the stock exhaust independently. The solo seat is compatible with both. Wheel and exhaust selection stay independent of the garage pose. No stand is visible by default. The paddock pose pitches around the front contact point and lifts the back tire by about 37 mm. The kickstand pose leans left by about 12 degrees with a small pitch correction for tire curvature.
+## Models, finishes and equipment
+
+The garage starts on the Ducati Red V4 S with forged wheels, Öhlins suspension, treaded tires, a solo seat and the low silencer. Selecting the V4 changes the fairing and screen markings, lower panel color, wheels and suspension. The base bike has cast Y-spoke wheels, a Showa fork and a Sachs rear shock. It always uses Ducati Red. Returning to the S restores the previous S finish.
+
+[The finish list](src/bike/finishes.ts) follows the [worldwide configurator](references/finishes/configurator/README.md). Each bike has its own [paint materials and canvas textures](src/bike/paint.ts). Switching paint updates the existing materials on the nose, wings, sides, tank and tail. [Fairing graphics](src/bike/graphics.ts) use shared bike coordinates to continue artwork across panel seams. The [marketing guide](references/finishes/marketing/README.md) records sources for the visible trim differences. The source photos stay out of the viewer.
+
+The `plate` setting controls the mirrors, plate holder and rear indicators together. It starts off. Titanium replaces the exhaust and matching belly panels and hides both road assemblies while preserving the stock exhaust preference. The factory photo overlays and stock GLB captures explicitly enable road equipment. Carbon changes only the wheels.
+
+No stand is visible by default. The paddock pose pitches around the front contact point and lifts the back tire by about 37 mm. The kickstand pose leans left by about 12 degrees with a small pitch correction for tire curvature. Stance, camera, exhaust and carbon selections survive model and finish changes.
 
 ## Rendering
 
@@ -28,6 +36,6 @@ The upright stock bike has forged wheels, treaded tires, a solo seat, low silenc
 
 ## Model limits
 
-This is a photographic reconstruction of a pre-release US bike. The paint is a visual match. The exact top and underside contours, mirror widths, control locations, internal ducting, hidden brackets, headers and sensors, stand deployment and suspension sag are estimates. Tire profiles, tread spacing, markings and fine hardware are hand-built interpretations. The garage, telemetry display and pit-lane scenery are illustrative. No circuit survey or full lap is included.
+This is a photographic reconstruction using pre-release US specifications and worldwide finish references. Paint tones, surface gloss, decal placement, cast spoke thickness and fork cap details are visual estimates. The exact top and underside contours, mirror widths, control locations, internal ducting, hidden brackets, headers and sensors, stand deployment and suspension sag are estimates. Tire profiles, tread spacing, markings and fine hardware are hand-built interpretations. The garage, telemetry display and pit-lane scenery are illustrative. No circuit survey or full lap is included.
 
 The reference overlays align each side at the axle caps and the front at the tire contact patch. They compare an orthographic clay render to perspective photographs, some with a stand or different trim. They are useful for silhouette review and cannot establish a manufacturing tolerance.

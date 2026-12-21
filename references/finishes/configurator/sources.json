@@ -1,0 +1,871 @@
+{
+  "credit": "Ducati Motor Holding S.p.A.",
+  "model": "2027 Panigale V4 S",
+  "market": "WW",
+  "language": "en",
+  "product": "https://www.ducati.com/ww/en/bikes/panigale/panigale-v4-2027",
+  "configurator": "https://configurator.ducati.com/bikes/ww/en/superbike/panv4s7g",
+  "captured": "2026-12-21",
+  "finishes": [
+    {
+      "id": "R",
+      "name": "Ducati Red",
+      "category": "Icone | GLOSSY",
+      "swatch": "https://media.ducati.com/EPCResources/GRAPHICS/immagini_accessori/15/1582EE1D1304E6845C110C653C21C8D7.png"
+    },
+    {
+      "id": "G",
+      "name": "Ducati Yellow",
+      "category": "Icone | GLOSSY",
+      "swatch": "https://media.ducati.com/EPCResources/GRAPHICS/immagini_accessori/4F/4FF5F78251CC55FDC7F063BF2DE0F7E3.png"
+    },
+    {
+      "id": "THB",
+      "name": "Thrilling Black",
+      "category": "Style | GLOSSY",
+      "swatch": "https://media.ducati.com/EPCResources/GRAPHICS/immagini_accessori/AC/AC2A1E1428A6E30DDA901A56BA8159A1.png"
+    },
+    {
+      "id": "GPR",
+      "name": "Racing Red GP19",
+      "category": "Style | GLOSSY",
+      "swatch": "https://media.ducati.com/EPCResources/GRAPHICS/immagini_accessori/87/87999D73B909DE638ACF06F4F161162B.png"
+    },
+    {
+      "id": "AWS",
+      "name": "Arctic White Silk",
+      "category": "Sophistication | MATTE",
+      "swatch": "https://media.ducati.com/EPCResources/GRAPHICS/immagini_accessori/E4/E4C07E8D877575194AD3794A60B28874.png"
+    },
+    {
+      "id": "AG",
+      "name": "Aviator Grey",
+      "category": "Sophistication | MATTE",
+      "swatch": "https://media.ducati.com/EPCResources/GRAPHICS/immagini_accessori/46/461B7D3F2B86833B16D7435046AEBC4C.png"
+    },
+    {
+      "id": "DP04",
+      "name": "Performance Livery",
+      "category": "Performance | LIVERIES",
+      "swatch": "https://media.ducati.com/EPCResources/GRAPHICS/immagini_accessori/C9/C945011A5EB2880F437C7A786C908F75.png"
+    },
+    {
+      "id": "DC04",
+      "name": "Ducati Corse Livery",
+      "category": "Ducati Corse | LIVERIES",
+      "swatch": "https://media.ducati.com/EPCResources/GRAPHICS/immagini_accessori/1E/1E5C466276575F101EF04D9D26EAB570.png"
+    },
+    {
+      "id": "L01",
+      "name": "Viola Pasifae",
+      "category": "Lamborghini | Ad Personam",
+      "swatch": "https://media.ducati.com/EPCResources/GRAPHICS/immagini_accessori/12/12C5DE02CF7F07A3E77A6E55368E494B.png"
+    },
+    {
+      "id": "L02",
+      "name": "Arancio Xanto",
+      "category": "Lamborghini | Ad Personam",
+      "swatch": "https://media.ducati.com/EPCResources/GRAPHICS/immagini_accessori/74/74CC2C5E094E69D7A66B5A754E69E752.png"
+    },
+    {
+      "id": "L03",
+      "name": "Giallo Belenus",
+      "category": "Lamborghini | Ad Personam",
+      "swatch": "https://media.ducati.com/EPCResources/GRAPHICS/immagini_accessori/1F/1FDE699706C8D0A5F2D43C36078A3C3E.png"
+    },
+    {
+      "id": "L04",
+      "name": "Blu Uranus",
+      "category": "Lamborghini | Ad Personam",
+      "swatch": "https://media.ducati.com/EPCResources/GRAPHICS/immagini_accessori/06/067C45E4AB737993676FD4C50C39EC1E.png"
+    },
+    {
+      "id": "L05",
+      "name": "Verde Scandal",
+      "category": "Lamborghini | Ad Personam",
+      "swatch": "https://media.ducati.com/EPCResources/GRAPHICS/immagini_accessori/1B/1BA73C4D08F968131D0AFF3DD67FC1FB.png"
+    }
+  ],
+  "images": [
+    {
+      "finish": "R",
+      "view": 0,
+      "angle": "Right profile",
+      "file": "ducati-red-0.jpg",
+      "url": "https://cdn.prd.services.configurator.ducati.com/iod/WW/PANV4S7G/2800/N4IghgdglgtmAuUD2EDOIBcBtAugGhAGMwYBTAJzE1CgBNMRSAPeAfVTtNfJAF8DSEAG5RyKMhHjUQdBoKHcwhUvEqEA1iAJIADohToMoVPASkGAEQCCATT78QZU9Qc6xtAK6EpRmfQwgAApWAHIAagAsAMoA7ADiWiC6+mjShCgAZlAA5phYIADCYQAMpcUAzACsiUVlFQAcNSVl9QBMTWXlAIwxHaXlAJwDfcURxQBsiQBiAEIAsokASiD4REgekuQAngwA7ruJMEi0pAA2NqRgPBitxa0xvA7kpKhIpx4p0gAWpDlfPl1ivVio8gA",
+      "width": 2800,
+      "height": 1080,
+      "sha256": "ed4b358033e5e5d6d083c3b8fe27eff757a47dc3990061315e6ec68a13785520"
+    },
+    {
+      "finish": "R",
+      "view": 1,
+      "angle": "Left profile",
+      "file": "ducati-red-1.jpg",
+      "url": "https://cdn.prd.services.configurator.ducati.com/iod/WW/PANV4S7G/2800/N4IghgdglgtmAuUD2EDOIBcBtAugGhAGMwYBTAJzE1CgBNMRSAPeAfVTtNYBsQBfAqQgA3KORRkI8aiDoMhw1pUKl4ygNYgCSAA6IU6DKFTwEpBgBEAggE1+AkGVPUHO8bQCuhaUdn0MIAAKVgByAGoALADKAOwA4loguvpoMoQoAGZQAOaYWCAAwmEADKXFAMwArIlFZRUAHDUlZfUATE1l5QCMMR2l5QCcA33FEcUAbIkAYgBCALKJAEog+ERIHlLkAJ4MAO67iTBItKTcNqRg5Jitxa0xfA7kpKhI3B4pMgAWpDmfPl3FerFB5AA",
+      "width": 2800,
+      "height": 1080,
+      "sha256": "50a6b669ffdefe9d39e3892b51abb23503e0ea03adc1f7b9284a220045b84673"
+    },
+    {
+      "finish": "R",
+      "view": 2,
+      "angle": "Front three-quarter",
+      "file": "ducati-red-2.jpg",
+      "url": "https://cdn.prd.services.configurator.ducati.com/iod/WW/PANV4S7G/2800/N4IghgdglgtmAuUD2EDOIBcBtAugGhAGMwYBTAJzE1CgBNMRSAPeAfQGYAWVgM3JXggAvgVIQAblH4QyEQRhr0MjCa0qFS8dQGsQBJAAdEKdApCp4CUgwAiAQQCawkSDKXqLg-1oBXQvMUGAAU7ADkANU4AZQB2AHE9EENjNGoiFB4oAHNMLBAAYXCABhKi9gBWRMLSsoAOKuLS2oAmBtL2AEYYtpL2AE4+nqLOIoA2RIAxACEAWUSAJRB8dJ85cgBPBgB3LcSYJFpSABsHUjByTGai5pihF3JSVCQjnxS0gAtSbPf5DqLaop3IA",
+      "width": 2800,
+      "height": 1080,
+      "sha256": "44e95715f547b5b4504b0e076161901d52fd2d46f9cd40c77a16605aae54c18c"
+    },
+    {
+      "finish": "R",
+      "view": 3,
+      "angle": "Rear three-quarter",
+      "file": "ducati-red-3.jpg",
+      "url": "https://cdn.prd.services.configurator.ducati.com/iod/WW/PANV4S7G/2800/N4IghgdglgtmAuUD2EDOIBcBtAugGhAGMwYBTAJzE1CgBNMRSAPeAfQGYAWV80sckAF8CpCADco5FGQjxqIOg1FieYQqXiVCAaxAEkAB0Qp0GUKngJSDACIBBAJpDhIMpeouDU2gFdCcswV6DBAABTsAOQA1TgBlAHYAcT0QQ2M0eUIUADMoAHNMLBAAYSiABgqy9gBWFNLKqoAOOvLKxoAmFsr2AEZ4ror2AE4hgbLOMoA2FIAxACEAWRSAJRB8IiQfWXIATwYAd32UmCRaUgAbBz4BDHay9vjBF15UJHOfdPkAC1J8r4CemVGmUnkA",
+      "width": 2800,
+      "height": 1080,
+      "sha256": "2b1de1eb9a0adf29a00370561aa75c53100cd67d1e93825392b4a49974eb278d"
+    },
+    {
+      "finish": "R",
+      "view": 4,
+      "angle": "Front detail",
+      "file": "ducati-red-4.jpg",
+      "url": "https://cdn.prd.services.configurator.ducati.com/iod/WW/PANV4S7G/2800/N4IghgdglgtmAuUD2EDOIBcBtAugGhAGMwYBTAJzE1CgBNMRSAPeAfQGYAWVgM3JXgAbKAHMAFvFStBpSFAgiQAXwKkIANyj8IZCPGog6DNetaVCpeOYDWIAkgAOiFOgyhU8BKQYARAIIAmsoqIGSe1CEO-LQAroT6bob0GCAACn4AcgBqnADKAOwA4nYgjs5oBoQoPKKYWCAAwlkADK3N7ACsJU1t7QAc3S1tfQBMg23sAIz5463sAJzzs82czQBsJQBiAEIAsiUASiD4REgxeuQAngwA7jclMEi0pIIBsuSYI80j+Uoh5KRUEhBDFygYxKRRBJMJNmn1mn8gA",
+      "width": 2800,
+      "height": 1080,
+      "sha256": "b3ffcded5db1b7602357ad10e73776500dc49ac1315448ed2c666b92afa978c2"
+    },
+    {
+      "finish": "R",
+      "view": 5,
+      "angle": "Tank detail",
+      "file": "ducati-red-5.jpg",
+      "url": "https://cdn.prd.services.configurator.ducati.com/iod/WW/PANV4S7G/2800/N4IghgdglgtmAuUD2EDOIBcBtAugGhAGMwYBTAJzE1CgBNMRSAPeAfVTtNfkgGsQAvgVIQAblHIoyEeNRB0GI0a0qFS8VfwJIADohToMoVD3ikGAEQCCATUFCQZHtQc7JtAK6FZR+fQwgAApWAHIAagAsAMoA7ADiINp6yGhyhCgAZlAA5phYIADCYQAMpcUAzACsiYUlZeUAHDVFZcUNAEzNdRUAjDFd9QCcgwOlEcUAbDUAYgBCALI1AEog+ERIHjLkAJ4MAO57NTBItKQANjakYOSY7cXtMQIO5KSoSGce+hByABakOT8fD02sUnkA",
+      "width": 2800,
+      "height": 1080,
+      "sha256": "ba599e969223f4cb4c4635004de66cbdf207b90866c34969c37271cbdb8b00e5"
+    },
+    {
+      "finish": "G",
+      "view": 0,
+      "angle": "Right profile",
+      "file": "ducati-yellow-0.jpg",
+      "url": "https://cdn.prd.services.configurator.ducati.com/iod/WW/PANV4S7G/2800/N4IghgdglgtmAuUD2EDOIBcBtAugGhAGMwYBTAJzE1CgBNMRSAPeAfVTtNfJAF8DSEAG5RyKMhHjUQdBoKHcwhUvEqEA1iAJIADohToMoVPASkGAEQCCATT78QZU9Qc6xtAK6EpRmfQwgAApWAHIAagAsAMoA7ADiWiC6+mjShCgAZlAA5phYIADCYQAMpcUAzACsiUVlFQAcNSVl9QBMTWXlAIwxHaXlAJwDfcURxQBsiQBiAEIAsokJ+ERIHpLkAJ4MAO7biTBItKQANjakYDwYrcWtMbwO5KSoSMceKdIAFqQ5Hz5dxfVivcgA",
+      "width": 2800,
+      "height": 1080,
+      "sha256": "34d111e9b0ded52aa6439b55370f673ecbe40dbeb5c5db1b31244ab79cbb681b"
+    },
+    {
+      "finish": "G",
+      "view": 1,
+      "angle": "Left profile",
+      "file": "ducati-yellow-1.jpg",
+      "url": "https://cdn.prd.services.configurator.ducati.com/iod/WW/PANV4S7G/2800/N4IghgdglgtmAuUD2EDOIBcBtAugGhAGMwYBTAJzE1CgBNMRSAPeAfVTtNYBsQBfAqQgA3KORRkI8aiDoMhw1pUKl4ygNYgCSAA6IU6DKFTwEpBgBEAggE1+AkGVPUHO8bQCuhaUdn0MIAAKVgByAGoALADKAOwA4loguvpoMoQoAGZQAOaYWCAAwmEADKXFAMwArIlFZRUAHDUlZfUATE1l5QCMMR2l5QCcA33FEcUAbIkAYgBCALKJCfhESB5S5ACeDADu24kwSLSk3DakYOSYrcWtMXwO5KSoSNweKTIAFqQ57z5dxfXFO5AA",
+      "width": 2800,
+      "height": 1080,
+      "sha256": "1e5e3a56dadbe19d380c7f68b6f692138f8b35d9ef48d33b21638d54fede7560"
+    },
+    {
+      "finish": "G",
+      "view": 2,
+      "angle": "Front three-quarter",
+      "file": "ducati-yellow-2.jpg",
+      "url": "https://cdn.prd.services.configurator.ducati.com/iod/WW/PANV4S7G/2800/N4IghgdglgtmAuUD2EDOIBcBtAugGhAGMwYBTAJzE1CgBNMRSAPeAfQGYAWVgM3JXggAvgVIQAblH4QyEQRhr0MjCa0qFS8dQGsQBJAAdEKdApCp4CUgwAiAQQCawkSDKXqLg-1oBXQvMUGAAU7ADkANU4AZQB2AHE9EENjNGoiFB4oAHNMLBAAYXCABhKi9gBWRMLSsoAOKuLS2oAmBtL2AEYYtpL2AE4+nqLOIoA2RIAxACEAWUSE-HSfOXIATwYAdw3EmCRaUgAbB1IwckxmouaYoRdyUlQkA58UtIALUmzX+Q6i2qKboA",
+      "width": 2800,
+      "height": 1080,
+      "sha256": "e3f7078b04e96acf6f4f91e764a5733331333906b7a0e714fdffff7e9f13a3a8"
+    },
+    {
+      "finish": "G",
+      "view": 3,
+      "angle": "Rear three-quarter",
+      "file": "ducati-yellow-3.jpg",
+      "url": "https://cdn.prd.services.configurator.ducati.com/iod/WW/PANV4S7G/2800/N4IghgdglgtmAuUD2EDOIBcBtAugGhAGMwYBTAJzE1CgBNMRSAPeAfQGYAWV80sckAF8CpCADco5FGQjxqIOg1FieYQqXiVCAaxAEkAB0Qp0GUKngJSDACIBBAJpDhIMpeouDU2gFdCcswV6DBAABTsAOQA1TgBlAHYAcT0QQ2M0eUIUADMoAHNMLBAAYSiABgqy9gBWFNLKqoAOOvLKxoAmFsr2AEZ4ror2AE4hgbLOMoA2FIAxACEAWRTk-CIkH1lyAE8GAHddlJgkWlIAGwc+AQx2svb4wRdeVCRTn3T5AAtSfI+AnrLGmUHkA",
+      "width": 2800,
+      "height": 1080,
+      "sha256": "562a55cbb01396647093f7ea7ae2b01d1da0bd51a73418c33c27aaee57256997"
+    },
+    {
+      "finish": "G",
+      "view": 4,
+      "angle": "Front detail",
+      "file": "ducati-yellow-4.jpg",
+      "url": "https://cdn.prd.services.configurator.ducati.com/iod/WW/PANV4S7G/2800/N4IghgdglgtmAuUD2EDOIBcBtAugGhAGMwYBTAJzE1CgBNMRSAPeAfQGYAWVgM3JXgAbKAHMAFvFStBpSFAgiQAXwKkIANyj8IZCPGog6DNetaVCpeOYDWIAkgAOiFOgyhU8BKQYARAIIAmsoqIGSe1CEO-LQAroT6bob0GCAACn4AcgBqnADKAOwA4nYgjs5oBoQoPKKYWCAAwlkADK3N7ACsJU1t7QAc3S1tfQBMg23sAIz5463sAJzzs82czQBsJQBiAEIAsiXF+ERIMXrkAJ4MAO5XJTBItKSCAbLkmCPNI-lKIeSkqEhBDFygYxKRRBJMJNmn1mj8gA",
+      "width": 2800,
+      "height": 1080,
+      "sha256": "fa996890dab6f4a62f6b170785ac0226662a393c9297fb7f4c9856bf13adedc4"
+    },
+    {
+      "finish": "G",
+      "view": 5,
+      "angle": "Tank detail",
+      "file": "ducati-yellow-5.jpg",
+      "url": "https://cdn.prd.services.configurator.ducati.com/iod/WW/PANV4S7G/2800/N4IghgdglgtmAuUD2EDOIBcBtAugGhAGMwYBTAJzE1CgBNMRSAPeAfVTtNfkgGsQAvgVIQAblHIoyEeNRB0GI0a0qFS8VfwJIADohToMoVD3ikGAEQCCATUFCQZHtQc7JtAK6FZR+fQwgAApWAHIAagAsAMoA7ADiINp6yGhyhCgAZlAA5phYIADCYQAMpcUAzACsiYUlZeUAHDVFZcUNAEzNdRUAjDFd9QCcgwOlEcUAbDUAYgBCALI1CfhESB4y5ACeDADuOzUwSLSkADY2pGDkmO3F7TECDuSkqEgnHvoQcgAWpDlfPj02sUHkA",
+      "width": 2800,
+      "height": 1080,
+      "sha256": "3d2a9167708a8824397206939cb60f9662f66d66ad59a44a0e61cbe1619a31cd"
+    },
+    {
+      "finish": "THB",
+      "view": 0,
+      "angle": "Right profile",
+      "file": "thrilling-black-0.jpg",
+      "url": "https://cdn.prd.services.configurator.ducati.com/iod/WW/PANV4S7G/2800/N4IghgdglgtmAuUD2EDOIBcBtAugGhAGMwYBTAJzE1CgBNMRSAPeAfVTtNfJAF8DSEAG5RyKMhHjUQdBoKHcwhUvEqEA1iAJIADohToMoVPASkGAEQCCATT78QZU9Qc6xtAK6EpRmfQwgAApWAHIAagAsAMoA7ADiWiC6+mjShCgAZlAA5phYIADCYQAMpcUAzACsiUVlFQAcNSVl9QBMTWXlAIwxHaXlAJwDfcURxQBsiQBiAEIAsokAKgASMyD4REgekuQAngwA7geJMEi0pAA2NqRgPBitxa0xvA7kpKhIFx4p0gAWpDlfj4usV6sUXkA",
+      "width": 2800,
+      "height": 1080,
+      "sha256": "429f3f178c706dde27b866aadf80750b333022c54df68239324ae99ed6f34c59"
+    },
+    {
+      "finish": "THB",
+      "view": 1,
+      "angle": "Left profile",
+      "file": "thrilling-black-1.jpg",
+      "url": "https://cdn.prd.services.configurator.ducati.com/iod/WW/PANV4S7G/2800/N4IghgdglgtmAuUD2EDOIBcBtAugGhAGMwYBTAJzE1CgBNMRSAPeAfVTtNYBsQBfAqQgA3KORRkI8aiDoMhw1pUKl4ygNYgCSAA6IU6DKFTwEpBgBEAggE1+AkGVPUHO8bQCuhaUdn0MIAAKVgByAGoALADKAOwA4loguvpoMoQoAGZQAOaYWCAAwmEADKXFAMwArIlFZRUAHDUlZfUATE1l5QCMMR2l5QCcA33FEcUAbIkAYgBCALKJACoAEjMg+ERIHlLkAJ4MAO4HiTBItKTcNqRg5Jitxa0xfA7kpKhI3B4pMgAWpDk-HxdYr1YrPIA",
+      "width": 2800,
+      "height": 1080,
+      "sha256": "504a481b077a1ad064acb001400add40e852140b80cfef3bff549e8fac01bb81"
+    },
+    {
+      "finish": "THB",
+      "view": 2,
+      "angle": "Front three-quarter",
+      "file": "thrilling-black-2.jpg",
+      "url": "https://cdn.prd.services.configurator.ducati.com/iod/WW/PANV4S7G/2800/N4IghgdglgtmAuUD2EDOIBcBtAugGhAGMwYBTAJzE1CgBNMRSAPeAfQGYAWVgM3JXggAvgVIQAblH4QyEQRhr0MjCa0qFS8dQGsQBJAAdEKdApCp4CUgwAiAQQCawkSDKXqLg-1oBXQvMUGAAU7ADkANU4AZQB2AHE9EENjNGoiFB4oAHNMLBAAYXCABhKi9gBWRMLSsoAOKuLS2oAmBtL2AEYYtpL2AE4+nqLOIoA2RIAxACEAWUSAFQAJKZB8dJ85cgBPBgB3XcSYJFpSABsHUjByTGai5pihF3JSVCRTnxS0gAtSbK-5DpFWpFR5AA",
+      "width": 2800,
+      "height": 1080,
+      "sha256": "2aecef39d644546fd96b6011aadd60708660da715dd0cfcac265998b6b3b5771"
+    },
+    {
+      "finish": "THB",
+      "view": 3,
+      "angle": "Rear three-quarter",
+      "file": "thrilling-black-3.jpg",
+      "url": "https://cdn.prd.services.configurator.ducati.com/iod/WW/PANV4S7G/2800/N4IghgdglgtmAuUD2EDOIBcBtAugGhAGMwYBTAJzE1CgBNMRSAPeAfQGYAWV80sckAF8CpCADco5FGQjxqIOg1FieYQqXiVCAaxAEkAB0Qp0GUKngJSDACIBBAJpDhIMpeouDU2gFdCcswV6DBAABTsAOQA1TgBlAHYAcT0QQ2M0eUIUADMoAHNMLBAAYSiABgqy9gBWFNLKqoAOOvLKxoAmFsr2AEZ4ror2AE4hgbLOMoA2FIAxACEAWRSAFQAJOZB8IiQfWXIATwYAdyOUmCRaUgAbBz4BDHay9vjBF15UJCufdPkAC1J8r8Aj0yo0yq8gA",
+      "width": 2800,
+      "height": 1080,
+      "sha256": "9c7255efde120079338aa38a489f298b68468b66768b6083a248fdf0a3737ff8"
+    },
+    {
+      "finish": "THB",
+      "view": 4,
+      "angle": "Front detail",
+      "file": "thrilling-black-4.jpg",
+      "url": "https://cdn.prd.services.configurator.ducati.com/iod/WW/PANV4S7G/2800/N4IghgdglgtmAuUD2EDOIBcBtAugGhAGMwYBTAJzE1CgBNMRSAPeAfQGYAWVgM3JXgAbKAHMAFvFStBpSFAgiQAXwKkIANyj8IZCPGog6DNetaVCpeOYDWIAkgAOiFOgyhU8BKQYARAIIAmsoqIGSe1CEO-LQAroT6bob0GCAACn4AcgBqnADKAOwA4nYgjs5oBoQoPKKYWCAAwlkADK3N7ACsJU1t7QAc3S1tfQBMg23sAIz5463sAJzzs82czQBsJQBiAEIAsiUAKgAS2yD4REgxeuQAngwA7vclMEi0pIIBsuSYI80j+UoQuRSKgkIIYuUDGJSKIJJhJs0+s1AUA",
+      "width": 2800,
+      "height": 1080,
+      "sha256": "5b2520d3cbf940b33f3774deb030bd92246ac8caef1ba6c7811aadb98d05c033"
+    },
+    {
+      "finish": "THB",
+      "view": 5,
+      "angle": "Tank detail",
+      "file": "thrilling-black-5.jpg",
+      "url": "https://cdn.prd.services.configurator.ducati.com/iod/WW/PANV4S7G/2800/N4IghgdglgtmAuUD2EDOIBcBtAugGhAGMwYBTAJzE1CgBNMRSAPeAfVTtNfkgGsQAvgVIQAblHIoyEeNRB0GI0a0qFS8VfwJIADohToMoVD3ikGAEQCCATUFCQZHtQc7JtAK6FZR+fQwgAApWAHIAagAsAMoA7ADiINp6yGhyhCgAZlAA5phYIADCYQAMpcUAzACsiYUlZeUAHDVFZcUNAEzNdRUAjDFd9QCcgwOlEcUAbDUAYgBCALI1ACoAErMg+ERIHjLkAJ4MAO6HNTBItKQANjakYOSY7cXtMQIO5KSoSJce+hByABakHL-Hw9NrFV5AA",
+      "width": 2800,
+      "height": 1080,
+      "sha256": "1a52e6d8c1308d3a3cf23ceb495660e11954f1e2ffd8745cf32d8a30c9a8a0d3"
+    },
+    {
+      "finish": "GPR",
+      "view": 0,
+      "angle": "Right profile",
+      "file": "racing-red-gp19-0.jpg",
+      "url": "https://cdn.prd.services.configurator.ducati.com/iod/WW/PANV4S7G/2800/N4IghgdglgtmAuUD2EDOIBcBtAugGhAGMwYBTAJzE1CgBNMRSAPeAfVTtNfJAF8DSEAG5RyKMhHjUQdBoKHcwhUvEqEA1iAJIADohToMoVPASkGAEQCCATT78QZU9Qc6xtAK6EpRmfQwgAApWAHIAagAsAMoA7ADiWiC6+mjShCgAZlAA5phYIADCYQAMpcUAzACsiUVlFQAcNSVl9QBMTWXlAIwxHaXlAJwDfcURxQBsiQBiAEIAsolxgQBKIPhESB6S5ACeDADu+4kwSLSkADY2pGA8GK3FrTG8DuSkqEjnHinSABakOT8fF1ivVis8gA",
+      "width": 2800,
+      "height": 1080,
+      "sha256": "7983cf89620dd2e8f8be32088e8bf4351d1836d3140ccc44d97d8d67425db654"
+    },
+    {
+      "finish": "GPR",
+      "view": 1,
+      "angle": "Left profile",
+      "file": "racing-red-gp19-1.jpg",
+      "url": "https://cdn.prd.services.configurator.ducati.com/iod/WW/PANV4S7G/2800/N4IghgdglgtmAuUD2EDOIBcBtAugGhAGMwYBTAJzE1CgBNMRSAPeAfVTtNYBsQBfAqQgA3KORRkI8aiDoMhw1pUKl4ygNYgCSAA6IU6DKFTwEpBgBEAggE1+AkGVPUHO8bQCuhaUdn0MIAAKVgByAGoALADKAOwA4loguvpoMoQoAGZQAOaYWCAAwmEADKXFAMwArIlFZRUAHDUlZfUATE1l5QCMMR2l5QCcA33FEcUAbIkAYgBCALKJcYEASiD4REgeUuQAngwA7vuJMEi0pNw2pGDkmK3FrTF8DuSkqEjcHikyABakOd8+LrFerFJ5AA",
+      "width": 2800,
+      "height": 1080,
+      "sha256": "a0c3bcc221225ab41d58052d3e4a563d24044908b32dc7ba5d64839740df25bb"
+    },
+    {
+      "finish": "GPR",
+      "view": 2,
+      "angle": "Front three-quarter",
+      "file": "racing-red-gp19-2.jpg",
+      "url": "https://cdn.prd.services.configurator.ducati.com/iod/WW/PANV4S7G/2800/N4IghgdglgtmAuUD2EDOIBcBtAugGhAGMwYBTAJzE1CgBNMRSAPeAfQGYAWVgM3JXggAvgVIQAblH4QyEQRhr0MjCa0qFS8dQGsQBJAAdEKdApCp4CUgwAiAQQCawkSDKXqLg-1oBXQvMUGAAU7ADkANU4AZQB2AHE9EENjNGoiFB4oAHNMLBAAYXCABhKi9gBWRMLSsoAOKuLS2oAmBtL2AEYYtpL2AE4+nqLOIoA2RIAxACEAWUS4oIAlEHx0nzlyAE8GAHcdxJgkWlIAGwdSMHJMZqLmmKEXclJUJBOfFLSAC1Jsz-kOoq1IoPIA",
+      "width": 2800,
+      "height": 1080,
+      "sha256": "d6b2e4c873e866f98569ef743c4337256c37a32f897dd3f3ef9466db48dc3c5d"
+    },
+    {
+      "finish": "GPR",
+      "view": 3,
+      "angle": "Rear three-quarter",
+      "file": "racing-red-gp19-3.jpg",
+      "url": "https://cdn.prd.services.configurator.ducati.com/iod/WW/PANV4S7G/2800/N4IghgdglgtmAuUD2EDOIBcBtAugGhAGMwYBTAJzE1CgBNMRSAPeAfQGYAWV80sckAF8CpCADco5FGQjxqIOg1FieYQqXiVCAaxAEkAB0Qp0GUKngJSDACIBBAJpDhIMpeouDU2gFdCcswV6DBAABTsAOQA1TgBlAHYAcT0QQ2M0eUIUADMoAHNMLBAAYSiABgqy9gBWFNLKqoAOOvLKxoAmFsr2AEZ4ror2AE4hgbLOMoA2FIAxACEAWRTE0IAlEHwiJB9ZcgBPBgB3Q5SYJFpSABsHPgEMdrL2+MEXXlQkS590+QALUnyfgEemVGmUXkA",
+      "width": 2800,
+      "height": 1080,
+      "sha256": "48fae84308da143bd1b70302612187ac6dcdf47bf3ba10ccd3467ac8a630925e"
+    },
+    {
+      "finish": "GPR",
+      "view": 4,
+      "angle": "Front detail",
+      "file": "racing-red-gp19-4.jpg",
+      "url": "https://cdn.prd.services.configurator.ducati.com/iod/WW/PANV4S7G/2800/N4IghgdglgtmAuUD2EDOIBcBtAugGhAGMwYBTAJzE1CgBNMRSAPeAfQGYAWVgM3JXgAbKAHMAFvFStBpSFAgiQAXwKkIANyj8IZCPGog6DNetaVCpeOYDWIAkgAOiFOgyhU8BKQYARAIIAmsoqIGSe1CEO-LQAroT6bob0GCAACn4AcgBqnADKAOwA4nYgjs5oBoQoPKKYWCAAwlkADK3N7ACsJU1t7QAc3S1tfQBMg23sAIz5463sAJzzs82czQBsJQBiAEIAsiWFqQBKIPhESDF65ACeDADudyUwSLSkggGy5JgjzSP5SiFyKRUEhBDFygYxKRRBJMJNmn1mgCgA",
+      "width": 2800,
+      "height": 1080,
+      "sha256": "7c3ee15099d71077bf260384067420b513301f77dc8925f93d5cdef5d718c91c"
+    },
+    {
+      "finish": "GPR",
+      "view": 5,
+      "angle": "Tank detail",
+      "file": "racing-red-gp19-5.jpg",
+      "url": "https://cdn.prd.services.configurator.ducati.com/iod/WW/PANV4S7G/2800/N4IghgdglgtmAuUD2EDOIBcBtAugGhAGMwYBTAJzE1CgBNMRSAPeAfVTtNfkgGsQAvgVIQAblHIoyEeNRB0GI0a0qFS8VfwJIADohToMoVD3ikGAEQCCATUFCQZHtQc7JtAK6FZR+fQwgAApWAHIAagAsAMoA7ADiINp6yGhyhCgAZlAA5phYIADCYQAMpcUAzACsiYUlZeUAHDVFZcUNAEzNdRUAjDFd9QCcgwOlEcUAbDUAYgBCALI1cYEASiD4REgeMuQAngwA7gc1MEi0pAA2NqRg5Jjtxe0xAg7kpKhIFx76EHIAFqQcn8fD02sUXkA",
+      "width": 2800,
+      "height": 1080,
+      "sha256": "f99f2664690794525769e565077640ed7872692a7a4a7e4a107f14a851b0394b"
+    },
+    {
+      "finish": "AWS",
+      "view": 0,
+      "angle": "Right profile",
+      "file": "arctic-white-silk-0.jpg",
+      "url": "https://cdn.prd.services.configurator.ducati.com/iod/WW/PANV4S7G/2800/N4IghgdglgtmAuUD2EDOIBcBtAugGhAGMwYBTAJzE1CgBNMRSAPeAfVTtNfJAF8DSEAG5RyKMhHjUQdBoKHcwhUvEqEA1iAJIADohToMoVPASkGAEQCCATT78QZU9Qc6xtAK6EpRmfQwgAApWAHIAagAsAMoA7ADiWiC6+mjShCgAZlAA5phYIFYA6lGJAMJhAAxVFQDMAKxlldU1AByN1RUtAEztVTUAjDG9tQCcI8MRFQBsiQBiAEIAsiD4REgekuQAngwA7ruJMEi0pAA2NqRgPBhdFV0xvA7kpKhIpx4p0gAWpDlfPv1OhVHkA",
+      "width": 2800,
+      "height": 1080,
+      "sha256": "d167550442eb4e74c8feb2960a5294ad4114ea2b049394906f853fd1c73463d4"
+    },
+    {
+      "finish": "AWS",
+      "view": 1,
+      "angle": "Left profile",
+      "file": "arctic-white-silk-1.jpg",
+      "url": "https://cdn.prd.services.configurator.ducati.com/iod/WW/PANV4S7G/2800/N4IghgdglgtmAuUD2EDOIBcBtAugGhAGMwYBTAJzE1CgBNMRSAPeAfVTtNYBsQBfAqQgA3KORRkI8aiDoMhw1pUKl4ygNYgCSAA6IU6DKFTwEpBgBEAggE1+AkGVPUHO8bQCuhaUdn0MIAAKVgByAGoALADKAOwA4loguvpoMoQoAGZQAOaYWCBWAOpRiQDCYQAMVRUAzACsZZXVNQAcjdUVLQBM7VU1AIwxvbUAnCPDERUAbIkAYgBCALIg+ERIHlLkAJ4MAO67iTBItKTcNqRg5JhdFV0xfA7kpKhI3B4pMgAWpDmfPv2dCoPIA",
+      "width": 2800,
+      "height": 1080,
+      "sha256": "512159b7b050fd123b99e5c95be6e8555a5925b82c82a027a43f6fa832da66ac"
+    },
+    {
+      "finish": "AWS",
+      "view": 2,
+      "angle": "Front three-quarter",
+      "file": "arctic-white-silk-2.jpg",
+      "url": "https://cdn.prd.services.configurator.ducati.com/iod/WW/PANV4S7G/2800/N4IghgdglgtmAuUD2EDOIBcBtAugGhAGMwYBTAJzE1CgBNMRSAPeAfQGYAWVgM3JXggAvgVIQAblH4QyEQRhr0MjCa0qFS8dQGsQBJAAdEKdApCp4CUgwAiAQQCawkSDKXqLg-1oBXQvMUGAAU7ADkANU4AZQB2AHE9EENjNGoiFB4oAHNMLBA7AHUoxIBhcIAGSvL2AFZSiqr2AA56qvKmgCZWyvYARhju6oBOIcHOcoA2RIAxACEAWRB8dJ85cgBPBgB3LcSYJFpSABsHUjByTA7yjpihF3JSVCQjnxS0gAtSbPf5Xvbyu5AA",
+      "width": 2800,
+      "height": 1080,
+      "sha256": "72c67634b523f218719555206bb222fe03b8b5ccf58f9734ee506caf8897c36a"
+    },
+    {
+      "finish": "AWS",
+      "view": 3,
+      "angle": "Rear three-quarter",
+      "file": "arctic-white-silk-3.jpg",
+      "url": "https://cdn.prd.services.configurator.ducati.com/iod/WW/PANV4S7G/2800/N4IghgdglgtmAuUD2EDOIBcBtAugGhAGMwYBTAJzE1CgBNMRSAPeAfQGYAWV80sckAF8CpCADco5FGQjxqIOg1FieYQqXiVCAaxAEkAB0Qp0GUKngJSDACIBBAJpDhIMpeouDU2gFdCcswV6DBAABTsAOQA1TgBlAHYAcT0QQ2M0eUIUADMoAHNMLBA7AHVYlIBhKIAGWur2AFZKmrr2AA5muuq2gCZO2vYARnj++oBOMdHOaoA2FIAxACEAWRB8IiQfWXIATwYAd32UmCRaUgAbBz4BDB7qnvjBF15UJHOfdPkAC1J8r4DBt1qk8gA",
+      "width": 2800,
+      "height": 1080,
+      "sha256": "b4847af86dc90fbc7d352ec7ef86b5e0f2fb4be7c3f74472bc0fe6a4100705ec"
+    },
+    {
+      "finish": "AWS",
+      "view": 4,
+      "angle": "Front detail",
+      "file": "arctic-white-silk-4.jpg",
+      "url": "https://cdn.prd.services.configurator.ducati.com/iod/WW/PANV4S7G/2800/N4IghgdglgtmAuUD2EDOIBcBtAugGhAGMwYBTAJzE1CgBNMRSAPeAfQGYAWVgM3JXgAbKAHMAFvFStBpSFAgiQAXwKkIANyj8IZCPGog6DNetaVCpeOYDWIAkgAOiFOgyhU8BKQYARAIIAmsoqIGSe1CEO-LQAroT6bob0GCAACn4AcgBqnADKAOwA4nYgjs5oBoQoPKKYWCB+AOq5JQDCWQAMXR3sAKxtnd3sABwD3R3DAExjXewAjPkzPQCcy0ucHQBsJQBiAEIAsiD4REgxeuQAngwA7jclMEi0pIIBsuSYkx2T+Uoh5KRUEhBDFygYxKRRBJMHMJh0-kA",
+      "width": 2800,
+      "height": 1080,
+      "sha256": "92d6bd4b2c7ab848a70950502267aaf9aee3bea155e4d2958e110d571d2b8010"
+    },
+    {
+      "finish": "AWS",
+      "view": 5,
+      "angle": "Tank detail",
+      "file": "arctic-white-silk-5.jpg",
+      "url": "https://cdn.prd.services.configurator.ducati.com/iod/WW/PANV4S7G/2800/N4IghgdglgtmAuUD2EDOIBcBtAugGhAGMwYBTAJzE1CgBNMRSAPeAfVTtNfkgGsQAvgVIQAblHIoyEeNRB0GI0a0qFS8VfwJIADohToMoVD3ikGAEQCCATUFCQZHtQc7JtAK6FZR+fQwgAApWAHIAagAsAMoA7ADiINp6yGhyhCgAZlAA5phYIFYA6lGJIADCYQAM1ZUAzACspRU1dQAcTVU1rQBMHTW1AIwxfdW1AJxjI5URlQBspQBiAEIAsiD4REgeMuQAngwA7gelMEi0pAA2NqRg5Jjdld0xAg7kpKhIFx76EHIAFqQcn8fANKq1Ki8gA",
+      "width": 2800,
+      "height": 1080,
+      "sha256": "a9f76ed4c50c00482ef3eb6419721e95976044c742882f61f94ef74c66ff0d8d"
+    },
+    {
+      "finish": "AG",
+      "view": 0,
+      "angle": "Right profile",
+      "file": "aviator-grey-0.jpg",
+      "url": "https://cdn.prd.services.configurator.ducati.com/iod/WW/PANV4S7G/2800/N4IghgdglgtmAuUD2EDOIBcBtAugGhAGMwYBTAJzE1CgBNMRSAPeAfVTtNfJAF8DSEAG5RyKMhHjUQdBoKHcwhUvEqEA1iAJIADohToMoVPASkGAEQCCATT78QZU9Qc6xtAK6EpRmfQwgAApWAHIAagAsAMoA7ADiWiC6+mjShCgAZlAA5phYIFYJBADCYQAMFWUAzACsiaWV1QAc9eWVTQBMrZVVAIwx3RVVAJzDg2URZQBsiQBiAEIAsiD4REgekuQAngwA7ruJMEi0pAA2NqRgPBgdZR0xvA7kpKhIpx4p0gAWpDlfPr0yk0yo8gA",
+      "width": 2800,
+      "height": 1080,
+      "sha256": "1a018da3247330ac9176fdf11d3c1f0fbbe2217c6ce353204bc54a1c93ee8146"
+    },
+    {
+      "finish": "AG",
+      "view": 1,
+      "angle": "Left profile",
+      "file": "aviator-grey-1.jpg",
+      "url": "https://cdn.prd.services.configurator.ducati.com/iod/WW/PANV4S7G/2800/N4IghgdglgtmAuUD2EDOIBcBtAugGhAGMwYBTAJzE1CgBNMRSAPeAfVTtNYBsQBfAqQgA3KORRkI8aiDoMhw1pUKl4ygNYgCSAA6IU6DKFTwEpBgBEAggE1+AkGVPUHO8bQCuhaUdn0MIAAKVgByAGoALADKAOwA4loguvpoMoQoAGZQAOaYWCBWCQQAwmEADBVlAMwArImlldUAHPXllU0ATK2VVQCMMd0VVQCcw4NlEWUAbIkAYgBCALIg+ERIHlLkAJ4MAO67iTBItKTcNqRg5JgdZR0xfA7kpKhI3B4pMgAWpDmfPr1lJplB5AA",
+      "width": 2800,
+      "height": 1080,
+      "sha256": "83bd6c971dcd7c85e3457ea51191e0012a63b36a1ee4fa3151e6c444b9447fef"
+    },
+    {
+      "finish": "AG",
+      "view": 2,
+      "angle": "Front three-quarter",
+      "file": "aviator-grey-2.jpg",
+      "url": "https://cdn.prd.services.configurator.ducati.com/iod/WW/PANV4S7G/2800/N4IghgdglgtmAuUD2EDOIBcBtAugGhAGMwYBTAJzE1CgBNMRSAPeAfQGYAWVgM3JXggAvgVIQAblH4QyEQRhr0MjCa0qFS8dQGsQBJAAdEKdApCp4CUgwAiAQQCawkSDKXqLg-1oBXQvMUGAAU7ADkANU4AZQB2AHE9EENjNGoiFB4oAHNMLBA7BIIAYXCABnLS9gBWRJKKyoAOWrKKhoAmZor2AEYYzvL2AE5B-tLOUoA2RIAxACEAWRB8dJ85cgBPBgB3LcSYJFpSABsHUjByTDbStpihF3JSVCQjnxS0gAtSbPf5btKG0p3IA",
+      "width": 2800,
+      "height": 1080,
+      "sha256": "e167b835484c8eaa2c091eab46da767cf32a56ccc899585ccc29d0ee4f8a73d0"
+    },
+    {
+      "finish": "AG",
+      "view": 3,
+      "angle": "Rear three-quarter",
+      "file": "aviator-grey-3.jpg",
+      "url": "https://cdn.prd.services.configurator.ducati.com/iod/WW/PANV4S7G/2800/N4IghgdglgtmAuUD2EDOIBcBtAugGhAGMwYBTAJzE1CgBNMRSAPeAfQGYAWV80sckAF8CpCADco5FGQjxqIOg1FieYQqXiVCAaxAEkAB0Qp0GUKngJSDACIBBAJpDhIMpeouDU2gFdCcswV6DBAABTsAOQA1TgBlAHYAcT0QQ2M0eUIUADMoAHNMLBA7ZIIAYSiABmrK9gBWFIqa2oAORqqaloAmdpr2AEZ43ur2AE5R4crOSoA2FIAxACEAWRB8IiQfWXIATwYAd32UmCRaUgAbBz4BDC7KrvjBF15UJHOfdPkAC1J8r4D+pUWpUnkA",
+      "width": 2800,
+      "height": 1080,
+      "sha256": "4f2102eb812793ea1442b31c5daa2e15a791899a45ababd8d1fc83703825bb8d"
+    },
+    {
+      "finish": "AG",
+      "view": 4,
+      "angle": "Front detail",
+      "file": "aviator-grey-4.jpg",
+      "url": "https://cdn.prd.services.configurator.ducati.com/iod/WW/PANV4S7G/2800/N4IghgdglgtmAuUD2EDOIBcBtAugGhAGMwYBTAJzE1CgBNMRSAPeAfQGYAWVgM3JXgAbKAHMAFvFStBpSFAgiQAXwKkIANyj8IZCPGog6DNetaVCpeOYDWIAkgAOiFOgyhU8BKQYARAIIAmsoqIGSe1CEO-LQAroT6bob0GCAACn4AcgBqnADKAOwA4nYgjs5oBoQoPKKYWCB+xQQAwlkADB1t7ACsJa2dXQAcfe2dgwBMI53sAIz5Ux3sAJxLC22cbQBsJQBiAEIAsiD4REgxeuQAngwA7jclMEi0pIIBsuSY423j+Uoh5KRUEhBDFygYxKRRBJMDM2oM2n8gA",
+      "width": 2800,
+      "height": 1080,
+      "sha256": "af2fb413df2c02a5094bbc0f97f45cf0c999e430d4ed877897bfc66650114500"
+    },
+    {
+      "finish": "AG",
+      "view": 5,
+      "angle": "Tank detail",
+      "file": "aviator-grey-5.jpg",
+      "url": "https://cdn.prd.services.configurator.ducati.com/iod/WW/PANV4S7G/2800/N4IghgdglgtmAuUD2EDOIBcBtAugGhAGMwYBTAJzE1CgBNMRSAPeAfVTtNfkgGsQAvgVIQAblHIoyEeNRB0GI0a0qFS8VfwJIADohToMoVD3ikGAEQCCATUFCQZHtQc7JtAK6FZR+fQwgAApWAHIAagAsAMoA7ADiINp6yGhyhCgAZlAA5phYIFYJBADCYQAMFWUAzACsiSClldUAHPWNlc0ATG3lFVUAjDE9lVUAnKPDFRFlAGz1AGIAQgCyIPhESB4y5ACeDADu+-UwSLSkADY2pGDkmJ1lnTECDuSkqEjnHvoQcgAWpDlfj5+mVmmVnkA",
+      "width": 2800,
+      "height": 1080,
+      "sha256": "cfa94c626892fbf8aace9023d65c5b47f51ea521ddab19d4943c854993230673"
+    },
+    {
+      "finish": "DP04",
+      "view": 0,
+      "angle": "Right profile",
+      "file": "performance-livery-0.jpg",
+      "url": "https://cdn.prd.services.configurator.ducati.com/iod/WW/PANV4S7G/2800/N4IghgdglgtmAuUD2EDOIBcBtAugGhAGMwYBTAJzE1CgBNMRSAPeAfVTtNfJAF8DSEAG5RyKMhHjUQdBoKHcwhUvEqEA1iAJIADohToMoVPASkGAEQCCATT78QZU9Qc6xtAK6EpRmfQwgAApWAHIAagAsAMoA7ADiWiC6+mjShCgAZlAA5phYIADCYQAMpcUAzACsiUVlFQAcNSVl9QBMTWXlAIwxHaXlAJwDfcURxQBsiRaBo4kAYgBCALIg+ERIHpLkAJ4MAO57iTBItKQANjakYDwYrcWtMbwO5KSoSGceKdIAFqQ53z4usV6sUnkA",
+      "width": 2800,
+      "height": 1080,
+      "sha256": "079626606dbf380431c4fc16d082914c57eab846e1edd3ad14bcbf65a4a69314"
+    },
+    {
+      "finish": "DP04",
+      "view": 1,
+      "angle": "Left profile",
+      "file": "performance-livery-1.jpg",
+      "url": "https://cdn.prd.services.configurator.ducati.com/iod/WW/PANV4S7G/2800/N4IghgdglgtmAuUD2EDOIBcBtAugGhAGMwYBTAJzE1CgBNMRSAPeAfVTtNYBsQBfAqQgA3KORRkI8aiDoMhw1pUKl4ygNYgCSAA6IU6DKFTwEpBgBEAggE1+AkGVPUHO8bQCuhaUdn0MIAAKVgByAGoALADKAOwA4loguvpoMoQoAGZQAOaYWCAAwmEADKXFAMwArIlFZRUAHDUlZfUATE1l5QCMMR2l5QCcA33FEcUAbIkWgaOJAGIAQgCyIPhESB5S5ACeDADue4kwSLSk3DakYOSYrcWtMXwO5KSoSNweKTIAFqQ5Xz5dYr1YqPIA",
+      "width": 2800,
+      "height": 1080,
+      "sha256": "50d1049082439c56c3aa9c32baa8e6ac900b6ef7c3154e915cd10033f2271185"
+    },
+    {
+      "finish": "DP04",
+      "view": 2,
+      "angle": "Front three-quarter",
+      "file": "performance-livery-2.jpg",
+      "url": "https://cdn.prd.services.configurator.ducati.com/iod/WW/PANV4S7G/2800/N4IghgdglgtmAuUD2EDOIBcBtAugGhAGMwYBTAJzE1CgBNMRSAPeAfQGYAWVgM3JXggAvgVIQAblH4QyEQRhr0MjCa0qFS8dQGsQBJAAdEKdApCp4CUgwAiAQQCawkSDKXqLg-1oBXQvMUGAAU7ADkANU4AZQB2AHE9EENjNGoiFB4oAHNMLBAAYXCABhKi9gBWRMLSsoAOKuLS2oAmBtL2AEYYtpL2AE4+nqLOIoA2RJsg4cSAMQAhAFkQfHSfOXIATwYAd23EmCRaUgAbB1IwckxmouaYoRdyUlQkY58UtIALUmyP+Q6i2pFe5AA",
+      "width": 2800,
+      "height": 1080,
+      "sha256": "d0de4aed928418846549dfae4a6262513a12f71f9f8f5375407a1b43948854a6"
+    },
+    {
+      "finish": "DP04",
+      "view": 3,
+      "angle": "Rear three-quarter",
+      "file": "performance-livery-3.jpg",
+      "url": "https://cdn.prd.services.configurator.ducati.com/iod/WW/PANV4S7G/2800/N4IghgdglgtmAuUD2EDOIBcBtAugGhAGMwYBTAJzE1CgBNMRSAPeAfQGYAWV80sckAF8CpCADco5FGQjxqIOg1FieYQqXiVCAaxAEkAB0Qp0GUKngJSDACIBBAJpDhIMpeouDU2gFdCcswV6DBAABTsAOQA1TgBlAHYAcT0QQ2M0eUIUADMoAHNMLBAAYSiABgqy9gBWFNLKqoAOOvLKxoAmFsr2AEZ4ror2AE4hgbLOMoA2FJtQ8ZSAMQAhAFkQfCIkH1lyAE8GAHcDlJgkWlIAGwc+AQx2svb4wRdeVCQLn3T5AAtSfO+Aj0yo0ys8gA",
+      "width": 2800,
+      "height": 1080,
+      "sha256": "b0c0e3c006bb3158e668950c9f71178cbb0dd87c1ad69fbfde77d70355350baa"
+    },
+    {
+      "finish": "DP04",
+      "view": 4,
+      "angle": "Front detail",
+      "file": "performance-livery-4.jpg",
+      "url": "https://cdn.prd.services.configurator.ducati.com/iod/WW/PANV4S7G/2800/N4IghgdglgtmAuUD2EDOIBcBtAugGhAGMwYBTAJzE1CgBNMRSAPeAfQGYAWVgM3JXgAbKAHMAFvFStBpSFAgiQAXwKkIANyj8IZCPGog6DNetaVCpeOYDWIAkgAOiFOgyhU8BKQYARAIIAmsoqIGSe1CEO-LQAroT6bob0GCAACn4AcgBqnADKAOwA4nYgjs5oBoQoPKKYWCAAwlkADK3N7ACsJU1t7QAc3S1tfQBMg23sAIz5463sAJzzs82czQBsJT6pKyUAYgBCALIg+ERIMXrkAJ4MAO63JTBItKSCAbLkmCPNI-lKIeRSKgkIIYuUDGJSKIJJhJs0+s1-kA",
+      "width": 2800,
+      "height": 1080,
+      "sha256": "c67c291470e7a6b83ee9b640424ce3c245ac27b47d0d87bb0d4ee0320e15cdeb"
+    },
+    {
+      "finish": "DP04",
+      "view": 5,
+      "angle": "Tank detail",
+      "file": "performance-livery-5.jpg",
+      "url": "https://cdn.prd.services.configurator.ducati.com/iod/WW/PANV4S7G/2800/N4IghgdglgtmAuUD2EDOIBcBtAugGhAGMwYBTAJzE1CgBNMRSAPeAfVTtNfkgGsQAvgVIQAblHIoyEeNRB0GI0a0qFS8VfwJIADohToMoVD3ikGAEQCCATUFCQZHtQc7JtAK6FZR+fQwgAApWAHIAagAsAMoA7ADiINp6yGhyhCgAZlAA5phYIADCYQAMpcUAzACsiYUlZeUAHDVFZcUNAEzNdRUAjDFd9QCcgwOlEcUAbDUWgcURNQBiAEIAsiD4REgeMuQAngwA7gc1MEi0pAA2NqRg5Jjtxe0xAg7kpKhIFx76EHIAFqQcn8fD02sUXkA",
+      "width": 2800,
+      "height": 1080,
+      "sha256": "74541faade6822a3b1c7df8bf0ce2f75cb467dd12933e02854d06273fd002c65"
+    },
+    {
+      "finish": "DC04",
+      "view": 0,
+      "angle": "Right profile",
+      "file": "ducati-corse-livery-0.jpg",
+      "url": "https://cdn.prd.services.configurator.ducati.com/iod/WW/PANV4S7G/2800/N4IghgdglgtmAuUD2EDOIBcBtAugGhAGMwYBTAJzE1CgBNMRSAPeAfVTtNfJAF8DSEAG5RyKMhHjUQdBoKHcwhUvEqEA1iAJIADohToMoVPASkGAEQCCATT78QZU9Qc6xtAK6EpRmfQwgAApWAHIAagAsAMoA7ADiWiC6+mjShCgAZlAA5phYIADCYQAMpcUAzACsiUVlFQAcNSVl9QBMTWXlAIwxHaXlAJwDfcURxQBsiRYFo4kAYgBCALIg+ERIHpLkAJ4MAO57iTBItKQANjakYDwYrcWtMbwO5KSoSGceKdIAFqQ53z4usV6sUnkA",
+      "width": 2800,
+      "height": 1080,
+      "sha256": "6c80641b4110cf16a56264a5f63ff8236827d0f9a2df214c69e5d68bde9cce9a"
+    },
+    {
+      "finish": "DC04",
+      "view": 1,
+      "angle": "Left profile",
+      "file": "ducati-corse-livery-1.jpg",
+      "url": "https://cdn.prd.services.configurator.ducati.com/iod/WW/PANV4S7G/2800/N4IghgdglgtmAuUD2EDOIBcBtAugGhAGMwYBTAJzE1CgBNMRSAPeAfVTtNYBsQBfAqQgA3KORRkI8aiDoMhw1pUKl4ygNYgCSAA6IU6DKFTwEpBgBEAggE1+AkGVPUHO8bQCuhaUdn0MIAAKVgByAGoALADKAOwA4loguvpoMoQoAGZQAOaYWCAAwmEADKXFAMwArIlFZRUAHDUlZfUATE1l5QCMMR2l5QCcA33FEcUAbIkWBaOJAGIAQgCyIPhESB5S5ACeDADue4kwSLSk3DakYOSYrcWtMXwO5KSoSNweKTIAFqQ5Xz5dYr1YqPIA",
+      "width": 2800,
+      "height": 1080,
+      "sha256": "f6edc9c5c69571cb1d860779988b958cec646318301a99ea6b03af62493e6fa0"
+    },
+    {
+      "finish": "DC04",
+      "view": 2,
+      "angle": "Front three-quarter",
+      "file": "ducati-corse-livery-2.jpg",
+      "url": "https://cdn.prd.services.configurator.ducati.com/iod/WW/PANV4S7G/2800/N4IghgdglgtmAuUD2EDOIBcBtAugGhAGMwYBTAJzE1CgBNMRSAPeAfQGYAWVgM3JXggAvgVIQAblH4QyEQRhr0MjCa0qFS8dQGsQBJAAdEKdApCp4CUgwAiAQQCawkSDKXqLg-1oBXQvMUGAAU7ADkANU4AZQB2AHE9EENjNGoiFB4oAHNMLBAAYXCABhKi9gBWRMLSsoAOKuLS2oAmBtL2AEYYtpL2AE4+nqLOIoA2RJt84cSAMQAhAFkQfHSfOXIATwYAd23EmCRaUgAbB1IwckxmouaYoRdyUlQkY58UtIALUmyP+Q6i2pFe5AA",
+      "width": 2800,
+      "height": 1080,
+      "sha256": "d6c379f13b3f09bae5e7d835923dcf8042ddacd59a885e84e72fad033399539a"
+    },
+    {
+      "finish": "DC04",
+      "view": 3,
+      "angle": "Rear three-quarter",
+      "file": "ducati-corse-livery-3.jpg",
+      "url": "https://cdn.prd.services.configurator.ducati.com/iod/WW/PANV4S7G/2800/N4IghgdglgtmAuUD2EDOIBcBtAugGhAGMwYBTAJzE1CgBNMRSAPeAfQGYAWV80sckAF8CpCADco5FGQjxqIOg1FieYQqXiVCAaxAEkAB0Qp0GUKngJSDACIBBAJpDhIMpeouDU2gFdCcswV6DBAABTsAOQA1TgBlAHYAcT0QQ2M0eUIUADMoAHNMLBAAYSiABgqy9gBWFNLKqoAOOvLKxoAmFsr2AEZ4ror2AE4hgbLOMoA2FJti8ZSAMQAhAFkQfCIkH1lyAE8GAHcDlJgkWlIAGwc+AQx2svb4wRdeVCQLn3T5AAtSfO+Aj0yo0ys8gA",
+      "width": 2800,
+      "height": 1080,
+      "sha256": "9f1f2bf616592ccb22c3a59c24555bb50dea803e2f37109fad1ecedd011c2848"
+    },
+    {
+      "finish": "DC04",
+      "view": 4,
+      "angle": "Front detail",
+      "file": "ducati-corse-livery-4.jpg",
+      "url": "https://cdn.prd.services.configurator.ducati.com/iod/WW/PANV4S7G/2800/N4IghgdglgtmAuUD2EDOIBcBtAugGhAGMwYBTAJzE1CgBNMRSAPeAfQGYAWVgM3JXgAbKAHMAFvFStBpSFAgiQAXwKkIANyj8IZCPGog6DNetaVCpeOYDWIAkgAOiFOgyhU8BKQYARAIIAmsoqIGSe1CEO-LQAroT6bob0GCAACn4AcgBqnADKAOwA4nYgjs5oBoQoPKKYWCAAwlkADK3N7ACsJU1t7QAc3S1tfQBMg23sAIz5463sAJzzs82czQBsJT4NKyUAYgBCALIg+ERIMXrkAJ4MAO63JTBItKSCAbLkmCPNI-lKIeRSKgkIIYuUDGJSKIJJhJs0+s1-kA",
+      "width": 2800,
+      "height": 1080,
+      "sha256": "4a986a6b71ab7950eba2d37de8639d3d120c0efd3588a3bae6f1c6754272ac1e"
+    },
+    {
+      "finish": "DC04",
+      "view": 5,
+      "angle": "Tank detail",
+      "file": "ducati-corse-livery-5.jpg",
+      "url": "https://cdn.prd.services.configurator.ducati.com/iod/WW/PANV4S7G/2800/N4IghgdglgtmAuUD2EDOIBcBtAugGhAGMwYBTAJzE1CgBNMRSAPeAfVTtNfkgGsQAvgVIQAblHIoyEeNRB0GI0a0qFS8VfwJIADohToMoVD3ikGAEQCCATUFCQZHtQc7JtAK6FZR+fQwgAApWAHIAagAsAMoA7ADiINp6yGhyhCgAZlAA5phYIADCYQAMpcUAzACsiYUlZeUAHDVFZcUNAEzNdRUAjDFd9QCcgwOlEcUAbDUWBcURNQBiAEIAsiD4REgeMuQAngwA7gc1MEi0pAA2NqRg5Jjtxe0xAg7kpKhIFx76EHIAFqQcn8fD02sUXkA",
+      "width": 2800,
+      "height": 1080,
+      "sha256": "b10381f12104295100c647064b63c3e915cb6942c5f210b6293a541722c2824e"
+    },
+    {
+      "finish": "L01",
+      "view": 0,
+      "angle": "Right profile",
+      "file": "viola-pasifae-0.jpg",
+      "url": "https://cdn.prd.services.configurator.ducati.com/iod/WW/PANV4S7G/2800/N4IghgdglgtmAuUD2EDOIBcBtAugGhAGMwYBTAJzE1CgBNMRSAPeAfVTtNfJAF8DSEAG5RyKMhHjUQdBoKHcwhUvEqEA1iAJIADohToMoVPASkGAEQCCATT78QZU9Qc6xtAK6EpRmfQwgAApWAHIAagAsAMoA7ADiWiC6+mjShCgAZlAA5phYIADCYQAMpcUAzACsiUVlFQAcNSVl9QBMTWXlAIwxHaXlAJwDfcURxQBsiQBiAEIAsokAMsVdIPhESB6S5ACeDADu+4kwSLSkADY2pGA8GK3FrTG8DuSkqEjnHinSABakOT8fF1ivVis8gA",
+      "width": 2800,
+      "height": 1080,
+      "sha256": "5452a640722536d42d0d343cde6e0786aa37bae2d016d14e3ee05385627d0b10"
+    },
+    {
+      "finish": "L01",
+      "view": 1,
+      "angle": "Left profile",
+      "file": "viola-pasifae-1.jpg",
+      "url": "https://cdn.prd.services.configurator.ducati.com/iod/WW/PANV4S7G/2800/N4IghgdglgtmAuUD2EDOIBcBtAugGhAGMwYBTAJzE1CgBNMRSAPeAfVTtNYBsQBfAqQgA3KORRkI8aiDoMhw1pUKl4ygNYgCSAA6IU6DKFTwEpBgBEAggE1+AkGVPUHO8bQCuhaUdn0MIAAKVgByAGoALADKAOwA4loguvpoMoQoAGZQAOaYWCAAwmEADKXFAMwArIlFZRUAHDUlZfUATE1l5QCMMR2l5QCcA33FEcUAbIkAYgBCALKJADLFXSD4REgeUuQAngwA7vuJMEi0pNw2pGDkmK3FrTF8DuSkqEjcHikyABakOd8+LrFerFJ5AA",
+      "width": 2800,
+      "height": 1080,
+      "sha256": "94eacf3b72c6f0c732a5bbcf070d9a5293bd299e4d55df731e8278a3da565097"
+    },
+    {
+      "finish": "L01",
+      "view": 2,
+      "angle": "Front three-quarter",
+      "file": "viola-pasifae-2.jpg",
+      "url": "https://cdn.prd.services.configurator.ducati.com/iod/WW/PANV4S7G/2800/N4IghgdglgtmAuUD2EDOIBcBtAugGhAGMwYBTAJzE1CgBNMRSAPeAfQGYAWVgM3JXggAvgVIQAblH4QyEQRhr0MjCa0qFS8dQGsQBJAAdEKdApCp4CUgwAiAQQCawkSDKXqLg-1oBXQvMUGAAU7ADkANU4AZQB2AHE9EENjNGoiFB4oAHNMLBAAYXCABhKi9gBWRMLSsoAOKuLS2oAmBtL2AEYYtpL2AE4+nqLOIoA2RIAxACEAWUSAGSKOkHx0nzlyAE8GAHcdxJgkWlIAGwdSMHJMZqLmmKEXclJUJBOfFLSAC1Jsz-kOoq1IoPIA",
+      "width": 2800,
+      "height": 1080,
+      "sha256": "665a415764888a2dca541e53c1a2428cd62178caf2645360638e8e474466ea70"
+    },
+    {
+      "finish": "L01",
+      "view": 3,
+      "angle": "Rear three-quarter",
+      "file": "viola-pasifae-3.jpg",
+      "url": "https://cdn.prd.services.configurator.ducati.com/iod/WW/PANV4S7G/2800/N4IghgdglgtmAuUD2EDOIBcBtAugGhAGMwYBTAJzE1CgBNMRSAPeAfQGYAWV80sckAF8CpCADco5FGQjxqIOg1FieYQqXiVCAaxAEkAB0Qp0GUKngJSDACIBBAJpDhIMpeouDU2gFdCcswV6DBAABTsAOQA1TgBlAHYAcT0QQ2M0eUIUADMoAHNMLBAAYSiABgqy9gBWFNLKqoAOOvLKxoAmFsr2AEZ4ror2AE4hgbLOMoA2FIAxACEAWRSAGTKekHwiJB9ZcgBPBgB3Q5SYJFpSABsHPgEMdrL2+MEXXlQkS590+QALUnyfgEemVGmUXkA",
+      "width": 2800,
+      "height": 1080,
+      "sha256": "afb2619a004206dd50a97dd5f725fdaa2ffc99c062cebee783d85c949c4ba2dc"
+    },
+    {
+      "finish": "L01",
+      "view": 4,
+      "angle": "Front detail",
+      "file": "viola-pasifae-4.jpg",
+      "url": "https://cdn.prd.services.configurator.ducati.com/iod/WW/PANV4S7G/2800/N4IghgdglgtmAuUD2EDOIBcBtAugGhAGMwYBTAJzE1CgBNMRSAPeAfQGYAWVgM3JXgAbKAHMAFvFStBpSFAgiQAXwKkIANyj8IZCPGog6DNetaVCpeOYDWIAkgAOiFOgyhU8BKQYARAIIAmsoqIGSe1CEO-LQAroT6bob0GCAACn4AcgBqnADKAOwA4nYgjs5oBoQoPKKYWCAAwlkADK3N7ACsJU1t7QAc3S1tfQBMg23sAIz5463sAJzzs82czQBsJQBiAEIAsiUAMs2TIPhESDF65ACeDADudyUwSLSkggGy5JgjzSP5SiFyKRUEhBDFygYxKRRBJMJNmn1mgCgA",
+      "width": 2800,
+      "height": 1080,
+      "sha256": "6455238ddfe97ddfad3a1cf3c6ca5cad37fbb57a36f542d8d7134a26c7053552"
+    },
+    {
+      "finish": "L01",
+      "view": 5,
+      "angle": "Tank detail",
+      "file": "viola-pasifae-5.jpg",
+      "url": "https://cdn.prd.services.configurator.ducati.com/iod/WW/PANV4S7G/2800/N4IghgdglgtmAuUD2EDOIBcBtAugGhAGMwYBTAJzE1CgBNMRSAPeAfVTtNfkgGsQAvgVIQAblHIoyEeNRB0GI0a0qFS8VfwJIADohToMoVD3ikGAEQCCATUFCQZHtQc7JtAK6FZR+fQwgAApWAHIAagAsAMoA7ADiINp6yGhyhCgAZlAA5phYIADCYQAMpcUAzACsiYUlZeUAHDVFZcUNAEzNdRUAjDFd9QCcgwOlEcUAbDUAYgBCALI1ADLFPSD4REgeMuQAngwA7gc1MEi0pAA2NqRg5Jjtxe0xAg7kpKhIFx76EHIAFqQcn8fD02sUXkA",
+      "width": 2800,
+      "height": 1080,
+      "sha256": "3f4b1afaf56d3e6793e5a93d12f685e5034f264bc45c8e93e91408e54c81a0ff"
+    },
+    {
+      "finish": "L02",
+      "view": 0,
+      "angle": "Right profile",
+      "file": "arancio-xanto-0.jpg",
+      "url": "https://cdn.prd.services.configurator.ducati.com/iod/WW/PANV4S7G/2800/N4IghgdglgtmAuUD2EDOIBcBtAugGhAGMwYBTAJzE1CgBNMRSAPeAfVTtNfJAF8DSEAG5RyKMhHjUQdBoKHcwhUvEqEA1iAJIADohToMoVPASkGAEQCCATT78QZU9Qc6xtAK6EpRmfQwgAApWAHIAagAsAMoA7ADiWiC6+mjShCgAZlAA5phYIADCYQAMpcUAzACsiUVlFQAcNSVl9QBMTWXlAIwxHaXlAJwDfcURxQBsiQBiAEIAsokAMsXt+ERIHpLkAJ4MAO57iTBItKQANjakYDwYrSsxvA7kpKhIZx4p0gAWpDlfPl1ivVio8gA",
+      "width": 2800,
+      "height": 1080,
+      "sha256": "c6609cb427b87734de40cb4d11da48534b44c09625b49b5889a81ff519aa8a97"
+    },
+    {
+      "finish": "L02",
+      "view": 1,
+      "angle": "Left profile",
+      "file": "arancio-xanto-1.jpg",
+      "url": "https://cdn.prd.services.configurator.ducati.com/iod/WW/PANV4S7G/2800/N4IghgdglgtmAuUD2EDOIBcBtAugGhAGMwYBTAJzE1CgBNMRSAPeAfVTtNYBsQBfAqQgA3KORRkI8aiDoMhw1pUKl4ygNYgCSAA6IU6DKFTwEpBgBEAggE1+AkGVPUHO8bQCuhaUdn0MIAAKVgByAGoALADKAOwA4loguvpoMoQoAGZQAOaYWCAAwmEADKXFAMwArIlFZRUAHDUlZfUATE1l5QCMMR2l5QCcA33FEcUAbIkAYgBCALKJADLF7fhESB5S5ACeDADue4kwSLSk3DakYOSYrSsxfA7kpKhI3B4pMgAWpDmfPl3FerFB5AA",
+      "width": 2800,
+      "height": 1080,
+      "sha256": "cd7531c80c2aeed5daaccfcf2991d372b1432cc333dd64938654bdc36069e2cb"
+    },
+    {
+      "finish": "L02",
+      "view": 2,
+      "angle": "Front three-quarter",
+      "file": "arancio-xanto-2.jpg",
+      "url": "https://cdn.prd.services.configurator.ducati.com/iod/WW/PANV4S7G/2800/N4IghgdglgtmAuUD2EDOIBcBtAugGhAGMwYBTAJzE1CgBNMRSAPeAfQGYAWVgM3JXggAvgVIQAblH4QyEQRhr0MjCa0qFS8dQGsQBJAAdEKdApCp4CUgwAiAQQCawkSDKXqLg-1oBXQvMUGAAU7ADkANU4AZQB2AHE9EENjNGoiFB4oAHNMLBAAYXCABhKi9gBWRMLSsoAOKuLS2oAmBtL2AEYYtpL2AE4+nqLOIoA2RIAxACEAWUSAGSLW-HSfOXIATwYAd23EmCRaUgAbB1IwckxmpZihF3JSVCRjnxS0gAtSbPf5DqLaop3IA",
+      "width": 2800,
+      "height": 1080,
+      "sha256": "0087ebdd82c2126b234517ebecbfb0262563218a123ab6234ce47f2342ae58a8"
+    },
+    {
+      "finish": "L02",
+      "view": 3,
+      "angle": "Rear three-quarter",
+      "file": "arancio-xanto-3.jpg",
+      "url": "https://cdn.prd.services.configurator.ducati.com/iod/WW/PANV4S7G/2800/N4IghgdglgtmAuUD2EDOIBcBtAugGhAGMwYBTAJzE1CgBNMRSAPeAfQGYAWV80sckAF8CpCADco5FGQjxqIOg1FieYQqXiVCAaxAEkAB0Qp0GUKngJSDACIBBAJpDhIMpeouDU2gFdCcswV6DBAABTsAOQA1TgBlAHYAcT0QQ2M0eUIUADMoAHNMLBAAYSiABgqy9gBWFNLKqoAOOvLKxoAmFsr2AEZ4ror2AE4hgbLOMoA2FIAxACEAWRSAGTLO-CIkH1lyAE8GAHcDlJgkWlIAGwc+AQx2tfjBF15UJAufdPkAC1J8r4CemVGmUnkA",
+      "width": 2800,
+      "height": 1080,
+      "sha256": "e134cd40926ad7fd574655c9d8fcadc725929220ad73bfa4ebfbc40f0726aa91"
+    },
+    {
+      "finish": "L02",
+      "view": 4,
+      "angle": "Front detail",
+      "file": "arancio-xanto-4.jpg",
+      "url": "https://cdn.prd.services.configurator.ducati.com/iod/WW/PANV4S7G/2800/N4IghgdglgtmAuUD2EDOIBcBtAugGhAGMwYBTAJzE1CgBNMRSAPeAfQGYAWVgM3JXgAbKAHMAFvFStBpSFAgiQAXwKkIANyj8IZCPGog6DNetaVCpeOYDWIAkgAOiFOgyhU8BKQYARAIIAmsoqIGSe1CEO-LQAroT6bob0GCAACn4AcgBqnADKAOwA4nYgjs5oBoQoPKKYWCAAwlkADK3N7ACsJU1t7QAc3S1tfQBMg23sAIz5463sAJzzs82czQBsJQBiAEIAsiUAMs1j+ERIMXrkAJ4MAO63JTBItKSCAbLkmCPH+Uoh5KRUEhBDFygYxKRRBJMJNmn1mn8gA",
+      "width": 2800,
+      "height": 1080,
+      "sha256": "a504ab5420c53dc66000210b53410438820596b3bfa9310c113b74f8cd34c96f"
+    },
+    {
+      "finish": "L02",
+      "view": 5,
+      "angle": "Tank detail",
+      "file": "arancio-xanto-5.jpg",
+      "url": "https://cdn.prd.services.configurator.ducati.com/iod/WW/PANV4S7G/2800/N4IghgdglgtmAuUD2EDOIBcBtAugGhAGMwYBTAJzE1CgBNMRSAPeAfVTtNfkgGsQAvgVIQAblHIoyEeNRB0GI0a0qFS8VfwJIADohToMoVD3ikGAEQCCATUFCQZHtQc7JtAK6FZR+fQwgAApWAHIAagAsAMoA7ADiINp6yGhyhCgAZlAA5phYIADCYQAMpcUAzACsiYUlZeUAHDVFZcUNAEzNdRUAjDFd9QCcgwOlEcUAbDUAYgBCALI1ADLFnfhESB4y5ACeDADu+zUwSLSkADY2pGDkmO2rMQIO5KSoSOce+hByABakOT8fD02sUnkA",
+      "width": 2800,
+      "height": 1080,
+      "sha256": "113d2fe3dcde95fd7cf3cae546a90db1153500ebbd30787c392fee0f710a97fd"
+    },
+    {
+      "finish": "L03",
+      "view": 0,
+      "angle": "Right profile",
+      "file": "giallo-belenus-0.jpg",
+      "url": "https://cdn.prd.services.configurator.ducati.com/iod/WW/PANV4S7G/2800/N4IghgdglgtmAuUD2EDOIBcBtAugGhAGMwYBTAJzE1CgBNMRSAPeAfVTtNfJAF8DSEAG5RyKMhHjUQdBoKHcwhUvEqEA1iAJIADohToMoVPASkGAEQCCATT78QZU9Qc6xtAK6EpRmfQwgAApWAHIAagAsAMoA7ADiWiC6+mjShCgAZlAA5phYIADCYQAMpcUAzACsiUVlFQAcNSVl9QBMTWXlAIwxHaXlAJwDfcURxQBsiQBiAEIAsokAMhUg+ERIHpLkAJ4MAO57iTBItKQANjakYDwYrcWtMbwO5KSoSGceKdIAFqQ53z4usV6sUnkA",
+      "width": 2800,
+      "height": 1080,
+      "sha256": "db3a324f44ebe2260f4f8d7a88610ab58db5ba8b7b5fcc7c5a37e4714a16ad16"
+    },
+    {
+      "finish": "L03",
+      "view": 1,
+      "angle": "Left profile",
+      "file": "giallo-belenus-1.jpg",
+      "url": "https://cdn.prd.services.configurator.ducati.com/iod/WW/PANV4S7G/2800/N4IghgdglgtmAuUD2EDOIBcBtAugGhAGMwYBTAJzE1CgBNMRSAPeAfVTtNYBsQBfAqQgA3KORRkI8aiDoMhw1pUKl4ygNYgCSAA6IU6DKFTwEpBgBEAggE1+AkGVPUHO8bQCuhaUdn0MIAAKVgByAGoALADKAOwA4loguvpoMoQoAGZQAOaYWCAAwmEADKXFAMwArIlFZRUAHDUlZfUATE1l5QCMMR2l5QCcA33FEcUAbIkAYgBCALKJADIVIPhESB5S5ACeDADue4kwSLSk3DakYOSYrcWtMXwO5KSoSNweKTIAFqQ5Xz5dYr1YqPIA",
+      "width": 2800,
+      "height": 1080,
+      "sha256": "7ccf6866fcbbf7b57a260305582734b6ecb1832d12bc5c880c6c66422958872c"
+    },
+    {
+      "finish": "L03",
+      "view": 2,
+      "angle": "Front three-quarter",
+      "file": "giallo-belenus-2.jpg",
+      "url": "https://cdn.prd.services.configurator.ducati.com/iod/WW/PANV4S7G/2800/N4IghgdglgtmAuUD2EDOIBcBtAugGhAGMwYBTAJzE1CgBNMRSAPeAfQGYAWVgM3JXggAvgVIQAblH4QyEQRhr0MjCa0qFS8dQGsQBJAAdEKdApCp4CUgwAiAQQCawkSDKXqLg-1oBXQvMUGAAU7ADkANU4AZQB2AHE9EENjNGoiFB4oAHNMLBAAYXCABhKi9gBWRMLSsoAOKuLS2oAmBtL2AEYYtpL2AE4+nqLOIoA2RIAxACEAWUSAGTKQfHSfOXIATwYAd23EmCRaUgAbB1IwckxmouaYoRdyUlQkY58UtIALUmyP+Q6i2pFe5AA",
+      "width": 2800,
+      "height": 1080,
+      "sha256": "c3cac069a848ccb84d767747b79a793ad055b889845e7c7182135d4fc35ec7d2"
+    },
+    {
+      "finish": "L03",
+      "view": 3,
+      "angle": "Rear three-quarter",
+      "file": "giallo-belenus-3.jpg",
+      "url": "https://cdn.prd.services.configurator.ducati.com/iod/WW/PANV4S7G/2800/N4IghgdglgtmAuUD2EDOIBcBtAugGhAGMwYBTAJzE1CgBNMRSAPeAfQGYAWV80sckAF8CpCADco5FGQjxqIOg1FieYQqXiVCAaxAEkAB0Qp0GUKngJSDACIBBAJpDhIMpeouDU2gFdCcswV6DBAABTsAOQA1TgBlAHYAcT0QQ2M0eUIUADMoAHNMLBAAYSiABgqy9gBWFNLKqoAOOvLKxoAmFsr2AEZ4ror2AE4hgbLOMoA2FIAxACEAWRSAGSqQfCIkH1lyAE8GAHcDlJgkWlIAGwc+AQx2svb4wRdeVCQLn3T5AAtSfO+Aj0yo0ys8gA",
+      "width": 2800,
+      "height": 1080,
+      "sha256": "d5559bc7d6cf3e694da9aa0d5d0a32dac29a2eec61e5864c85e9fd945cdd4513"
+    },
+    {
+      "finish": "L03",
+      "view": 4,
+      "angle": "Front detail",
+      "file": "giallo-belenus-4.jpg",
+      "url": "https://cdn.prd.services.configurator.ducati.com/iod/WW/PANV4S7G/2800/N4IghgdglgtmAuUD2EDOIBcBtAugGhAGMwYBTAJzE1CgBNMRSAPeAfQGYAWVgM3JXgAbKAHMAFvFStBpSFAgiQAXwKkIANyj8IZCPGog6DNetaVCpeOYDWIAkgAOiFOgyhU8BKQYARAIIAmsoqIGSe1CEO-LQAroT6bob0GCAACn4AcgBqnADKAOwA4nYgjs5oBoQoPKKYWCAAwlkADK3N7ACsJU1t7QAc3S1tfQBMg23sAIz5463sAJzzs82czQBsJQBiAEIAsiUAMu0g+ERIMXrkAJ4MAO63JTBItKSCAbLkmCPNI-lKIeRSKgkIIYuUDGJSKIJJhJs0+s1-kA",
+      "width": 2800,
+      "height": 1080,
+      "sha256": "e3bba1e39ebf006c5b686a87b02c01222fa53a6a15ff2780bcfda3d88bf619cc"
+    },
+    {
+      "finish": "L03",
+      "view": 5,
+      "angle": "Tank detail",
+      "file": "giallo-belenus-5.jpg",
+      "url": "https://cdn.prd.services.configurator.ducati.com/iod/WW/PANV4S7G/2800/N4IghgdglgtmAuUD2EDOIBcBtAugGhAGMwYBTAJzE1CgBNMRSAPeAfVTtNfkgGsQAvgVIQAblHIoyEeNRB0GI0a0qFS8VfwJIADohToMoVD3ikGAEQCCATUFCQZHtQc7JtAK6FZR+fQwgAApWAHIAagAsAMoA7ADiINp6yGhyhCgAZlAA5phYIADCYQAMpcUAzACsiYUlZeUAHDVFZcUNAEzNdRUAjDFd9QCcgwOlEcUAbDUAYgBCALI1ADIVIPhESB4y5ACeDADu+zUwSLSkADY2pGDkmO3F7TECDuSkqEjnHvoQcgAWpDlfj4em1is8gA",
+      "width": 2800,
+      "height": 1080,
+      "sha256": "9c8264b9a23726a0077a24eafd5e31fcf3f9aefc1a4ee531ba7082425fc2dc89"
+    },
+    {
+      "finish": "L04",
+      "view": 0,
+      "angle": "Right profile",
+      "file": "blu-uranus-0.jpg",
+      "url": "https://cdn.prd.services.configurator.ducati.com/iod/WW/PANV4S7G/2800/N4IghgdglgtmAuUD2EDOIBcBtAugGhAGMwYBTAJzE1CgBNMRSAPeAfVTtNfJAF8DSEAG5RyKMhHjUQdBoKHcwhUvEqEA1iAJIADohToMoVPASkGAEQCCATT78QZU9Qc6xtAK6EpRmfQwgAApWAHIAagAsAMoA7ADiWiC6+mjShCgAZlAA5phYIADCYQAMpcUAzACsiUVlFQAcNSVl9QBMTWXlAIwxHaXlAJwDfcURxQBsiQBiAEIAsokAMqMg+ERIHpLkAJ4MAO57iTBItKQANjakYDwYrcWtMbwO5KSoSGceKdIAFqQ53z4usV6sUnkA",
+      "width": 2800,
+      "height": 1080,
+      "sha256": "19935308fc99d434d9350a064567d1382e6c0af3334e814f860dff2854b39795"
+    },
+    {
+      "finish": "L04",
+      "view": 1,
+      "angle": "Left profile",
+      "file": "blu-uranus-1.jpg",
+      "url": "https://cdn.prd.services.configurator.ducati.com/iod/WW/PANV4S7G/2800/N4IghgdglgtmAuUD2EDOIBcBtAugGhAGMwYBTAJzE1CgBNMRSAPeAfVTtNYBsQBfAqQgA3KORRkI8aiDoMhw1pUKl4ygNYgCSAA6IU6DKFTwEpBgBEAggE1+AkGVPUHO8bQCuhaUdn0MIAAKVgByAGoALADKAOwA4loguvpoMoQoAGZQAOaYWCAAwmEADKXFAMwArIlFZRUAHDUlZfUATE1l5QCMMR2l5QCcA33FEcUAbIkAYgBCALKJADKjIPhESB5S5ACeDADue4kwSLSk3DakYOSYrcWtMXwO5KSoSNweKTIAFqQ5Xz5dYr1YqPIA",
+      "width": 2800,
+      "height": 1080,
+      "sha256": "ab7707a37ca650ea899d6c218209ce19f61d0b5730db38c1aa9510eb3745706e"
+    },
+    {
+      "finish": "L04",
+      "view": 2,
+      "angle": "Front three-quarter",
+      "file": "blu-uranus-2.jpg",
+      "url": "https://cdn.prd.services.configurator.ducati.com/iod/WW/PANV4S7G/2800/N4IghgdglgtmAuUD2EDOIBcBtAugGhAGMwYBTAJzE1CgBNMRSAPeAfQGYAWVgM3JXggAvgVIQAblH4QyEQRhr0MjCa0qFS8dQGsQBJAAdEKdApCp4CUgwAiAQQCawkSDKXqLg-1oBXQvMUGAAU7ADkANU4AZQB2AHE9EENjNGoiFB4oAHNMLBAAYXCABhKi9gBWRMLSsoAOKuLS2oAmBtL2AEYYtpL2AE4+nqLOIoA2RIAxACEAWUSAGWGQfHSfOXIATwYAd23EmCRaUgAbB1IwckxmouaYoRdyUlQkY58UtIALUmyP+Q6i2pFe5AA",
+      "width": 2800,
+      "height": 1080,
+      "sha256": "5818525b70a6973eae0e5c8d11efba1f29ed74a70f55c4fa21b95e800caf5ed8"
+    },
+    {
+      "finish": "L04",
+      "view": 3,
+      "angle": "Rear three-quarter",
+      "file": "blu-uranus-3.jpg",
+      "url": "https://cdn.prd.services.configurator.ducati.com/iod/WW/PANV4S7G/2800/N4IghgdglgtmAuUD2EDOIBcBtAugGhAGMwYBTAJzE1CgBNMRSAPeAfQGYAWV80sckAF8CpCADco5FGQjxqIOg1FieYQqXiVCAaxAEkAB0Qp0GUKngJSDACIBBAJpDhIMpeouDU2gFdCcswV6DBAABTsAOQA1TgBlAHYAcT0QQ2M0eUIUADMoAHNMLBAAYSiABgqy9gBWFNLKqoAOOvLKxoAmFsr2AEZ4ror2AE4hgbLOMoA2FIAxACEAWRSAGXGQfCIkH1lyAE8GAHcDlJgkWlIAGwc+AQx2svb4wRdeVCQLn3T5AAtSfO+Aj0yo0ys8gA",
+      "width": 2800,
+      "height": 1080,
+      "sha256": "c7bc7b7982a19e2c71820551ab0acdff4ff898e14d2bf7aee201cd44d63c9a5f"
+    },
+    {
+      "finish": "L04",
+      "view": 4,
+      "angle": "Front detail",
+      "file": "blu-uranus-4.jpg",
+      "url": "https://cdn.prd.services.configurator.ducati.com/iod/WW/PANV4S7G/2800/N4IghgdglgtmAuUD2EDOIBcBtAugGhAGMwYBTAJzE1CgBNMRSAPeAfQGYAWVgM3JXgAbKAHMAFvFStBpSFAgiQAXwKkIANyj8IZCPGog6DNetaVCpeOYDWIAkgAOiFOgyhU8BKQYARAIIAmsoqIGSe1CEO-LQAroT6bob0GCAACn4AcgBqnADKAOwA4nYgjs5oBoQoPKKYWCAAwlkADK3N7ACsJU1t7QAc3S1tfQBMg23sAIz5463sAJzzs82czQBsJQBiAEIAsiUAMisg+ERIMXrkAJ4MAO63JTBItKSCAbLkmCPNI-lKIeRSKgkIIYuUDGJSKIJJhJs0+s1-kA",
+      "width": 2800,
+      "height": 1080,
+      "sha256": "db0f8fe70791627f4d1f65887839af7d1d83cf3015e34214e7216351c074784c"
+    },
+    {
+      "finish": "L04",
+      "view": 5,
+      "angle": "Tank detail",
+      "file": "blu-uranus-5.jpg",
+      "url": "https://cdn.prd.services.configurator.ducati.com/iod/WW/PANV4S7G/2800/N4IghgdglgtmAuUD2EDOIBcBtAugGhAGMwYBTAJzE1CgBNMRSAPeAfVTtNfkgGsQAvgVIQAblHIoyEeNRB0GI0a0qFS8VfwJIADohToMoVD3ikGAEQCCATUFCQZHtQc7JtAK6FZR+fQwgAApWAHIAagAsAMoA7ADiINp6yGhyhCgAZlAA5phYIADCYQAMpcUAzACsiYUlZeUAHDVFZcUNAEzNdRUAjDFd9QCcgwOlEcUAbDUAYgBCALI1ADLFESD4REgeMuQAngwA7gc1MEi0pAA2NqRg5Jjtxe0xAg7kpKhIFx76EHIAFqQcn8fD02sUXkA",
+      "width": 2800,
+      "height": 1080,
+      "sha256": "108e9cfba58438a457ff24c45f11e2522b5c415b1d537494f414426304a89352"
+    },
+    {
+      "finish": "L05",
+      "view": 0,
+      "angle": "Right profile",
+      "file": "verde-scandal-0.jpg",
+      "url": "https://cdn.prd.services.configurator.ducati.com/iod/WW/PANV4S7G/2800/N4IghgdglgtmAuUD2EDOIBcBtAugGhAGMwYBTAJzE1CgBNMRSAPeAfVTtNfJAF8DSEAG5RyKMhHjUQdBoKHcwhUvEqEA1iAJIADohToMoVPASkGAEQCCATT78QZU9Qc6xtAK6EpRmfQwgAApWAHIAagAsAMoA7ADiWiC6+mjShCgAZlAA5phYIADCYQAMpcUAzACsiUVlFQAcNSVl9QBMTWXlAIwxHaXlAJwDfcURxQBsiQBiAEIAsokAMsXV+ERIHpLkAJ4MAO57iTBItKQANjakYDwYrcWtMbwO5KSoSGceKdIAFqQ53z4usV6sUnkA",
+      "width": 2800,
+      "height": 1080,
+      "sha256": "7228f07f7c82edae833b2dce873adb36c95d10f34b2bdbd852a107e331a3ed96"
+    },
+    {
+      "finish": "L05",
+      "view": 1,
+      "angle": "Left profile",
+      "file": "verde-scandal-1.jpg",
+      "url": "https://cdn.prd.services.configurator.ducati.com/iod/WW/PANV4S7G/2800/N4IghgdglgtmAuUD2EDOIBcBtAugGhAGMwYBTAJzE1CgBNMRSAPeAfVTtNYBsQBfAqQgA3KORRkI8aiDoMhw1pUKl4ygNYgCSAA6IU6DKFTwEpBgBEAggE1+AkGVPUHO8bQCuhaUdn0MIAAKVgByAGoALADKAOwA4loguvpoMoQoAGZQAOaYWCAAwmEADKXFAMwArIlFZRUAHDUlZfUATE1l5QCMMR2l5QCcA33FEcUAbIkAYgBCALKJADLF1fhESB5S5ACeDADue4kwSLSk3DakYOSYrcWtMXwO5KSoSNweKTIAFqQ5Xz5dYr1YqPIA",
+      "width": 2800,
+      "height": 1080,
+      "sha256": "3cc3b6cafda24b1b2f9d2cef5c5bbd915a281e22b675d073b40072c865885058"
+    },
+    {
+      "finish": "L05",
+      "view": 2,
+      "angle": "Front three-quarter",
+      "file": "verde-scandal-2.jpg",
+      "url": "https://cdn.prd.services.configurator.ducati.com/iod/WW/PANV4S7G/2800/N4IghgdglgtmAuUD2EDOIBcBtAugGhAGMwYBTAJzE1CgBNMRSAPeAfQGYAWVgM3JXggAvgVIQAblH4QyEQRhr0MjCa0qFS8dQGsQBJAAdEKdApCp4CUgwAiAQQCawkSDKXqLg-1oBXQvMUGAAU7ADkANU4AZQB2AHE9EENjNGoiFB4oAHNMLBAAYXCABhKi9gBWRMLSsoAOKuLS2oAmBtL2AEYYtpL2AE4+nqLOIoA2RIAxACEAWUSAGSLK-HSfOXIATwYAd23EmCRaUgAbB1IwckxmouaYoRdyUlQkY58UtIALUmyP+Q6i2pFe5AA",
+      "width": 2800,
+      "height": 1080,
+      "sha256": "1a188e3ce21c0f9096adaa6ccb9698193d853b114245b95df43225cabc9c9bdc"
+    },
+    {
+      "finish": "L05",
+      "view": 3,
+      "angle": "Rear three-quarter",
+      "file": "verde-scandal-3.jpg",
+      "url": "https://cdn.prd.services.configurator.ducati.com/iod/WW/PANV4S7G/2800/N4IghgdglgtmAuUD2EDOIBcBtAugGhAGMwYBTAJzE1CgBNMRSAPeAfQGYAWV80sckAF8CpCADco5FGQjxqIOg1FieYQqXiVCAaxAEkAB0Qp0GUKngJSDACIBBAJpDhIMpeouDU2gFdCcswV6DBAABTsAOQA1TgBlAHYAcT0QQ2M0eUIUADMoAHNMLBAAYSiABgqy9gBWFNLKqoAOOvLKxoAmFsr2AEZ4ror2AE4hgbLOMoA2FIAxACEAWRSAGTLa-CIkH1lyAE8GAHcDlJgkWlIAGwc+AQx2svb4wRdeVCQLn3T5AAtSfO+Aj0yo0ys8gA",
+      "width": 2800,
+      "height": 1080,
+      "sha256": "703dba4b9a72a94f558575cccc02757e1e8188eac8f2c1cebdb56d485769b99e"
+    },
+    {
+      "finish": "L05",
+      "view": 4,
+      "angle": "Front detail",
+      "file": "verde-scandal-4.jpg",
+      "url": "https://cdn.prd.services.configurator.ducati.com/iod/WW/PANV4S7G/2800/N4IghgdglgtmAuUD2EDOIBcBtAugGhAGMwYBTAJzE1CgBNMRSAPeAfQGYAWVgM3JXgAbKAHMAFvFStBpSFAgiQAXwKkIANyj8IZCPGog6DNetaVCpeOYDWIAkgAOiFOgyhU8BKQYARAIIAmsoqIGSe1CEO-LQAroT6bob0GCAACn4AcgBqnADKAOwA4nYgjs5oBoQoPKKYWCAAwlkADK3N7ACsJU1t7QAc3S1tfQBMg23sAIz5463sAJzzs82czQBsJQBiAEIAsiUAMs1d+ERIMXrkAJ4MAO63JTBItKSCAbLkmCPNI-lKIeRSKgkIIYuUDGJSKIJJhJs0+s1-kA",
+      "width": 2800,
+      "height": 1080,
+      "sha256": "e45b5cb616e7fbe8d95d83817c3199825077759fc36f931517c8dce6424658b4"
+    },
+    {
+      "finish": "L05",
+      "view": 5,
+      "angle": "Tank detail",
+      "file": "verde-scandal-5.jpg",
+      "url": "https://cdn.prd.services.configurator.ducati.com/iod/WW/PANV4S7G/2800/N4IghgdglgtmAuUD2EDOIBcBtAugGhAGMwYBTAJzE1CgBNMRSAPeAfVTtNfkgGsQAvgVIQAblHIoyEeNRB0GI0a0qFS8VfwJIADohToMoVD3ikGAEQCCATUFCQZHtQc7JtAK6FZR+fQwgAApWAHIAagAsAMoA7ADiINp6yGhyhCgAZlAA5phYIADCYQAMpcUAzACsiYUlZeUAHDVFZcUNAEzNdRUAjDFd9QCcgwOlEcUAbDUAYgBCALI1ADLF1fhESB4y5ACeDADu+zUwSLSkADY2pGDkmO3F7TECDuSkqEjnHvoQcgAWpDlfj4em1is8gA",
+      "width": 2800,
+      "height": 1080,
+      "sha256": "8d040bd7faf780ae51d78a663bbab471ec31bd4f15778d8a86576efae351da9e"
+    }
+  ]
+}

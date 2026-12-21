@@ -5,7 +5,7 @@ import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js'
 import { tires } from './tires'
 import { brakes } from './brakes'
 import { drivetrain } from './drivetrain'
-import { swingarm } from './swingarm'
+import { swingarm, suspension } from './swingarm'
 import { forks } from './forks'
 import { engine } from './engine'
 import { frame } from './frame'
@@ -19,14 +19,25 @@ import { cockpit } from './cockpit'
 import { rims } from './rims'
 import { stock as lowSilencer, titanium } from './exhausts'
 import { kickstand, paddock } from './stands'
+import { Paint } from './paint'
+import { finishById, type FinishId, type ModelId } from './finishes'
 
-export type Configuration={stance:'free'|'side'|'rear'; carbon:boolean; race:boolean; plate:boolean}
-export const stock: Configuration={stance:'free',carbon:false,race:false,plate:true}
-// Remember the stock holder preference while the undertail system occupies its mount.
+export type Configuration={
+  model:ModelId
+  finish:FinishId
+  stance:'free'|'side'|'rear'
+  carbon:boolean
+  race:boolean
+  plate:boolean
+}
+export const stock: Configuration={model:'v4s', finish:'red', stance:'free',carbon:false,race:false,plate:false}
+// The stored choice controls both road assemblies. The undertail kit takes
+// priority without overwriting the preference for the stock silencer.
 export const hasPlateHolder=({plate,race}:Configuration)=>plate&&!race
 const builders = {
-  tires, brakes, drivetrain, swingarm, forks, engine, frame, side, nose,
-  tank, tail, wings, mirrors, cockpit, forged:()=>rims(false), carbon:()=>rims(true),
+  tires, brakes, drivetrain, swingarm, engine, frame, side, nose, tank, tail, wings, mirrors, cockpit,
+  forks:()=>forks(), showa:()=>forks(true), ohlins:()=>suspension(), sachs:()=>suspension(true),
+  forged:()=>rims(false), alloy:()=>rims(false,true), carbon:()=>rims(true),
   titanium, stock:lowSilencer, plate, kickstand, paddock,
 }
 type Part=keyof typeof builders
@@ -81,15 +92,16 @@ export class Bike {
   pose=new T.Group()
   groups={} as Record<Part,T.Group>
   config={...stock}
+  private readonly paint=new Paint()
+  private lastSFinish:FinishId='red'
   contacts:{front:number,rear:number,foot:number|null}={front:0,rear:0,foot:null}
   constructor(optimize=true){
-    this.root.name='Panigale V4 S • MY27'
     this.root.scale.setScalar(.001)
     this.root.position.x=-wheelbase*.0005
     this.pose.name='Chassis'
     this.root.add(this.pose)
     for(const key of parts) {
-      const o=builders[key]()
+      const o=builders[key](this.paint)
       o.name=key
       if(optimize&&key!=='tires')batch(o)
       o.traverse(child=>{
@@ -106,9 +118,21 @@ export class Bike {
     this.configure(stock)
   }
   configure(delta:Partial<Configuration>){
+    const model=delta.model??this.config.model
+    if(model==='v4s' && delta.finish)this.lastSFinish=finishById(delta.finish).id
     Object.assign(this.config,delta)
+    const base=model==='v4'
+    this.config.finish=base?'red':this.lastSFinish
+    this.paint.apply(model,this.config.finish)
+    this.root.name=(base?'Panigale V4':'Panigale V4 S')+' • MY27 • '+finishById(this.config.finish).name
     const {stance,carbon,race}=this.config
-    const visible={forged:!carbon,carbon,stock:!race,titanium:race,plate:hasPlateHolder(this.config),kickstand:stance==='side',paddock:stance==='rear'}
+    const road=hasPlateHolder(this.config)
+    const visible={
+      forged:!carbon&&!base, alloy:!carbon&&base, carbon,
+      forks:!base, showa:base, ohlins:!base, sachs:base,
+      stock:!race, titanium:race, plate:road, mirrors:road,
+      kickstand:stance==='side', paddock:stance==='rear',
+    }
     for(const [name,show] of Object.entries(visible)) {
       const group=this.groups[name as Part]
       if(group)group.visible=show

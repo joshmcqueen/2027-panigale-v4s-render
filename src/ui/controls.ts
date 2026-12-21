@@ -1,4 +1,5 @@
 import {hasPlateHolder,type Configuration} from '../bike/model'
+import {finishById,finishes,type FinishId,type ModelId} from '../bike/finishes'
 import {version} from '../../package.json'
 import headlights from './panigale-headlights.webp'
 import './style.css'
@@ -15,6 +16,7 @@ const icons={
   exit:'<path d="M9 4v5H4m11-5v5h5m0 6h-5v5M4 15h5v5"/>',
   camera:'<path d="M2 8q0-2 2-2h3l2-3h6l2 3h3q2 0 2 2v10q0 2-2 2H4q-2 0-2-2Z"/><circle cx="12" cy="13" r="4"/>',
   down:'<path d="m6 9 6 6 6-6"/>',
+  check:'<path d="m5 12 4 4 10-10"/>',
   orbit:'<path d="M19 8c6 3 2 9-7 9S-1 11 5 8m5 6 3 3-3 3"/><circle cx="12" cy="7.5" r="3"/>',
   scroll:'<rect x="5" y="2" width="14" height="20" rx="7"/><path d="M12 6v4"/>',
   wheel:'<circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="7.4"/><circle cx="12" cy="12" r="1.6"/><path d="m12 10.4 2-5.2m-.5 6.2 5.6-1.1m-6.3 3.2 2.4 5m-4.3-5.1L7 17m3.5-5.6-5.1-3"/>',
@@ -25,23 +27,44 @@ const icons={
 const svg=(key:keyof typeof icons)=>`<svg aria-hidden="true" viewBox="0 0 24 24">${icons[key]}</svg>`
 const presets={hero:'Front three-quarter',leftRear:'Rear three-quarter',profile:'Right profile',leftSide:'Left profile',nose:'Headlights',rim:'Rear wheel',exhaust:'Tail',cockpit:'Cockpit'}
 const label=(id:string,title:string,img:keyof typeof icons)=>`<button class="round" id="${id}" title="${title}" aria-label="${title}">${svg(img)}</button>`
-type Equipment=Exclude<keyof Configuration,'stance'>
+type Equipment='plate'|'carbon'|'race'
 const equipment=(key:Equipment,title:string,part:string,icon:'wheel'|'pipe'|'plate')=>`
-  <button class="switch" data-toggle="${key}" role="switch" aria-label="${key==='plate'?'License plate holder':part+' '+title}">
+  <button class="switch" data-toggle="${key}" role="switch" aria-label="${key==='plate'?'Mirrors and license plate holder':part+' '+title}">
     ${svg(icon)}<span><small>${title}</small><strong>${part}</strong></span><i></i>
   </button>`
+const palettes=[...new Set(finishes.map(f=>f.family))].map(family=>`
+  <div class="palette" role="group" aria-label="${family}">
+    <small>${family}</small>
+    ${finishes.filter(f=>f.family===family).map(f=>`
+      <button data-finish="${f.id}">
+        <i class="${f.matte?'matte':f.pearl?'pearl':''}" style="background:${f.swatch}"></i><span>${f.name}</span>${svg('check')}
+      </button>`).join('')}
+  </div>`).join('')
 export function mountUI(config:Configuration, set:(delta:Partial<Configuration>)=>void, view:(name:string,animate:boolean)=>void){
   const ui=document.createElement('section')
   ui.id='controls'
   ui.innerHTML=`<header>
-    <div class="identity">
-      <img alt="Ducati" src="/shield.svg" width="51" height="55"/>
-      <div><h1>Panigale V4 <em>S</em></h1>
-        <p>2027 <b></b> Ducati Red ${release}</p>
+    <h1>
+      <button id="configure" class="identity" aria-expanded="false" aria-controls="configuration" title="Choose model and finish">
+        <img alt="Ducati" src="/shield.svg" width="51" height="55"/>
+        <span>
+          <span class="model"><span id="model-name"></span>${svg('down')}</span>
+          <span class="paint"><span class="year">2027</span><b></b><span id="finish-name"></span>${release}</span>
+        </span>
+      </button>
+    </h1>
+    <section id="configuration" aria-label="Model and finish" hidden>
+      <div class="selector">
+        <div id="models" role="group" aria-label="Panigale model">
+          <button data-model="v4">V4</button>
+          <button data-model="v4s">V4 S</button>
+        </div>
+        ${label('close-configuration','Close model and finish menu','close')}
       </div>
-    </div>
+      <div id="finishes">${palettes}</div>
+    </section>
     <nav aria-label="Garage">
-      <span id="location">${svg('pin')} Portimão <span>/</span> Box 27</span>
+      <span id="location">${svg('pin')} Portimão <span>/</span> PADDOCK 2027</span>
       <button class="pill" id="about" aria-haspopup="dialog" aria-controls="about-dialog" title="About this project" aria-label="About this project">${svg('info')}<span>About</span></button>
       <button class="pill" id="cameras" aria-expanded="false" aria-controls="views" title="Camera views" aria-label="Camera views">${svg('camera')}<span>Views</span>${svg('down')}</button>
       ${label('reset','Reset camera (R)','reset')}${label('full','Full screen (F)','full')}${label('hide','Hide controls (H)','hide')}
@@ -63,7 +86,7 @@ export function mountUI(config:Configuration, set:(delta:Partial<Configuration>)
       </div>
       ${equipment('carbon','Wheels','Carbon fiber','wheel')}
       ${equipment('race','Exhaust','Akrapovič','pipe')}
-      ${equipment('plate','Tail','Plate holder','plate')}
+      ${equipment('plate','Road','Mirrors &amp; plate','plate')}
     </div>
   </footer>
   ${label('restore','Show controls (H)','show')}
@@ -72,7 +95,7 @@ export function mountUI(config:Configuration, set:(delta:Partial<Configuration>)
     ${label('close-about','Close about screen','close')}
     <div class="about-copy">
       <div class="about-heading"><h2 id="about-title">Building the Panigale</h2>${release}</div>
-      <p>I built this demo with <b>OpenAI’s Astra 6.3</b>. We used photos from Ducati’s website to work out the proportions of the 2027 Panigale V4&nbsp;S.</p>
+      <p>I built this demo with <b>OpenAI’s Astra 6.3</b>. We used photos from Ducati’s website to work out the proportions of the 2027 Panigale V4 and V4&nbsp;S.</p>
       <p>Astra pulled 33 stills from four videos, including footage from the press launch at Portimão. One frame showed us how the titanium exhaust splits in two under the seat.</p>
       <p>We built the bike and garage from scratch in <b>Three.js</b>, right down to the tire tread and the reflections on the floor.</p>
       <p>If you like this project, <a href="https://github.com/joshmcqueen/2027-panigale-v4s-render" target="_blank" rel="noopener noreferrer">visit my GitHub.${svg('external')}</a></p>
@@ -81,12 +104,52 @@ export function mountUI(config:Configuration, set:(delta:Partial<Configuration>)
   </dialog>`
   document.body.appendChild(ui)
   const el=(id:string)=>ui.querySelector<HTMLButtonElement>('#'+id)!
+  const models=ui.querySelectorAll<HTMLButtonElement>('[data-model]')
+  const paints=ui.querySelectorAll<HTMLButtonElement>('[data-finish]')
+  function syncSelection(){
+    const current=finishById(config.finish)
+    const model=config.model==='v4s'?'V4 S':'V4'
+    el('model-name').innerHTML='Panigale V4'+(config.model==='v4s'?' <em>S</em>':'')
+    el('finish-name').textContent=current.name
+    ui.querySelector<HTMLElement>('.paint b')!.style.background=current.swatch
+    el('configure').setAttribute('aria-label',`Choose model and finish, Panigale ${model}, ${current.name}`)
+    for(const b of models)b.setAttribute('aria-pressed',String(b.dataset.model===config.model))
+    for(const b of paints){
+      b.hidden=config.model==='v4'&&b.dataset.finish!=='red'
+      b.setAttribute('aria-pressed',String(b.dataset.finish===config.finish))
+    }
+  }
+  function toggleConfiguration(open:boolean){
+    el('configuration').hidden=!open
+    el('configure').setAttribute('aria-expanded',String(open))
+    if(open)showSelection()
+  }
+  function showSelection(){
+    el('finishes').querySelector('[aria-pressed=true]')?.scrollIntoView({block:'nearest'})
+  }
+  function closeConfiguration(){
+    toggleConfiguration(false)
+    el('configure').focus({preventScroll:true})
+  }
+  for(const b of models)b.onclick=()=>{
+    set({model:b.dataset.model as ModelId})
+    syncSelection()
+    showSelection()
+  }
+  for(const b of paints)b.onclick=()=>{
+    set({finish:b.dataset.finish as FinishId})
+    syncSelection()
+  }
+  syncSelection()
+  el('configure').onclick=()=>toggleConfiguration(Boolean(el('configuration').hidden))
+  el('close-configuration').onclick=closeConfiguration
   const toggleViews=(open:boolean)=>{
     el('views').hidden=!open
     el('cameras').setAttribute('aria-expanded',String(open))
   }
   const clean=(on:boolean)=>{
     toggleViews(false)
+    toggleConfiguration(false)
     ui.classList.toggle('clean',on)
     el('restore').toggleAttribute('hidden',!on)
     for(const e of ui.querySelectorAll<HTMLElement>('header,footer'))e.inert=on
@@ -94,7 +157,7 @@ export function mountUI(config:Configuration, set:(delta:Partial<Configuration>)
   clean(false)
   el('hide').onclick=()=>clean(true)
   el('restore').onclick=()=>clean(false)
-  const pose=(id:string)=>{toggleViews(false);view(id,true)}
+  const pose=(id:string)=>{toggleViews(false);toggleConfiguration(false);view(id,true)}
   el('reset').onclick=()=>pose('hero')
   el('cameras').onclick=()=>toggleViews(Boolean(el('views').hidden))
   const about=ui.querySelector<HTMLDialogElement>('#about-dialog')!
@@ -103,9 +166,13 @@ export function mountUI(config:Configuration, set:(delta:Partial<Configuration>)
     about.showModal()
   }
   el('close-about').onclick=()=>about.close()
-  document.addEventListener('pointerdown',e=>{
-    if(!(e.target as Element).closest('#views,#cameras'))toggleViews(false)
-  })
+  function dismissOutside(e:Event){
+    const target=e.target as Element
+    if(!target.closest('#views,#cameras'))toggleViews(false)
+    if(!target.closest('#configuration,#configure'))toggleConfiguration(false)
+  }
+  document.addEventListener('pointerdown',dismissOutside)
+  document.addEventListener('focusin',dismissOutside)
   for(const b of ui.querySelectorAll<HTMLButtonElement>('[data-view]')){
     b.onclick=()=>{pose(b.dataset.view!);el('cameras').focus({preventScroll:true})}
   }
@@ -121,8 +188,10 @@ export function mountUI(config:Configuration, set:(delta:Partial<Configuration>)
       b.setAttribute('aria-checked',String(key==='plate'?hasPlateHolder(config):config[key]))
       if(key==='plate'){
         b.disabled=config.race
-        b.querySelector('small')!.textContent=config.race?'Stock only':'Tail'
-        b.title=config.race?'The undertail exhaust replaces the plate holder':'License plate holder'
+        b.querySelector('small')!.textContent=config.race?'Stock only':'Road'
+        b.title=config.race?'Switch to the stock exhaust to enable the mirrors and plate holder.':'Mirrors and license plate holder'
+        if(config.race)b.setAttribute('aria-description',b.title)
+        else b.removeAttribute('aria-description')
       }
     }
   }
@@ -147,7 +216,10 @@ export function mountUI(config:Configuration, set:(delta:Partial<Configuration>)
     if(about.open||e.repeat||e.ctrlKey||e.metaKey||e.altKey)return
     switch(e.key.toLowerCase()){
       case 'h': clean(!ui.classList.contains('clean'));break
-      case 'escape': clean(false);break
+      case 'escape':
+        if(!el('configuration').hidden)closeConfiguration()
+        else clean(false)
+        break
       case 'r': pose('hero');break
       case 'f': if(!full.hidden)full.click();break
       default: if(/^[1-8]$/.test(e.key))pose(Object.keys(presets)[Number(e.key)-1])

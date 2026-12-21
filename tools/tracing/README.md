@@ -23,7 +23,7 @@ npm run hero
 npm run rear
 ```
 
-The hero preset shows the upright stock bike from the front right. The rear preset looks from the back left at the carbon wheels, titanium undertail exhaust and rear paddock stand. Both use 1920 × 1200 and 64 samples per pixel by default.
+The hero preset shows the upright Ducati Red V4 S with mirrors and plate holder from the front right. The rear preset looks from the back left at the carbon wheels, titanium undertail exhaust and rear paddock stand with both road fittings removed. Both use 1920 × 1200 and 64 samples per pixel by default.
 
 Mix any camera, pose and equipment with the capture command. For example, these commands render a side-stand preview with carbon wheels and a larger rear view with the race exhaust and factory wheels.
 
@@ -38,7 +38,7 @@ npm run capture -- rear --stance rear --race --width 2304 --samples 80
 | `--stance` | `free`, `rear` or `side` | `free` |
 | `--carbon` | Select the carbon rims | Forged aluminum |
 | `--race` | Select the titanium system | Stock exhaust |
-| `--no-plate` | Remove the plate holder with the stock exhaust | Fitted with stock, removed with titanium |
+| `--no-plate` | Remove both mirrors and the plate holder with the stock exhaust | Fitted with stock, removed with titanium |
 | `--width` | 400 to 4096 pixels, divisible by 8 | 1920 |
 | `--samples` | 1 to 4096 per pixel | 64 |
 | `--timeout` | Maximum seconds waiting for a completed frame | 120 |

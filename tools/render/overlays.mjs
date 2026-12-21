@@ -21,6 +21,10 @@ const views = [
     photo: [[661, 814], [1858, 842]], target: [rear, front],
   },
   {
+    name: 'right', model: 'v4', credit: 'V4S-152   /   Ducati USA', file: 'ducati/base-v4-comparison.png',
+    photo: [[661, 814], [1858, 842]], target: [rear, front],
+  },
+  {
     name: 'left', credit: 'V4S-001   /   Ducati via 1000PS', file: 'studio/left.jpg',
     photo: [[1564, 1001], [478, 1021]], target: [rear, front].map(([x, y]) => [-x, y]),
   },
@@ -125,7 +129,7 @@ async function compare({ view, photo, render, silhouette, viewport, camera }) {
     ctx.fillText(detail, x + w - 26, y + 38);
     ctx.textAlign = 'left';
   }
-  const title = 'PANIGALE V4 S    /    ' + view.name.toUpperCase();
+  const title = (view.model === 'v4' ? 'PANIGALE V4' : 'PANIGALE V4 S') + '    /    ' + view.name.toUpperCase();
   const method = view.name === 'front' ? '106 px ≈ 120 mm nominal tire width    /    Estimated ground' : 'Axle centers aligned to a 1,477 mm wheelbase';
   label(comparison, 0, 0, title, view.credit);
   label(comparison, w, 0, 'THREE.JS    /    ORTHOGRAPHIC', method);
@@ -146,16 +150,18 @@ try {
   await page.goto(url.href, { waitUntil: 'domcontentloaded' });
   await page.waitForFunction(() => window.garage?.ready, undefined, { timeout: 120000 });
   const canvas = page.locator('canvas:visible').first();
-  await page.evaluate(() => window.garage.set?.({ stance: 'free', carbon: false, race: false }));
   for (const view of views) {
-    await page.evaluate(name => {
+    const prefix = view.model === 'v4' ? 'v4-right' : view.name;
+    await page.evaluate(({ name, model = 'v4s' }) => {
+      // Match the road photos rather than the track setup shown on first load.
+      window.garage.set({ model, finish: 'red', stance: 'free', carbon: false, race: false, plate: true });
       window.garage.view(name);
       window.garage.scene.overrideMaterial.emissive.setHex(0);
       window.garage.scene.background.setHex(0x353c44);
       return new Promise(resolve => requestAnimationFrame(() => resolve()));
-    }, view.name);
+    }, view);
     await page.waitForFunction(() => window.garage.stats().samples >= 4, undefined, { timeout: 30000 });
-    const save = (suffix, data) => writeFile(new URL(view.name + '-' + suffix + '.png', output), data);
+    const save = (suffix, data) => writeFile(new URL(prefix + '-' + suffix + '.png', output), data);
     const shot = await canvas.screenshot({ type: 'png', scale: 'css' });
     await save('render', shot);
     await page.evaluate(name => {
@@ -175,7 +181,7 @@ try {
     });
     await save('comparison', Buffer.from(comparison, 'base64'));
     await save('overlay', Buffer.from(overlay, 'base64'));
-    console.log(view.name + '    render, comparison and overlay saved to artifacts/overlays/');
+    console.log(prefix + '    render, comparison and overlay saved to artifacts/overlays/');
   }
 } finally {
   await browser.close();

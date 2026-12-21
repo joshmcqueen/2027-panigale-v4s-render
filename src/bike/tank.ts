@@ -1,5 +1,6 @@
 import * as THREE from 'three'
 import { M, box, cyl, patch } from './kit'
+import type { Paint } from './paint'
 
 type XYZ = [number, number, number]
 type Point = (u: number, v: number) => THREE.Vector3
@@ -94,10 +95,10 @@ function shellPanel(g: THREE.Group, name: string, mat: THREE.Material, nu: numbe
       const u = i / nu, v = 22*j/nv-11
       const p = sample(u,v)
       xyz.push(...p.toArray())
-      // Both decals use the same artwork. Project directly on the shoulder
-      // below the clear coat. The outer shoulder rail is parameter 5.
-      const x = p.x - 844
-      uv.push(.5 + Math.sign(p.z)*x/128, .5 + (3.86+x*.0081-Math.abs(v))/1.06)
+      // Roll the projection down the near-vertical seat end. The crown
+      // and both shoulders stay in the same continuous texture.
+      const x = p.x + .5*(p.y-930)*(1-MathUtils.smoothstep(p.x,695,785))
+      uv.push((x-460)/600, .5-v/22)
       if (i === nu || j === nv) continue
       const k = i*(nv+1)+j
       indices.push(k,k+1,k+nv+1, k+1,k+nv+2,k+nv+1)
@@ -113,11 +114,13 @@ function shellPanel(g: THREE.Group, name: string, mat: THREE.Material, nu: numbe
   g.add(skin)
 }
 
-function fairing(g: THREE.Group) {
-  // The edge of each red panel rolls into the black gasket.
+function fairing(g: THREE.Group, paint: Paint) {
+  const fuelCell = signedPaint(paint)
+  const airbox = paint.solid('Airbox cover', f => f.id==='performance' ? '#111319' : f.color)
+  // The edge of each panel rolls into the black gasket.
   for (const side of [-1,1]) {
     const steps = side < 0 ? 78 : 51
-    shellPanel(g, side < 0 ? 'Fuel cell • scalloped shell' : 'Forward airbox cover', side<0 ? signedPaint() : M.red, steps, (s,v) => {
+    shellPanel(g, side < 0 ? 'Fuel cell • scalloped shell' : 'Forward airbox cover', side<0 ? fuelCell : airbox, steps, (s,v) => {
       const t = (side < 0 ? 1-s : s) * steps
       const bevel = [1.4,.51,.13,0][Math.min(3,Math.round(t))]
       const d = Math.round(t) < 3 ? [0,.012,.034][Math.round(t)] : .076 + (t-3)/(steps-3)*((side < 0 ? 11 : 7) - .076 - jointWidth(v))
@@ -178,24 +181,37 @@ function signature(c: CanvasRenderingContext2D) {
   c.restore()
 }
 
-function signedPaint() {
-  const paint = M.red.clone()
-  paint.name = 'Ducati Red • tank and buried signature'
-  const canvas = document.createElement('canvas')
-  canvas.width = 1024
-  canvas.height = 256
-  const c = canvas.getContext('2d')!
-  c.fillStyle = '#fff'
-  c.fillRect(0,0,1024,256)
-  c.fillStyle = '#0c1628'
-  c.translate(130,64)
-  c.scale(8,8)
-  signature(c)
-  paint.map = new THREE.CanvasTexture(canvas)
-  paint.map.name = 'Tank signature'
-  paint.map.colorSpace = THREE.SRGBColorSpace
-  paint.map.anisotropy = 8
-  return paint
+function signedPaint(paint: Paint) {
+  return paint.panel('Tank and buried signature',1536,1536,(c,f)=>{
+    const performance = f.id==='performance'
+    c.fillStyle = performance ? '#111319' : f.color
+    c.fillRect(0,0,c.canvas.width,c.canvas.height)
+    // Match the DP04 and DC04 side panels to the shoulder crease at
+    // rail 5 and the knee recess at rail 8. Mirror only the color fields.
+    for (const side of [-1,1]) {
+      c.save()
+      c.translate(0,c.canvas.height/2)
+      c.scale(c.canvas.width/600,side*c.canvas.height/22)
+      c.translate(-460,0)
+      if (performance) {
+        c.fillStyle='#ededf0'
+        c.fill(new Path2D('M460 0 H633 C633 1.8 666 2.65 701 4.15 Q718 5 737 5 H888 Q899 5 906 5.55 L930 7 Q950 8.4 960 12 H460Z'))
+        c.fillStyle='#ea090e'
+        c.fill(new Path2D('M460 0 H596 C596 2.2 603 2.7 615 5 Q620 6 644 8.5 H460Z'))
+        c.fillStyle='#64656c'
+        c.fill(new Path2D('M460 0 H542 C542 1.8 570 3.2 607 6 C628 7.35 640 7.8 674 8 L800 8.66 C830 8.62 861 7.72 900 9 L922 12 H460Z'))
+      } else if (f.id==='corse') {
+        c.fillStyle='#ededf0'
+        c.fill(new Path2D('M460 0 H671 L685 5.3 Q677 7 683 8.22 L774 9.04 L815 9.45 V12 H460Z'))
+      }
+      // Keep both inscriptions legible when viewed from their own side.
+      c.fillStyle = performance ? '#ededf0' : f.ink
+      c.transform(side,.0081*side,0,1.06/32,844,3.86)
+      c.translate(-47.75,-8)
+      signature(c)
+      c.restore()
+    }
+  })
 }
 
 // Silver flush filler and tapering key flap. No exposed ring bolts on 073.
@@ -382,10 +398,10 @@ function trim(g: THREE.Group) {
   }
 }
 
-export function tank(): THREE.Group {
+export function tank(paint: Paint): THREE.Group {
   const g=new THREE.Group()
   g.name='Fuel tank'
-  fairing(g)
+  fairing(g,paint)
   filler(g)
   trim(g)
   knees(g)

@@ -51,12 +51,13 @@ function turn(section: Section[], slices: number, reverse = false) {
   return loft(rows, reverse, true, true)
 }
 
-function barrel(front: boolean) {
+function barrel(front: boolean, cast: boolean) {
   // 17 x 3.50 and 17 x 6.00 bead seats. The stepped inside of the deep
   // drop centre and the rolled edge of the flange are visible at grazing angles.
   const w = (front ? 3.5 : 6) * 25.4 / 2
+  const well = cast && !front ? 188 : 195
   const half: Section[] = [
-    [0, 195], [9, 195], [13, 195.4], [16, 196.6],
+    [0, well], [9, well], [13, well + .4], [16, well + 1.6],
     [w - 20, 205], [w - 16, 207.5], [w - 13, 208.25],
     [w - 3, 208.4], [w + 0.5, 209], [w + 3.5, 210.4],
     [w + 5.2, 212.4], [w + 5.6, 214.2], [w + 5.6, 217.2],
@@ -64,7 +65,7 @@ function barrel(front: boolean) {
     [w + 6.1, 223.6], [w + 5.4, 225], [w + 3.7, 225.7],
     [w + 1.3, 225.4], [w, 224.4], [w, 217.6],
     [w - 1, 215.9], [w - 15, 215.9], [w - 20, 214],
-    [14, 203.6], [9, 202.5], [0, 202.5],
+    [14, well + 8.6], [9, well + 7.5], [0, well + 7.5],
   ]
   return turn([...half, ...half.slice(0, -1).reverse().map(([z, r]): Section => [-z, r])], 192)
 }
@@ -140,6 +141,50 @@ function forgedBlade(front: boolean) {
   return [...halves, loft(hole, true, true)]
 }
 
+// V4S-152: the cast V4 web has a single broad root that splits into two
+// unequal fingers. Edges sampled from the right profile, axial depths estimated.
+function castBlade(front: boolean) {
+  // Radius, trailing edge, two edges of the Y opening, leading edge, half-depth.
+  type Station = [number, number, number, number, number, number]
+  const stations: Station[] = front ? [
+    [36,-27,-10,-10,11,35], [50,-29,-10,-10,9,34], [66,-27,-10,-10,6,31],
+    [78,-23,-9,-9,7,28], [90,-20,-8,-8,11,25], [102,-22,-7,-7,16,22],
+    [108,-24,-7,-7,17,21], [110,-25,-8,-5,17.5,20], [114,-27,-12,-3,18,19.5],
+    [121,-31,-18,0,20,18.5], [142,-43,-31,12,29,16], [174,-59,-49,31,45,12],
+    [186,-66,-58,41,51,11], [191,-69,-61,44,54,11], [194,-72,-61,43,57,12],
+    [197,-77,-58,39,62,13], [201,-78,-57,38,63,14],
+  ] : [
+    [36,-24,-5,-5,16,43], [50,-26,-5,-5,14,42], [66,-25,-5,-5,11,38],
+    [89,-21,-5,-5,12,32], [105,-21,-4,-4,15,28], [116,-23,-2,-2,18,25],
+    [120,-24,-2,-2,20,24], [121,-24,-4,0,21,23.5], [124,-25,-9,3,22,23],
+    [130,-27,-14,7,26,22], [141,-31,-19,17,34,20], [153,-35,-24,25,42,18],
+    [167,-41,-31,38,51,16], [179,-46,-36,46,60,14], [183,-48,-38,47,64,14],
+    [186,-51,-37,44,69,15], [189,-56,-33,39,74,17], [194,-58,-32,38,76,20],
+  ]
+  return [-1, 1].flatMap(sign => {
+    const wall: Vertex[][] = []
+    const rows = stations.map(([r, left, a, b, right, d], i) => {
+      const inner = sign < 0 ? a : b, outer = sign < 0 ? left : right
+      const fillet = Math.min(2, (b - a) / 3)
+      const vertex = (y: number, z: number): Vertex =>
+        [Math.sqrt(r * r - y * y), y, z, r / 200, y / 100]
+      // Bevel the outside edges and round the inside of the split. Keep the
+      // root solid, without an internal wall or a groove down its centre.
+      const face: Section[] = [
+        [inner, d - fillet], [inner + sign * .6, d - fillet * .3],
+        [inner + sign * 2, d], [outer - sign * 2.4, d],
+        [outer - sign * .7, d - .7], [outer, d - 2.4],
+      ]
+      const row = [...face.map(([y, z]) => vertex(y, z)),
+        ...face.reverse().map(([y, z]) => vertex(y, -z))]
+      const next = stations[i + 1]
+      if (a < b || (next && next[2] < next[3])) wall.push([row[0], row[row.length - 1]])
+      return row
+    })
+    return [loft(rows, sign < 0), loft(wall, sign > 0)]
+  })
+}
+
 function carbonBlade(front: boolean) {
   // Each of five pairs is separated all the way to the rim. The broad
   // moulded roots taper to rounded rectangular cross sections (V4S-033, -070).
@@ -200,10 +245,11 @@ function carbonResin() {
   })
 }
 
-function valve(parent: THREE.Group, angle: number) {
+function valve(parent: THREE.Group, angle: number, inset = 0) {
   const valve = new THREE.Group()
   valve.name = 'Right-angle valve'
   valve.rotation.z = angle
+  valve.position.set(-inset * cos(angle), -inset * sin(angle), 0)
   parent.add(valve)
   cyl(valve, M.rubber, [193,0,0], [197,0,0], 8, 20)
   cyl(valve, M.aluminum, [188,0,0], [194,0,0], 7.6, 6)
@@ -218,11 +264,13 @@ function valve(parent: THREE.Group, angle: number) {
   }
 }
 
-export function rims(carbon: boolean): THREE.Group {
+export function rims(carbon: boolean, base = false): THREE.Group {
   const set = new THREE.Group()
-  set.name = carbon ? 'Carbon • paired spokes' : 'Forged aluminium • five spokes'
+  const cast = base && !carbon
+  const metal = cast ? 'Cast light alloy' : 'Forged aluminium'
+  set.name = carbon ? 'Carbon • paired spokes' : metal + ' • five spokes'
   const alloy = new THREE.MeshPhysicalMaterial({
-    name: 'Forged aluminium • satin black', color: 0x24252a, metalness: .57,
+    name: metal + ' • satin black', color: 0x24252a, metalness: .57,
     roughness: .36, clearcoat: .45, clearcoatRoughness: .22,
   })
   const shell = carbon ? carbonResin() : alloy
@@ -230,21 +278,21 @@ export function rims(carbon: boolean): THREE.Group {
     const wheel = new THREE.Group()
     wheel.name = front ? 'Front rim • 3.50 × 17' : 'Rear rim • 6.00 × 17'
     wheel.position.set(front ? 1477 : 0, front ? 300 : 336, 0)
-    const hoop = new THREE.Mesh(barrel(front), shell)
+    const hoop = new THREE.Mesh(barrel(front, cast), shell)
     hoop.name = 'Drop centre and bead flanges'
     const boss = new THREE.Mesh(hub(front), alloy)
     boss.name = 'Wheel hub'
     wheel.add(hoop, boss)
-    const parts = carbon ? carbonBlade(front) : forgedBlade(front)
-    const orientation = front ? PI * .286 : PI * .5
+    const parts = carbon ? carbonBlade(front) : cast ? castBlade(front) : forgedBlade(front)
+    const orientation = cast ? THREE.MathUtils.degToRad(front ? 88 : 80) : front ? PI * .286 : PI * .5
     for (let i = 0; i < 5; i++) {
       const spoke = new THREE.Group()
-      spoke.name = (carbon ? 'Spoke pair ' : 'Forged spoke ') + (i + 1)
+      spoke.name = (carbon ? 'Spoke pair ' : cast ? 'Cast Y spoke ' : 'Forged spoke ') + (i + 1)
       spoke.rotation.z = orientation + i * tau / 5
       for (const part of parts) spoke.add(new THREE.Mesh(part, shell))
       wheel.add(spoke)
     }
-    valve(wheel, orientation + PI)
+    valve(wheel, orientation + PI, cast && !front ? 7 : 0)
     set.add(wheel)
   }
   return set

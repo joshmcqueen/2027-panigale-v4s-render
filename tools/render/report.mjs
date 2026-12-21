@@ -17,8 +17,8 @@ const png = (path, alt) => {
   size(path)
   return `<a class="zoom" href="${path}" target="_blank" rel="noopener" title="Open full resolution"><img src="${path}" alt="${alt}"></a>`
 }
-const model = (variant, name) => {
-  const path = 'models/panigale-v4s-2027-' + variant + '.glb'
+const model = (trim, variant, name) => {
+  const path = `models/panigale-${trim}-2027-${variant}.glb`
   return `<a class="download" download href="${path}"><b>${name}</b><span>GLB · ${(size(path) / 1048576).toFixed(1)} MiB ↓</span></a>`
 }
 const shots = readdirSync(local('tracing/')).filter(f => f.endsWith('.json')).map(file => ({
@@ -47,8 +47,8 @@ function tabs(id, label, items) {
 const panels = (id, items) => items.map(([, html], i) =>
   `<div data-set="${id}" ${i ? 'hidden' : ''}>${html}</div>`).join('')
 const bikes = [pair(true), pair(false)]
-const overlays = ['Right', 'Left', 'Front'].map(name => {
-  const prefix = 'overlays/' + name.toLowerCase()
+const overlays = [['S right', 'right'], ['S left', 'left'], ['S front', 'front'], ['V4 right', 'v4-right']].map(([name, file]) => {
+  const prefix = 'overlays/' + file
   size(prefix + '-comparison.png')
   return [name, `<figure>${png(prefix + '-overlay.png', name + ' reference with the model silhouette overlaid')}
     <figcaption><span>Cyan shows the model outline. Amber marks alignment guides.</span>
@@ -61,7 +61,7 @@ const timingRows = modes.map(({ display, orbit, swap }) =>
 
 const html = `<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>2027 Ducati Panigale V4 S · Garage review</title>
+<title>2027 Ducati Panigale V4 and V4 S · Garage review</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#0e1013;color:#f8f9fa;font:15px/1.55 system-ui,sans-serif;color-scheme:dark}
 main{width:min(93%,1320px);margin:auto;padding:36px 0 64px}
@@ -82,6 +82,8 @@ input{position:absolute;width:1px;height:1px;opacity:0}input:checked+span{color:
 body:not(.viewer) .live,.viewer .traced{display:none}
 .zoom{display:block;cursor:zoom-in}img{display:block;width:100%;border-radius:10px;background:#191c20}
 .stage img{object-fit:contain;max-height:72vh;background:#090b0e}
+.finishes{overflow:auto;border-radius:10px}
+.finishes img{min-width:1120px}
 figcaption{margin-top:12px;font-size:13px;gap:5px 15px}figcaption span,small,.download span{color:#aeb4bd}
 .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:24px}
 .split{display:grid;grid-template-columns:1fr 1fr;gap:5%}
@@ -96,17 +98,22 @@ thead th,footer{font-size:12px;color:#aeb4bd}footer{margin-top:28px}footer a{pad
 .stage img{max-height:none}figcaption{font-size:12px}table{font-size:12px}.download{padding:12px}thead th{font-size:11px}}
 </style></head>
 <body id="top"><main>
-<header><div><span class="eyebrow">2027 Ducati · Portimão garage</span><h1>Panigale V4 <em>S</em></h1></div>
+<header><div><span class="eyebrow">2027 Ducati · Portimão garage</span><h1>Panigale V4 &amp; V4 <em>S</em></h1></div>
 <a class="launch" href="http://127.0.0.1:5173/">Open live garage ↗</a></header>
 <div class="row">${tabs('bike', 'Motorcycle', bikes)}${tabs('mode', 'Render method', [['Path traced'], ['Viewer capture']])}</div>
 <div class="stage">${panels('bike', bikes)}</div>
 <p>Both renders use the same Three.js model. The WebGPU stills use separate lighting, glass and depth of field. Select any image to inspect it at full resolution.</p>
+<section><div class="row"><h2>Factory finishes</h2><a href="review/finishes.png" target="_blank" rel="noopener">Open all 14 builds at full size ↗</a></div>
+<p>Choose the bike’s name at the upper left to change the model or finish. The V4 comes in Ducati Red. The V4 S adds ten more colors and two liveries. Colors and decal placement are visual estimates based on Ducati’s configurator.</p>
+<p>Each bike has its standard wheels and exhaust. The mirrors and plate holder are off, as they are when the garage opens.</p>
+<div class="row"><a href="ui/desktop-finishes.png" target="_blank" rel="noopener">Desktop menu ↗</a><a href="ui/mobile-finishes.png" target="_blank" rel="noopener">Mobile menu ↗</a></div>
+<div class="finishes">${png('review/finishes.png', 'V4 in red and V4 S in 11 colors and two liveries, with right, left, nose and tail views')}</div></section>
 <section><div class="row"><h2>Details</h2><a href="inspect/ui.png" target="_blank" rel="noopener">View garage controls ↗</a></div>
 <div class="grid">${details.map(([file, title]) => `<figure>${png('inspect/' + file + '.png', title)}<figcaption>${title}</figcaption></figure>`).join('')}</div></section>
 <section><div class="row"><h2>Equipment and stance</h2><a href="review/performance.json">${configs.size} configurations · Test log ↗</a></div>
 ${png('review/contact-sheet.png', 'Wheel and exhaust options across freestanding, kickstand and paddock stand positions')}
 <p><a href="review/orbit.png" target="_blank" rel="noopener">Inspect the full orbit ↗</a></p>
-<p>The stock exhaust allows the plate holder to be fitted or removed. The Akrapovič system replaces the low silencer and lower panels and removes the plate carrier. Both wheel sets keep the road tires and standard brakes.</p></section>
+<p>The stock exhaust allows the mirrors and plate holder to be fitted or removed together. The Akrapovič system hides both until the stock exhaust returns. Both wheel sets keep the road tires and standard brakes.</p></section>
 <section><div class="row"><h2>Reference overlays</h2>${tabs('angle', 'Reference angle', overlays)}</div>
 <div class="stage">${panels('angle', overlays)}</div>
 <p>The side views align at the axles. The front view uses the estimated tire width. Perspective and suspension loading affect the match. Hidden pipe runs, brackets, underbody shapes and kickstand angle are estimates. Ducati Red is a visual match to the photos.</p></section>
@@ -116,7 +123,7 @@ ${png('review/contact-sheet.png', 'Wheel and exhaust options across freestanding
 <p>After release or a warm equipment swap, timing runs until the GPU finishes ${timing.samples} samples. Orbit timing includes camera glide.</p>
 <footer><a href="timing/timing.json">Timing data ↗</a>${issues.length ? '<b>Check the logs for test issues.</b>' : ''}</footer></div>
 <div><h2>Motorcycle models</h2><p>Each download contains the freestanding bike with its materials and textures. The garage stays in the viewer.</p>
-${model('stock', 'Factory')}${model('carbon-titanium', 'Carbon + titanium')}
+${model('v4', 'stock', 'V4 · Factory')}${model('v4s', 'stock', 'V4 S · Factory')}${model('v4s', 'carbon-titanium', 'V4 S · Carbon + titanium')}
 <footer><a href="#top">Back to top ↑</a></footer></div></section></main>
 <script>
 for (const set of document.querySelectorAll('.switches')) {
@@ -131,5 +138,7 @@ for (const set of document.querySelectorAll('.switches')) {
 </script></body></html>`
 size('review/orbit.png')
 size('inspect/ui.png')
+size('ui/desktop-finishes.png')
+size('ui/mobile-finishes.png')
 writeFileSync(local('index.html'), html)
 console.log('Garage review saved to artifacts/index.html')

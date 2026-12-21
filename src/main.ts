@@ -101,14 +101,23 @@ const stats=()=>({...bike.config,calls:film.calls,triangles:film.triangles,frame
   renderer:device,samples:film.samples,meshGroups:bike.names(),position:camera.position.toArray(),contacts:bike.contacts})
 if(review){
   let exportRig:Bike
-  async function save(){
+  // Each request captures the selection immediately. Finish reading the shared
+  // rig's decal canvases before applying the next paint job.
+  let pending=Promise.resolve()
+  function save(){
+    const config={...bike.config}
+    const result=pending.then(()=>download(config))
+    pending=result.catch(()=>{})
+    return result
+  }
+  async function download(config:Configuration){
     exportRig??=new Bike(false)
-    exportRig.configure(bike.config)
+    exportRig.configure(config)
     const {exportBike}=await import('./export')
     const data=await exportBike(exportRig.root)
     const a=document.createElement('a')
     a.href=URL.createObjectURL(data)
-    a.download='Panigale-V4S.glb'
+    a.download='Panigale-'+config.model.toUpperCase()+'-'+config.finish+'.glb'
     a.click()
     setTimeout(()=>URL.revokeObjectURL(a.href),10000)
   }

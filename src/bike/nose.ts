@@ -3,6 +3,8 @@
 import * as THREE from 'three'
 import { M, bolt, cyl, tube } from './kit'
 import { shoulder } from './side'
+import { badge, panigale } from './graphics'
+import type { Paint } from './paint'
 
 type P = [number, number, number]
 type Rail = (u: number) => P
@@ -327,7 +329,70 @@ const binnacle=loft([
     [1342,947,75],[1335,940,90],[1325,929,102],[1313,920,115]])
 ])
 
-function screen(g:THREE.Group){
+// One projection across the upper fairing, both sides of the windscreen
+// and the folded edges. The coordinates are millimetres across the nose
+// and up the rake of the screen. See the two front configurator views
+// (performance-livery-4 and ducati-corse-livery-4) and base-v4-screen.
+function browPaint(paint:Paint){
+  return paint.panel('Nose and screen surround',1344,1836,(c,f,base)=>{
+    const performance=f.id==='performance'
+    const white='#ededf0', red='#d30309'
+    c.fillStyle=performance?white:f.color
+    c.fillRect(0,0,c.canvas.width,c.canvas.height)
+    c.setTransform(3,0,0,-3,672,3780)
+    for(const s of [-1,1]){
+      c.save()
+      c.scale(s,1)
+      if(performance){
+        c.fillStyle='#464750'
+        c.fill(new Path2D('M66 809L126 912L150 1050L110 1126L77 1078Z'))
+        c.fillStyle=red
+        c.fill(new Path2D('M-1 737H32L116 914L138 1040L110 1100H-1Z'))
+      }else if(f.id==='corse'){
+        c.fillStyle=white
+        c.fill(new Path2D('M-1 739L76 785L123 985L108 1062H-1Z'))
+        c.fill(new Path2D('M106 764L147 1010L137 1068L144 1150L193 1150L181 1070L119 776Z'))
+      }else if(!base){
+        c.fillStyle='#131417'
+        c.fill(new Path2D('M100 1128L133 1122L156 1106L190 1064V1260H100Z'))
+      }
+      c.restore()
+      if(!performance && f.id!=='corse'){
+        badge(c,1,137*s,1169,base?59:88,11.5,s*1.46,base?'#101116':'#ec0718',base?undefined:'#5b5d62')
+      }
+    }
+  })
+}
+
+function projectBrow(mesh:THREE.Mesh){
+  const p=mesh.geometry.getAttribute('position'), uv=mesh.geometry.getAttribute('uv')
+  for(let i=0;i<p.count;i++){
+    uv.setXY(i,.5-p.getZ(i)/448,(p.getY(i)-.58*(p.getX(i)-1500)-648)/612)
+  }
+}
+
+// The small livery signatures each read forwards on their own cheek.
+// Clamp the shared front of the intake to the unmarked centre of the map.
+function cheekPaint(paint:Paint){
+  return paint.panel('Intake cheeks',1536,576,(c,f)=>{
+    c.fillStyle=f.color
+    c.fillRect(0,0,c.canvas.width,c.canvas.height)
+    if(f.id!=='performance' && f.id!=='corse')return
+    c.setTransform(3,0,0,-3,768,2430)
+    for(const s of [-1,1]){
+      c.save()
+      c.translate(-114*s,712)
+      c.rotate(-.26*s)
+      c.fillStyle='#101116'
+      badge(c,1,46,0,35,6.3,0,'#101116',f.id==='corse'?'#ededf0':'#d30309')
+      c.transform(.16,0,-.038,-.175,-62,3.15)
+      panigale(c)
+      c.restore()
+    }
+  })
+}
+
+function screen(g:THREE.Group,paint:Paint,upper:THREE.Material){
   const glass=M.glass.clone()
   glass.name='Clear windscreen'
   glass.opacity=.165
@@ -350,22 +415,19 @@ function screen(g:THREE.Group){
   tube(g,M.rubber,samples(24,u=>symmetric(glassSkin,8)(u,0)),1.45,7)
   for(const side of [-1,1]){
     const handed=(p:P)=>mirror(p,side)
-    for(const [mat,lo,hi] of [[M.red,0,.54],[M.blackPaint,.54,1]] as const){
-      skin(g,'Screen surround',mat,24,14,span((u,v)=>flange(u,lo+(hi-lo)*v),side,8,14),side<0)
+    projectBrow(skin(g,'Screen surround',upper,24,28,span(flange,side,8,14),side<0))
+    const edging=(edge:Rail,n:number,delta:P)=>{
+      projectBrow(skin(g,'Finished edge',upper,n,4,(u,v)=>handed(mix(edge(u),add(edge(u),...delta),v)),side<0))
     }
-    const edging=(edge:Rail,mat:THREE.Material,n:number,delta:P)=>{
-      skin(g,'Finished edge',mat,n,4,(u,v)=>handed(mix(edge(u),add(edge(u),...delta),v)),side<0)
-    }
-    edging(t=>flange(8+6*t,1),M.blackPaint,24,[-2,-3,-1])
-    edging(t=>flange(14,.54+.46*t),M.blackPaint,15,[-2,-3,-3])
-    edging(t=>flange(14,.54*t),M.red,16,[-2,-3,-3])
-    edging(t=>cowl(14,t),M.red,26,[-3,-1,-5])
-    const rolled=skin(g,'Rolled top edge',M.red,15,7,span(upperLip,side,14,17),side<0)
+    edging(t=>flange(8+6*t,1),24,[-2,-3,-1])
+    edging(t=>flange(14,t),31,[-2,-3,-3])
+    edging(t=>cowl(14,t),26,[-3,-1,-5])
+    const rolled=skin(g,'Rolled top edge',paint.body,15,7,span(upperLip,side,14,17),side<0)
     for(let j=0;j<=7;j++){
       const n=joinNormals[j+28]
       rolled.geometry.getAttribute('normal').setXYZ(j*16+15,n.x,n.y,n.z*side)
     }
-    skin(g,'Duct return',M.red,60,4,span(lowerReturn,side,0,1),side>0)
+    skin(g,'Duct return',paint.body,60,4,span(lowerReturn,side,0,1),side>0)
     tube(g,M.rubber,samples(12,v=>handed(flange(8,v))),1.3,8)
     // Close the inner fairing around the electronics, with clearance for
     // the fork caps and bars in the upper yoke.
@@ -388,7 +450,7 @@ function screen(g:THREE.Group){
 
 // Vector markings conform to the underlying loft and remain editable. Keep the
 // lettering separate from the body paint so it can follow later colourways.
-function markings(g:THREE.Group){
+function markings(g:THREE.Group,paint:Paint){
   if(typeof document==='undefined') return
   const transfer=(name:string,w:number,h:number,draw:(ctx:CanvasRenderingContext2D)=>void,f:Surface,reverse=false)=>{
     const canvas=document.createElement('canvas')
@@ -403,7 +465,7 @@ function markings(g:THREE.Group){
     map.anisotropy=8
     const m=new THREE.MeshStandardMaterial({name,map,alphaTest:.4,side:THREE.DoubleSide,
       polygonOffset:true,polygonOffsetFactor:-2,polygonOffsetUnits:-2,roughness:.31})
-    skin(g,name,m,36,12,f,reverse)
+    return skin(g,name,m,36,12,f,reverse)
   }
   const wordmark=(ctx:CanvasRenderingContext2D,w:number,h:number,color:string)=>{
     ctx.font='italic 1000 128px Arial, sans-serif'
@@ -416,8 +478,12 @@ function markings(g:THREE.Group){
     ctx.strokeText('DUCATI',2,96)
     ctx.restore()
   }
-  transfer('Ducati eyebrow mark',512,128,ctx=>wordmark(ctx,512,128,'#090a0c'),
+  const eyebrow=transfer('Ducati eyebrow mark',512,128,ctx=>wordmark(ctx,512,128,'#ffffff'),
     (u,v)=>add(mirror(cowl(7.7+1.7*u,.089+.097*v),-1),.19,.19,-.2),true)
+  if(eyebrow)paint.onChange(f=>{
+    eyebrow.visible=f.id!=='performance' && f.id!=='corse'
+    ;(eyebrow.material as THREE.MeshStandardMaterial).color.set(f.ink)
+  })
   transfer('Borgo Panigale shield',256,256,ctx=>{
     ctx.lineJoin='round'
     ctx.beginPath()
@@ -442,25 +508,18 @@ function markings(g:THREE.Group){
     ctx.translate(32,38)
     wordmark(ctx,192,43,'#ffffff')
   },(u,v)=>add(symmetric(binnacle,1.12)(1-u,.14+.214*v),.32,.64,0),true)
-  for(const side of [-1,1]){
-    transfer('V4 S designation',512,128,ctx=>{
-      ctx.save()
-      ctx.transform(1,0,-.25,1,31,4)
-      ctx.fillStyle='#ec0718'
-      ctx.fill(new Path2D('M 1 6 L 54 6 L 93 80 L 133 6 L 185 6 L 112 116 L 69 116 Z'))
-      ctx.fill(new Path2D('M 153 79 L 260 6 H 316 V 76 H 336 V 101 H 316 V 116 H 273 V 101 H 153 Z M 223 76 H 273 V 37 Z'),'evenodd')
-      ctx.fillStyle='#484b4f'
-      ctx.fill(new Path2D('M 352 90 H 455 V 74 H 361 Q 345 74 345 55 V 26 Q 345 6 367 6 H 487 V 30 H 385 V 45 H 475 Q 495 45 495 64 V 96 Q 495 116 477 116 H 352 Z'))
-      ctx.restore()
-    },(u,v)=>add(mirror(flange(11.9-1.65*v,.619+.309*(side>0?1-u:u)),side),.34,.25,.22*side),side<0)
-  }
 }
 
-export function nose():THREE.Group {
+export function nose(paint:Paint):THREE.Group {
   const g=new THREE.Group()
   g.name='Front fairing'
-  skin(g,'Upper fairing',M.red,140,32,symmetric(cowl,14))
-  const lower=skin(g,'Lower fairing and intake lip',M.red,170,28,symmetric(joinedCheek,17),true)
+  const upper=browPaint(paint)
+  projectBrow(skin(g,'Upper fairing',upper,140,32,symmetric(cowl,14)))
+  const lower=skin(g,'Lower fairing and intake lip',cheekPaint(paint),170,28,symmetric(joinedCheek,17),true)
+  const p=lower.geometry.getAttribute('position'), uv=lower.geometry.getAttribute('uv')
+  for(let i=0;i<p.count;i++){
+    uv.setXY(i,.5+Math.sign(p.getZ(i))*Math.min(0,p.getX(i)-1440)/512,(p.getY(i)-618)/192)
+  }
   const normals=lower.geometry.getAttribute('normal')
   for(let j=0;j<=28;j++){
     const n=joinNormals[28-j]
@@ -469,7 +528,7 @@ export function nose():THREE.Group {
   }
   headlamps(g)
   intake(g)
-  screen(g)
-  markings(g)
+  screen(g,paint,upper)
+  markings(g,paint)
   return g
 }

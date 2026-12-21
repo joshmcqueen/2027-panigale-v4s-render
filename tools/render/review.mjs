@@ -1,6 +1,8 @@
 // Run against a running garage, e.g. node tools/render/review.mjs http://127.0.0.1:5173
 import { mkdir, writeFile } from 'node:fs/promises';
 import { chromium } from 'playwright';
+import { expectedParts } from './factory.mjs';
+import { checkFinishes } from './finishes.mjs';
 
 const url = new URL('/?review&quality=full', process.argv[2] ?? 'http://127.0.0.1:5173').href;
 const output = new URL('../../artifacts/review/', import.meta.url);
@@ -19,15 +21,12 @@ const save = (name, data) => writeFile(new URL(name, output), data);
 
 function validate(id, expected, stats, camera) {
   const check = (ok, message) => { if (!ok) report.failures.push(`${id}: ${message}`); };
-  const { stance, carbon, race, plate } = expected;
-  for (const key of ['stance', 'carbon', 'race', 'plate']) {
+  const { stance } = expected;
+  for (const key of Object.keys(expected)) {
     check(stats[key] === expected[key], `expected ${key}=${expected[key]}, got ${stats[key]}`);
   }
   const groups = new Set(stats.meshGroups);
-  for (const [name, visible] of Object.entries({
-    carbon, forged: !carbon, titanium: race, stock: !race, plate: plate && !race,
-    kickstand: stance === 'side', paddock: stance === 'rear',
-  })) {
+  for (const [name, visible] of Object.entries(expectedParts(expected))) {
     check(groups.has(name) === visible, `${name} should be ${visible ? 'present' : 'absent'}`);
   }
   const { front, rear, foot } = stats.contacts;
@@ -121,7 +120,7 @@ async function makeSheet(page, images) {
     for (const [col, option] of columns.entries()) {
       ctx.fillText((option.carbon ? 'Carbon fiber' : 'Forged aluminum') +
         '    /    ' + (option.race ? 'Akrapovič titanium' : 'Stock exhaust') +
-        '    /    ' + (option.plate ? 'Plate holder' : 'No holder'), left + col * (w + gutter), top - 14);
+        '    /    ' + (option.plate ? 'Mirrors and plate' : 'No mirrors or plate'), left + col * (w + gutter), top - 14);
     }
     for (const [row, label] of ['Freestanding', 'Kickstand', 'Paddock stand'].entries()) {
       const y = top + row * (h + gutter);
@@ -177,7 +176,7 @@ try {
     const order = [...columns.keys()];
     if (row % 2) order.reverse();
     for (const col of order) {
-      const state = { stance, ...columns[col] };
+      const state = { model: 'v4s', finish: 'red', stance, ...columns[col] };
       sequence.push(state);
       const id = [stance, state.carbon ? 'carbon' : 'forged', state.race ? 'titanium' : state.plate ? 'stock' : 'stock-no-plate'].join('-');
       images[row * columns.length + col] = await capture(page, canvas, state, id);
@@ -192,6 +191,7 @@ try {
   report.orbit = await measureOrbit(page, canvas);
   if (!report.orbit.cameraMoved) report.warnings.push('Camera position did not change during the pointer drag');
   await makeSheet(page, images);
+  await checkFinishes(page, url);
 } catch (error) {
   report.failures.push(error.stack ?? String(error));
 } finally {
