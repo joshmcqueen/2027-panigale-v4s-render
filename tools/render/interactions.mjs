@@ -176,6 +176,27 @@ async function exercise(page, name, touch) {
   assert.equal(await github.getAttribute('target'), '_blank');
   await about.locator('img').evaluate(image => image.decode());
   await capture(`${name}-about.png`);
+  const [gallery] = await Promise.all([
+    page.waitForEvent('popup'),
+    press('#about-dialog .gallery-link'),
+  ]);
+  try {
+    await gallery.locator('#grid .card').first().waitFor();
+    assert.equal(await gallery.locator('#grid .card').count(), 153);
+    assert.equal(await gallery.locator('#garage').evaluate(a => a.href), url);
+    assert.ok(await gallery.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+    await gallery.locator('nav a[href="#film"]').click();
+    assert.equal(await gallery.locator('.movie').count(), 4);
+    assert.equal(await gallery.locator('.shot .time').count(), 61);
+    const shot = gallery.locator('.shot:has(button)').first();
+    await shot.locator('button').click();
+    await gallery.locator('.stage img').evaluate(image => image.decode());
+    assert.equal(await gallery.getByRole('link', { name: /Play at/ }).getAttribute('href'),
+      await shot.locator('.time').getAttribute('href'));
+  } finally {
+    await gallery.close();
+  }
+  assert.ok(await about.isVisible());
   await press('#about-dialog summary');
   assert.deepEqual(await about.locator('li').allTextContents(), Object.values(finishes));
   assert.ok(await about.evaluate(el => el.scrollWidth <= el.clientWidth), 'About overflowed horizontally');

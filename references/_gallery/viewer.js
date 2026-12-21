@@ -6,7 +6,17 @@ const link = (url,text,cls='') => '<a class="'+cls+'" target="_blank" rel="noope
 const sourceName = x => x.source.split(/ · | - /)[0];
 const find = file => library.find(x => x.file===file);
 const sizes = x => x.page ? 'PDF · p. '+x.page : x.width+' × '+x.height;
-const full = x => x.file+(x.page ? '#page='+x.page : '');
+// The public gallery serves previews. Full-size images are already in the public
+// project at the catalog revision, and the original PDF links support page numbers.
+const hosted = location.protocol !== 'file:';
+const archive = 'https://raw.githubusercontent.com/joshmcqueen/2027-panigale-v4s-render/fe39e63a84af7f1e3555e09509f83fc70aa435f8/references/';
+const preview = x => hosted || x.page ? x.thumb : x.file;
+const full = x => {
+ if(x.page)return (hosted ? x.media : x.file)+'#page='+x.page;
+ return hosted ? archive+x.file : x.file;
+};
+$('#garage').hidden=!hosted;
+if(!hosted)$('.art img').src='photography/studio/front-right.jpg';
 const fold = v => String(v).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,' ').trim();
 const strip = x => [x.trim==='Shared' ? 'Shared part' : x.trim==='Unconfirmed' ? 'Trim uncertain': x.trim,x.setup==='Unconfirmed'?'':x.setup,x.exhaust==='Unknown'?'':x.exhaust+' exhaust'].filter(Boolean).join(' · ');
 const searchable = library.map(x => fold([x.id,x.title,x.group,x.kind,x.components,x.file,x.angle,x.note,x.source,x.exhaust,x.setup,x.trim,x.trim==='V4 S'?'v4s':'',x.exhaust==='Titanium'?'akrapovic undertail':'',x.time,x.render_role,x.wheel_reference]));
@@ -60,11 +70,11 @@ function show(detail,caption,arrows=false){
 }
 function view(n){
  position=(n+slides.length)%slides.length;
- const x=slides[position],image=x.page?x.thumb:x.file;
- const sources=link(x.url,x.time?'Play at '+x.time:'Source page') + (!x.time && x.media && x.url!==x.media?link(x.media,'Original source file'):'');
+ const x=slides[position],image=preview(x);
+ const sources=link(x.url,x.time?'Play at '+x.time:'Source page') + (!x.time && !(hosted && x.page) && x.media && x.url!==x.media?link(x.media,'Original source file'):'');
  const alt=x.also.map((url,i)=>link(url,'Related source '+(i+1))).join('');
  show('<div class="stage '+(x.page?'paper':'')+'"><a href="'+esc(full(x))+'" target="_blank" rel="noopener" title="Open original"><img src="'+image+'" alt="'+esc(x.title)+'"></a></div>'+
- '<div class="detailtext"><h3>'+esc(x.title)+'</h3><small>'+esc([strip(x),x.angle,sizes(x),x.source].join('  ·  '))+'</small><p>'+esc(x.note)+'</p><small>'+esc(x.components.join(' / '))+'</small><div class="actions">'+link(full(x),x.page?'Open local PDF':'Full resolution')+sources+alt+'</div></div>',x.id+'   /   '+(position+1)+' of '+slides.length,slides.length>1);
+ '<div class="detailtext"><h3>'+esc(x.title)+'</h3><small>'+esc([strip(x),x.angle,sizes(x),x.source].join('  ·  '))+'</small><p>'+esc(x.note)+'</p><small>'+esc(x.components.join(' / '))+'</small><div class="actions">'+link(full(x),x.page?'Open PDF':'Full resolution')+sources+alt+'</div></div>',x.id+'   /   '+(position+1)+' of '+slides.length,slides.length>1);
 }
 function openItem(id){
  const current=location.hash;
@@ -82,7 +92,7 @@ const pairs=[
 function compare(i){
  const pair=pairs[i],xs=pair.slice(1,3).map(find);
  const tabs=pairs.map((p,n)=>'<button data-pair="'+n+'" aria-pressed="'+(i===n)+'" class="'+(i===n?'on':'')+'">'+p[0]+'</button>').join('');
- const html=xs.map((x,n)=>'<div><h3>'+(n?'Titanium · under the tail':'Stock · at the belly pan')+'</h3><a target="_blank" rel="noopener" href="'+x.file+'"><img src="'+x.file+'" alt="'+esc(x.title)+'"></a><small>'+link(x.url,x.source+(x.time?' · '+x.time:''))+' · '+sizes(x)+'</small></div>').join('');
+ const html=xs.map((x,n)=>'<div><h3>'+(n?'Titanium · under the tail':'Stock · at the belly pan')+'</h3><a target="_blank" rel="noopener" href="'+esc(full(x))+'"><img src="'+preview(x)+'" alt="'+esc(x.title)+'"></a><small>'+link(x.url,x.source+(x.time?' · '+x.time:''))+' · '+sizes(x)+'</small></div>').join('');
  show('<div class="rack">'+tabs+'</div><div class="double">'+html+'</div><div class="detailtext"><h3>'+pair[0]+'</h3><p>'+pair[3]+'</p><small>Portimão launch bikes. Compare exhaust details separately from the wheels, brakes and road equipment.</small></div>','EXHAUST COMPARISON');
 }
 function movies(){

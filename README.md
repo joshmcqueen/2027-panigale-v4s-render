@@ -15,7 +15,7 @@ Open [the local viewer](http://127.0.0.1:5173/) or use the URL Vite prints if th
 
 Drag to orbit, scroll or pinch to zoom, and right-drag to pan. Use **Views** or keys **1–8** for the opening angle, rear three-quarter, right, left, nose, rear wheel, tail and cockpit. **R** restores the camera. **H** hides or shows the controls, **Escape** brings them back and **F** toggles full screen where supported.
 
-Select **About** beside **Views** (the info icon on smaller screens) to read how the demo was built and visit the GitHub repository. Expand **V4 S factory finishes** for a guide to all 13 swatches. Close About with **Escape** or the **×** button to return to the same view.
+Select **About** beside **Views** (the info icon on smaller screens) to read how the demo was built and visit the GitHub repository. **Reference gallery** opens the [public library](https://panigale-v4-s.joshmcqueen.chatgpt.site/references/) in a new tab, keeping your bike and camera in place. Expand **V4 S factory finishes** for a guide to all 13 swatches. Close About with **Escape** or the **×** button to return to the same view.
 
 ## Choose a bike
 
@@ -58,6 +58,8 @@ With the development server running on port 5173, run these commands from a seco
 Start with [AGENTS.md](AGENTS.md) and [the rendering handoff](RENDER_HANDOFF.md). The [machine-readable brief](render-brief.json) records the source configuration, reference IDs, open questions and evidence limits.
 
 After cloning or extracting the repository, open [the reference gallery](references/index.html) in a browser. It works offline from disk. The source links and YouTube playback need an internet connection. Keep the entire `references` folder together.
+
+The production build copies the standalone viewer, WebP previews and three CSV downloads to `dist/references/`. The hosted viewer links to full-size images in the public GitHub archive at the original catalog revision, to PDFs at their sources and to videos on YouTube. If you replace or add originals, update the archive revision in `references/_gallery/viewer.js` after publishing the files. The garage loads no gallery assets until someone opens the link.
 
 ## Start with the factory bike
 

@@ -15,6 +15,7 @@ const icons={
   full:'<path d="M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5"/>',
   exit:'<path d="M9 4v5H4m11-5v5h5m0 6h-5v5M4 15h5v5"/>',
   camera:'<path d="M2 8q0-2 2-2h3l2-3h6l2 3h3q2 0 2 2v10q0 2-2 2H4q-2 0-2-2Z"/><circle cx="12" cy="13" r="4"/>',
+  gallery:'<rect x="6" y="3" width="16" height="14" rx="2"/><path d="M2 7v12a2 2 0 0 0 2 2h14M6 14l4-4 3 3 4-5 5 6"/><circle cx="11" cy="7" r="1"/>',
   down:'<path d="m6 9 6 6 6-6"/>',
   check:'<path d="m5 12 4 4 10-10"/>',
   wheel:'<circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="7.4"/><circle cx="12" cy="12" r="1.6"/><path d="m12 10.4 2-5.2m-.5 6.2 5.6-1.1m-6.3 3.2 2.4 5m-4.3-5.1L7 17m3.5-5.6-5.1-3"/>',
@@ -132,6 +133,7 @@ export function mountUI(config:Configuration, set:(delta:Partial<Configuration>)
       <p>The <b>V4</b> comes in Ducati Red. On the <b>V4&nbsp;S</b>, try all 11 factory colors, including five from Lamborghini, plus the Performance and Ducati Corse liveries.</p>
       ${finishGuide}
       <p>We modeled the bikes in <b>Three.js</b> using Ducati’s photos and 33 stills Astra pulled from four videos, including the Portimão launch. One frame showed us how the titanium exhaust splits in two under the seat.</p>
+      <a class="gallery-link" href="/references/" target="_blank" rel="noopener" title="Open the reference gallery in a new tab">${svg('gallery')}Reference gallery</a>
       <p>If you like this project, <a href="https://github.com/joshmcqueen/2027-panigale-v4s-render" target="_blank" rel="noopener noreferrer">visit my GitHub.${svg('external')}</a></p>
       <p class="signature">-Josh McQueen</p>
     </div>
