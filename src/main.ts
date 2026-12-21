@@ -49,14 +49,28 @@ function set(state:Partial<Configuration>){
   changed=true
   invalidate()
 }
+// Height at which the centered bike would be rendered on a wide viewport.
+let framingHeight=innerHeight
 function resize(){
   const w=innerWidth,h=innerHeight,s=Math.min(devicePixelRatio,Math.sqrt(5500000/(w*h)))
   lens.aspect=w/h
-  lens.fov=T.MathUtils.radToDeg(2*Math.atan(Math.max(.966,(lens.aspect<1.15?1.29:1.45)/lens.aspect)/2.92))
+  const span=Math.max(.966,(lens.aspect<1.15?1.29:1.45)/lens.aspect)
+  framingHeight=h*.966/span
+  lens.fov=T.MathUtils.radToDeg(2*Math.atan(span/2.92))
   lens.updateProjectionMatrix()
   const hh=1.57/2
   ortho.left=-hh*lens.aspect;ortho.right=-ortho.left;ortho.top=hh;ortho.bottom=-hh;ortho.updateProjectionMatrix()
   film.resize(Math.round(w*s),Math.round(h*s))
+}
+// Keep the opening silhouette between the header and the expanded panel.
+// Shift the projection, leaving the orbit target and the user's zoom alone.
+function frameBike(top:number,bottom:number){
+  // At the opening angle the windscreen reaches 38% above center, the tire 30% below.
+  lens.zoom=T.MathUtils.clamp((bottom-top-20)/(.68*framingHeight),.25,1)
+  const shift=Math.max(0,innerHeight/2+.3*framingHeight*lens.zoom-bottom+10)
+  const {width,height}=renderer.domElement
+  lens.setViewOffset(width,height,0,shift*height/innerHeight,width,height)
+  invalidate()
 }
 const fullBackground=scene.background
 const neutral=new T.Color(0x353c44)
@@ -123,7 +137,7 @@ if(review){
   }
   Object.assign(window,{garage:{ready:true,set,stats,view,scene,bike,save}})
 }else{
-  mountUI(bike.config,set,view)
+  mountUI(bike.config,set,view,frameBike)
   const start=document.getElementById('start')!
   requestAnimationFrame(()=>requestAnimationFrame(()=>{
     start.classList.add('ready')

@@ -17,8 +17,6 @@ const icons={
   camera:'<path d="M2 8q0-2 2-2h3l2-3h6l2 3h3q2 0 2 2v10q0 2-2 2H4q-2 0-2-2Z"/><circle cx="12" cy="13" r="4"/>',
   down:'<path d="m6 9 6 6 6-6"/>',
   check:'<path d="m5 12 4 4 10-10"/>',
-  orbit:'<path d="M19 8c6 3 2 9-7 9S-1 11 5 8m5 6 3 3-3 3"/><circle cx="12" cy="7.5" r="3"/>',
-  scroll:'<rect x="5" y="2" width="14" height="20" rx="7"/><path d="M12 6v4"/>',
   wheel:'<circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="7.4"/><circle cx="12" cy="12" r="1.6"/><path d="m12 10.4 2-5.2m-.5 6.2 5.6-1.1m-6.3 3.2 2.4 5m-4.3-5.1L7 17m3.5-5.6-5.1-3"/>',
   pipe:'<path d="m3 17 3-1 2-4 12-7 2 1-2 5-11 6-3 1-2 1Zm5-5 2 4m6-8.5 2.3 4.4M8 9l8-4"/>',
   plate:'<rect x="2" y="7" width="20" height="13" rx="2"/><path d="M8 7V4h8v3M5 10h1m12 0h1M6 15h3m2 0h2m2 0h3"/>',
@@ -35,12 +33,18 @@ const equipment=(key:Equipment,title:string,part:string,icon:'wheel'|'pipe'|'pla
 const families=[...new Set(finishes.map(f=>f.family))].map(family=>({
   family,items:finishes.filter(f=>f.family===family)
 }))
-const palettes=families.map(({family,items})=>`
-  <div class="palette" role="group" aria-label="${family}">
+const modelPicker=`
+  <div class="models" role="group" aria-label="Panigale model">
+    <button data-model="v4">V4</button>
+    <button data-model="v4s">V4 S</button>
+  </div>`
+const palettes=(compact=false)=>families.map(({family,items})=>`
+  <div class="${compact?'swatches':'palette'}" role="group" aria-label="${family}">
     <small>${family}</small>
     ${items.map(f=>`
-      <button data-finish="${f.id}">
-        <i class="${f.matte?'matte':f.pearl?'pearl':''}" style="background:${f.swatch}"></i><span>${f.name}</span>${svg('check')}
+      <button data-finish="${f.id}" aria-label="${f.name}" title="${f.name}">
+        <i class="${f.matte?'matte':f.pearl?'pearl':''}" style="background:${f.swatch}"></i>
+        ${compact?'':`<span>${f.name}</span>${svg('check')}`}
       </button>`).join('')}
   </div>`).join('')
 const finishGuide=`
@@ -54,7 +58,8 @@ const finishGuide=`
       <ul>${items.map(f=>`<li><i style="background:${f.swatch}"></i>${f.name}</li>`).join('')}</ul>
     `).join('')}
   </details>`
-export function mountUI(config:Configuration, set:(delta:Partial<Configuration>)=>void, view:(name:string,animate:boolean)=>void){
+export function mountUI(config:Configuration, set:(delta:Partial<Configuration>)=>void, view:(name:string,animate:boolean)=>void,
+  frame:(top:number,bottom:number)=>void){
   const ui=document.createElement('section')
   ui.id='controls'
   ui.innerHTML=`<header>
@@ -69,13 +74,10 @@ export function mountUI(config:Configuration, set:(delta:Partial<Configuration>)
     </h1>
     <section id="configuration" aria-label="Model and finish" hidden>
       <div class="selector">
-        <div id="models" role="group" aria-label="Panigale model">
-          <button data-model="v4">V4</button>
-          <button data-model="v4s">V4 S</button>
-        </div>
+        ${modelPicker}
         ${label('close-configuration','Close model and finish menu','close')}
       </div>
-      <div id="finishes">${palettes}</div>
+      <div id="finishes">${palettes()}</div>
     </section>
     <nav aria-label="Garage">
       <span id="location">${svg('pin')} Portimão <span>/</span> PADDOCK 2027</span>
@@ -88,20 +90,37 @@ export function mountUI(config:Configuration, set:(delta:Partial<Configuration>)
     </nav>
   </header>
   <footer>
-    <div id="hint">${svg('orbit')} Drag to orbit <span></span>${svg('scroll')} Scroll to zoom</div>
-    <div id="dock">
-      <div id="stance" role="group" aria-label="Stance">
-        <small>Stance</small>
-        <div>
-          <button data-stance="free" aria-pressed="true">Freestanding</button>
-          <button data-stance="side" aria-pressed="false">Kickstand</button>
-          <button data-stance="rear" aria-pressed="false">Paddock<span> stand</span></button>
+    <button id="dock-toggle" aria-controls="dock" aria-expanded="true">
+      <span>Collapse</span>${svg('down')}
+    </button>
+    <section id="dock" aria-label="Customize your bike">
+      <div class="appearance">
+        <div class="model-choice"><small>Model</small>${modelPicker}</div>
+        <div class="paint-choice">
+          <button id="earlier" aria-label="Previous finishes">${svg('down')}</button>
+          <div id="paint-strip">${palettes(true)}</div>
+          <button id="later" aria-label="More finishes">${svg('down')}</button>
+          <button id="explore-s" hidden>Explore ${finishes.length} V4 S finishes ${svg('down')}</button>
+        </div>
+        <div class="current" aria-live="polite" aria-atomic="true">
+          <small><span>Finish</span> <span id="finish-count"></span></small>
+          <strong id="dock-finish-name"></strong>
         </div>
       </div>
-      ${equipment('carbon','Wheels','Carbon fiber','wheel')}
-      ${equipment('race','Exhaust','Akrapovič','pipe')}
-      ${equipment('plate','Road','Mirrors &amp; plate','plate')}
-    </div>
+      <div class="equipment">
+        <div id="stance" role="group" aria-label="Stance">
+          <small>Stance</small>
+          <div>
+            <button data-stance="free" aria-pressed="true">Freestanding</button>
+            <button data-stance="side" aria-pressed="false">Kickstand</button>
+            <button data-stance="rear" aria-pressed="false">Paddock<span> stand</span></button>
+          </div>
+        </div>
+        ${equipment('carbon','Wheels','Carbon fiber','wheel')}
+        ${equipment('race','Exhaust','Akrapovič','pipe')}
+        ${equipment('plate','Road','Mirrors &amp; plate','plate')}
+      </div>
+    </section>
   </footer>
   ${label('restore','Show controls (H)','show')}
   <dialog id="about-dialog" aria-labelledby="about-title" closedby="any">
@@ -109,7 +128,7 @@ export function mountUI(config:Configuration, set:(delta:Partial<Configuration>)
     ${label('close-about','Close about screen','close')}
     <div class="about-copy">
       <div class="about-heading"><h2 id="about-title">Building the Panigale</h2>${release}</div>
-      <p>I built this garage with <b>OpenAI’s Astra 6.3</b> so you can compare the 2027 Panigale V4 and V4&nbsp;S. Select the model name at the top left to switch bikes.</p>
+      <p>I built this garage with <b>OpenAI’s Astra 6.3</b> so you can compare the 2027 Panigale V4 and V4&nbsp;S. Choose a model and finish below the bike. Use <b>Collapse</b> for more room and <b>Customize</b> to bring the panel back.</p>
       <p>The <b>V4</b> comes in Ducati Red. On the <b>V4&nbsp;S</b>, try all 11 factory colors, including five from Lamborghini, plus the Performance and Ducati Corse liveries.</p>
       ${finishGuide}
       <p>We modeled the bikes in <b>Three.js</b> using Ducati’s photos and 33 stills Astra pulled from four videos, including the Portimão launch. One frame showed us how the titanium exhaust splits in two under the seat.</p>
@@ -121,11 +140,59 @@ export function mountUI(config:Configuration, set:(delta:Partial<Configuration>)
   const el=(id:string)=>ui.querySelector<HTMLButtonElement>('#'+id)!
   const models=ui.querySelectorAll<HTMLButtonElement>('[data-model]')
   const paints=ui.querySelectorAll<HTMLButtonElement>('[data-finish]')
+  const dock=el('dock'),dockToggle=el('dock-toggle'),strip=el('paint-strip')
+  const header=ui.querySelector('header')!,footer=ui.querySelector('footer')!
+  function frameBike(){
+    const open=!dock.hidden&&!ui.classList.contains('clean')
+    const top=header.offsetTop+header.offsetHeight
+    const bottom=footer.offsetTop
+    header.style.setProperty('--picker-height',Math.max(128,bottom-top)+'px')
+    // Short landscape screens have a clear space between the title and the toolbar.
+    const compact=innerHeight<=500&&innerWidth>innerHeight
+    if(open)frame(compact?header.offsetTop:top,bottom)
+    else frame(0,innerHeight)
+  }
+  const layout=new ResizeObserver(frameBike)
+  for(const element of [ui,header,footer])layout.observe(element)
+
+  function updateArrows(){
+    el('earlier').disabled=strip.scrollLeft<1
+    el('later').disabled=strip.scrollLeft+strip.clientWidth>=strip.scrollWidth-1
+  }
+  function revealFinish(){
+    if(dock.hidden)return
+    strip.querySelector('[aria-pressed=true]')?.scrollIntoView({block:'nearest',inline:'nearest'})
+    updateArrows()
+  }
+  strip.onscroll=updateArrows
+  new ResizeObserver(()=>{
+    // Fit a whole number of touch targets between the two paging arrows.
+    const width=strip.clientWidth
+    if(!width)return
+    strip.style.setProperty('--step',width/Math.max(1,Math.floor(width/42))+'px')
+    revealFinish()
+  }).observe(strip)
+  el('earlier').onclick=()=>strip.scrollBy({left:-strip.clientWidth})
+  el('later').onclick=()=>strip.scrollBy({left:strip.clientWidth})
+  dockToggle.onclick=()=>{
+    const from=footer.offsetTop
+    dock.hidden=!dock.hidden
+    dockToggle.setAttribute('aria-expanded',String(!dock.hidden))
+    dockToggle.querySelector('span')!.textContent=dock.hidden?'Customize':'Collapse'
+    revealFinish()
+    if(!matchMedia('(prefers-reduced-motion: reduce)').matches){
+      footer.animate([{translate:`0 ${from-footer.offsetTop}px`},{translate:'0 0'}],{duration:200,easing:'ease-out'})
+    }
+  }
+  const count=(n:number)=>String(n).padStart(2,'0')
   function syncSelection(){
     const current=finishById(config.finish)
     const model=config.model==='v4s'?'V4 S':'V4'
     el('model-name').innerHTML='Panigale V4'+(config.model==='v4s'?' <em>S</em>':'')
     el('finish-name').textContent=current.name
+    el('dock-finish-name').textContent=current.name
+    el('finish-count').textContent=`${count(finishes.indexOf(current)+1)} / ${count(config.model==='v4s'?finishes.length:1)}`
+    el('explore-s').hidden=config.model==='v4s'
     ui.querySelector<HTMLElement>('.paint b')!.style.background=current.swatch
     el('configure').setAttribute('aria-label',`Choose model and finish, Panigale ${model}, ${current.name}`)
     for(const b of models)b.setAttribute('aria-pressed',String(b.dataset.model===config.model))
@@ -133,6 +200,7 @@ export function mountUI(config:Configuration, set:(delta:Partial<Configuration>)
       b.hidden=config.model==='v4'&&b.dataset.finish!=='red'
       b.setAttribute('aria-pressed',String(b.dataset.finish===config.finish))
     }
+    revealFinish()
   }
   function toggleConfiguration(open:boolean){
     el('configuration').hidden=!open
@@ -146,10 +214,15 @@ export function mountUI(config:Configuration, set:(delta:Partial<Configuration>)
     toggleConfiguration(false)
     el('configure').focus({preventScroll:true})
   }
-  for(const b of models)b.onclick=()=>{
-    set({model:b.dataset.model as ModelId})
+  function selectModel(model:ModelId){
+    set({model})
     syncSelection()
     showSelection()
+  }
+  for(const b of models)b.onclick=()=>selectModel(b.dataset.model as ModelId)
+  el('explore-s').onclick=()=>{
+    selectModel('v4s')
+    dock.querySelector<HTMLButtonElement>('[data-model="v4s"]')!.focus({preventScroll:true})
   }
   for(const b of paints)b.onclick=()=>{
     set({finish:b.dataset.finish as FinishId})
@@ -168,6 +241,7 @@ export function mountUI(config:Configuration, set:(delta:Partial<Configuration>)
     ui.classList.toggle('clean',on)
     el('restore').toggleAttribute('hidden',!on)
     for(const e of ui.querySelectorAll<HTMLElement>('header,footer'))e.inert=on
+    frameBike()
   }
   clean(false)
   el('hide').onclick=()=>clean(true)

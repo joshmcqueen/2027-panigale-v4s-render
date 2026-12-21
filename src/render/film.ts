@@ -128,15 +128,19 @@ export class Film{
   }
   draw(scene:T.Scene,cam:T.PerspectiveCamera|T.OrthographicCamera,focus:number,calibrate=false){
     const r=this.renderer, i=this.samples
+    const {width:w,height:h}=this.target
+    const offsetY=cam.view?.enabled?cam.view.offsetY:0
     if(i>0){
-      const {width:w,height:h}=this.target
-      cam.setViewOffset(w,h,jitter(i,2),jitter(i,3),w,h)
+      cam.setViewOffset(w,h,jitter(i,2),offsetY+jitter(i,3),w,h)
     }
     r.setRenderTarget(this.target)
     r.render(scene,cam)
     this.triangles=r.info.render.triangles
     this.calls=r.info.render.calls
-    if(i>0)cam.clearViewOffset()
+    if(i>0){
+      if(offsetY)cam.setViewOffset(w,h,0,offsetY,w,h)
+      else cam.clearViewOffset()
+    }
     const u=this.lens.uniforms
     u.focus.value=focus
     u.range.value.set(cam.near,cam.far)

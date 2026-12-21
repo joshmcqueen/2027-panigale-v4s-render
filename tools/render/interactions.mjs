@@ -31,7 +31,7 @@ async function checkLayout(page, menu = '') {
     const problems = [];
     const html = document.documentElement;
     if (html.scrollWidth > innerWidth || html.scrollHeight > innerHeight) problems.push('Page overflow');
-    const controls = menu || '#configure, #dock, #hide, #about, #cameras, #reset, [data-toggle], [data-stance]';
+    const controls = menu || '#configure, #dock, #dock-toggle, #dock [data-model], #hide, #about, #cameras, #reset, [data-toggle], [data-stance]';
     for (const item of document.querySelectorAll(controls)) {
       const { x, y, right, bottom, width, height } = item.getBoundingClientRect();
       if (x < -1 || y < -1 || right > innerWidth + 1 || bottom > innerHeight + 1 || !width || !height) {
@@ -46,10 +46,15 @@ async function checkLayout(page, menu = '') {
 }
 
 async function checkSelection(page, model, finish) {
-  assert.equal(await page.locator('[data-model][aria-pressed="true"]').getAttribute('data-model'), model);
-  assert.equal(await page.locator('[data-finish][aria-pressed="true"]').getAttribute('data-finish'), finish);
+  for (const root of ['#dock', '#configuration']) {
+    assert.equal(await page.locator(`${root} [data-model][aria-pressed="true"]`).getAttribute('data-model'), model);
+    assert.equal(await page.locator(`${root} [data-finish][aria-pressed="true"]`).getAttribute('data-finish'), finish);
+  }
   assert.equal(await page.locator('#model-name').textContent(), model === 'v4' ? 'Panigale V4' : 'Panigale V4 S');
   assert.equal(await page.locator('#finish-name').textContent(), finishes[finish]);
+  assert.equal(await page.locator('#dock-finish-name').textContent(), finishes[finish]);
+  const index = String(Object.keys(finishes).indexOf(finish) + 1).padStart(2, '0');
+  assert.equal(await page.locator('#finish-count').textContent(), `${index} / ${model === 'v4' ? '01' : '13'}`);
 }
 
 // The dock can be removed, faded out, or translated off screen.
@@ -70,9 +75,10 @@ const difference = (a, b) => a.reduce((sum, v, i) => sum + Math.abs(v - b[i]), 0
 // Keep the header, dock, and button hover effects outside the sampled region.
 async function cameraSample(page, tail = false) {
   const { width, height } = page.viewportSize();
+  // The expanded dock lifts the rear three-quarter view on desktop.
   const clip = tail
-    ? { x: width * .64, y: height * .5 - width * .18, width: width * .2, height: width * .14 }
-    : { x: width * .15, y: height * .25, width: width * .7, height: height * .5 };
+    ? { x: width * .64, y: height * (width > height ? .18 : .41), width: width * .14, height: width * .12 }
+    : { x: width * .15, y: height * .225, width: width * .7, height: height * .4 };
   let previous;
   const start = Date.now();
   while (Date.now() - start < 15000) {
@@ -95,19 +101,37 @@ async function cameraSample(page, tail = false) {
 async function exercise(page, name, touch) {
   const press = selector => touch ? page.locator(selector).tap() : page.locator(selector).click();
   const capture = async file => writeFile(new URL(file, output), await page.screenshot());
+  async function checkDock(expanded) {
+    await page.locator('footer').evaluate(async footer => {
+      await Promise.all(footer.getAnimations().map(animation => animation.finished));
+    });
+    await dockVisible(page, expanded);
+    const button = page.locator('#dock-toggle');
+    assert.equal(await button.getAttribute('aria-controls'), 'dock');
+    assert.equal(await button.getAttribute('aria-expanded'), String(expanded));
+    assert.match(await button.innerText(), expanded ? /Collapse/i : /Customize/i);
+    await checkLayout(page, expanded ? '' : '#configure, #cameras, #hide, #dock-toggle');
+    if (!expanded) return;
+    // Check actual hit targets before a click or tap can auto-scroll them into view.
+    const selector = touch ? '#dock [data-finish][aria-pressed="true"]' : '#dock [data-finish]:not([hidden])';
+    await page.waitForFunction(selector => {
+      const chips = [...document.querySelectorAll(selector)];
+      return chips.length && chips.every(chip => {
+        const { x, y, width, height } = chip.getBoundingClientRect();
+        return chip.contains(document.elementFromPoint(x + width / 2, y + height / 2));
+      });
+    }, selector, { timeout: 3000 });
+  }
   const expected = { stance: 'free', carbon: false, race: false, plate: false };
   await page.goto(url);
   await page.locator('#dock').waitFor();
   await page.evaluate(() => document.fonts.ready);
-  await dockVisible(page, true);
+  await checkDock(true);
   await checkConfig(page, expected);
   await checkSelection(page, 'v4s', 'red');
-  await checkLayout(page);
-  if (!touch) {
-    assert.match(await page.locator('#location').innerText(), /PADDOCK 2027$/);
-    await cameraSample(page);
-    await capture('desktop-stock.png');
-  }
+  if (!touch) assert.match(await page.locator('#location').innerText(), /PADDOCK 2027$/);
+  await cameraSample(page);
+  await capture(`${name}-stock.png`);
 
   // Walk all six visible equipment combinations in each stance.
   async function toggle(key) {
@@ -166,33 +190,77 @@ async function exercise(page, name, touch) {
   await checkConfig(page, expected);
   assert.ok(difference(rear, await cameraSample(page)) < 1.5, 'About changed the camera');
 
-  // Compare every factory finish without leaving the current camera or setup.
-  const choices = page.locator('[data-finish]:visible');
-  await press('#configure');
-  await checkLayout(page, '#configuration, #close-configuration, [data-model]');
-  assert.equal(await choices.count(), Object.keys(finishes).length);
+  // Compare finishes directly in the dock without opening the title menu.
+  const swatches = page.locator('#dock [data-finish]:visible');
+  assert.equal(await swatches.count(), Object.keys(finishes).length);
+  if (touch) {
+    await press('#later');
+    await page.locator('#later:disabled').waitFor();
+    await press('#earlier');
+    await page.locator('#earlier:disabled').waitFor();
+    await checkSelection(page, 'v4s', 'red');
+  }
   for (const finish of Object.keys(finishes)) {
-    await press(`[data-finish="${finish}"]`);
+    await press(`#dock [data-finish="${finish}"]`);
     await checkSelection(page, 'v4s', finish);
   }
-  await press('[data-finish="scandal"]');
+  await press('#dock [data-model="v4"]');
+  await checkSelection(page, 'v4', 'red');
+  assert.equal(await swatches.count(), 1);
+  await press(touch ? '#explore-s' : '#dock [data-model="v4s"]');
+  await checkSelection(page, 'v4s', 'corse');
+  await checkDock(true);
+  const painted = await cameraSample(page);
+  assert.ok(difference(rear, painted) > .5, 'Dock did not change paint');
+  await capture(`${name}-dock.png`);
+
+  // Collapsing just the dock survives hiding and restoring the entire UI.
+  await press('#dock-toggle');
+  await checkDock(false);
+  await cameraSample(page);
+  await capture(`${name}-collapsed.png`);
+  await press('#hide');
+  await page.locator('#restore').waitFor();
+  await page.keyboard.press('Escape');
+  await checkDock(false);
+  await press('#dock-toggle');
+  await checkDock(true);
+  await checkConfig(page, expected);
+  await checkSelection(page, 'v4s', 'corse');
+  assert.ok(difference(painted, await cameraSample(page)) < 1.5, 'Restoring the dock changed the bike or camera');
+
+  // The original header menu remains available while the dock is collapsed.
+  await press('#dock [data-finish="red"]');
+  await press('#dock-toggle');
+  const choices = page.locator('#configuration [data-finish]:visible');
+  await press('#configure');
+  await checkLayout(page, '#configuration, #close-configuration, #configuration [data-model]');
+  assert.equal(await choices.count(), Object.keys(finishes).length);
+  for (const finish of Object.keys(finishes)) {
+    await press(`#configuration [data-finish="${finish}"]`);
+    await checkSelection(page, 'v4s', finish);
+  }
+  await press('#configuration [data-finish="scandal"]');
   await capture(`${name}-finishes.png`);
-  await press('[data-model="v4"]');
+  await press('#configuration [data-model="v4"]');
   await checkSelection(page, 'v4', 'red');
   assert.equal(await choices.count(), 1);
   assert.equal(await choices.getAttribute('data-finish'), 'red');
-  await press('[data-model="v4s"]');
+  await press('#configuration [data-model="v4s"]');
   await checkSelection(page, 'v4s', 'scandal');
   if (touch) await press('#close-configuration');
   else await page.keyboard.press('Escape');
   assert.equal(await page.locator('#configure').getAttribute('aria-expanded'), 'false');
-  await dockVisible(page, true);
+  await checkDock(false);
+  await press('#dock-toggle');
+  await checkDock(true);
   await checkConfig(page, expected);
   assert.ok(difference(rear, await cameraSample(page)) > .5, 'Paint did not visibly change');
   await press('#configure');
-  await press('[data-finish="red"]');
+  await press('#configuration [data-finish="red"]');
   await press('#configure');
-  await dockVisible(page, true);
+  await checkDock(true);
+  await checkSelection(page, 'v4s', 'red');
   assert.ok(difference(rear, await cameraSample(page)) < 1.5, 'Selection changed the camera or left stale paint');
 
   // Changing exhausts must preserve both road preferences on the stock bike.

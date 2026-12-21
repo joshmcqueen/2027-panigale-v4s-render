@@ -37,6 +37,11 @@ export function floorReflection(renderer:T.WebGLRenderer,scene:T.Scene,garage:T.
     const aspect=resolution.width/resolution.height
     target.setSize(Math.round(Math.min(512,384*aspect)),Math.round(Math.min(384,512/aspect)))
     reflected.copy(lens)
+    // The shader flips the reflection vertically, including the dock offset.
+    if(reflected.view?.enabled){
+      reflected.view.offsetY*=-1
+      reflected.updateProjectionMatrix()
+    }
     reflected.position.y=-lens.position.y
     lens.getWorldDirection(look)
     look.y=-look.y

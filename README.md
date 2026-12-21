@@ -19,7 +19,9 @@ Select **About** beside **Views** (the info icon on smaller screens) to read how
 
 ## Choose a bike
 
-The garage opens on a **V4 S in Ducati Red** with the stock exhaust, forged wheels and no mirrors or plate holder. Select the model name at the upper left to switch bikes or try a finish. Switching to the V4 preserves the last V4 S finish for your return. Your view, stance and equipment selections stay in place.
+The garage opens on a **V4 S in Ducati Red** with the stock exhaust, forged wheels and no mirrors or plate holder. Choose **V4** or **V4 S** in the bottom panel and select a swatch to try a finish. On narrow screens, swipe the colors or use the arrows to see more. The counter shows the selected finish and how many the model offers.
+
+Select **Collapse** above the panel to give the bike more room while keeping the camera and header controls available. **Customize** brings the panel back. The model name at the upper left still opens a list of finishes, even with the panel collapsed. Switching to the V4 preserves the last V4 S finish for your return. Your camera angle, stance and equipment selections stay in place.
 
 | Model | Finishes |
 | --- | --- |

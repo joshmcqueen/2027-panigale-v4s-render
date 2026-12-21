@@ -11,6 +11,7 @@ export default defineConfig({
           groups: [
             { name:'three-core',test:/three\.core\.js/ },
             { name:'three-webgl',test:/three\.module\.js/ },
+            { name:'three-controls',test:/OrbitControls\.js/ },
           ],
         },
       },
